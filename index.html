@@ -674,43 +674,43 @@
       </div>
 
       <!-- Barra de Ações Clínicas -->
-      <div class="flex items-center gap-2 flex-wrap justify-end shrink-0">
-        <button onclick="openQuestionEditorModal()" title="Editar o texto de qualquer pergunta dos protocolos" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-200 transition">
-          <i data-lucide="file-edit" class="w-3.5 h-3.5 text-brand-600"></i>
+      <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap justify-end shrink-0">
+        <button type="button" onclick="openQuestionEditorModal()" title="Editar o texto de qualquer pergunta dos protocolos" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-white bg-brand-600 hover:bg-brand-700 shadow-2xs transition">
+          <i data-lucide="file-edit" class="w-3.5 h-3.5"></i>
           <span>Editar Perguntas</span>
         </button>
 
-        <button onclick="openBrandingModal()" title="Personalizar nome, logo, assinatura e cores" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-200 transition">
+        <button type="button" onclick="openBrandingModal()" title="Personalizar nome, logo, assinatura e cores" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-200 transition">
           <i data-lucide="palette" class="w-3.5 h-3.5 text-brand-600"></i>
-          <span class="hidden md:inline">Personalizar</span>
+          <span>Personalizar</span>
         </button>
 
-        <button onclick="openShareFamilyModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-brand-800 bg-brand-50 hover:bg-brand-100 border border-brand-200 transition">
+        <button type="button" onclick="openShareFamilyModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-brand-800 bg-brand-50 hover:bg-brand-100 border border-brand-200 transition">
           <i data-lucide="qr-code" class="w-3.5 h-3.5 text-brand-700"></i>
           <span>Link / QR Família</span>
         </button>
 
-        <button onclick="openModal('modal-import-family')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 transition">
+        <button type="button" onclick="openModal('modal-import-family')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 transition">
           <i data-lucide="file-down" class="w-3.5 h-3.5 text-emerald-700"></i>
           <span class="hidden sm:inline">Receber Família</span>
         </button>
 
-        <button onclick="loadDemoPatientCase()" class="hidden xl:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 transition">
+        <button type="button" onclick="loadDemoPatientCase()" class="hidden xl:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 transition">
           <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-500"></i>
           Caso Exemplo
         </button>
 
-        <button onclick="saveCurrentPatientToStorage()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-700 bg-white hover:bg-slate-50 border border-slate-200 transition">
+        <button type="button" onclick="saveCurrentPatientToStorage()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-700 bg-white hover:bg-slate-50 border border-slate-200 transition">
           <i data-lucide="save" class="w-3.5 h-3.5 text-slate-500"></i>
           <span class="hidden md:inline">Salvar</span>
         </button>
 
-        <button onclick="openSavedPatientsModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-700 bg-white hover:bg-slate-50 border border-slate-200 transition" title="Abrir prontuários salvos">
+        <button type="button" onclick="openSavedPatientsModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-700 bg-white hover:bg-slate-50 border border-slate-200 transition" title="Abrir prontuários salvos">
           <i data-lucide="folder-open" class="w-3.5 h-3.5 text-slate-500"></i>
           <span id="saved-count-badge" class="text-[11px] font-bold text-brand-700">0</span>
         </button>
 
-        <button onclick="printClinicalReport()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold text-white bg-slate-900 hover:bg-slate-800 transition shadow-xs">
+        <button type="button" onclick="printClinicalReport()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold text-white bg-slate-900 hover:bg-slate-800 transition shadow-xs">
           <i data-lucide="printer" class="w-3.5 h-3.5"></i>
           <span class="hidden sm:inline">Imprimir / PDF</span>
         </button>
@@ -744,11 +744,14 @@
           <i data-lucide="user-check" class="w-4 h-4 text-brand-600"></i>
           <h2 class="font-display font-bold text-sm text-slate-900">Identificação do Paciente e do Terapeuta</h2>
         </div>
-        <div class="flex items-center gap-3 no-print">
-          <button onclick="loadDemoPatientCase()" class="xl:hidden text-xs font-medium text-amber-700 hover:text-amber-800 flex items-center gap-1 transition">
+        <div class="flex flex-wrap items-center gap-3 no-print">
+          <button type="button" onclick="openQuestionEditorModal()" class="text-xs font-bold text-brand-700 hover:text-brand-800 flex items-center gap-1 transition">
+            <i data-lucide="file-edit" class="w-3.5 h-3.5"></i> Editar Perguntas dos Protocolos
+          </button>
+          <button type="button" onclick="loadDemoPatientCase()" class="xl:hidden text-xs font-medium text-amber-700 hover:text-amber-800 flex items-center gap-1 transition">
             <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Caso Exemplo
           </button>
-          <button onclick="resetAllClinicalData()" class="text-xs font-medium text-slate-500 hover:text-rose-600 flex items-center gap-1 transition">
+          <button type="button" onclick="resetAllClinicalData()" class="text-xs font-medium text-slate-500 hover:text-rose-600 flex items-center gap-1 transition">
             <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Limpar Formulário
           </button>
         </div>
@@ -1679,256 +1682,939 @@
 
     // =========================================================================
     // 3. UTILITÁRIOS SEGUROS (UTF-8 BASE64, TOAST, CLIPBOARD, IDADE)
-// ... existing code ... -->
-                  ${visibleItems.map(item => {
-                    const currentVal = state.responses.ARSM[item.id];
-                    const itemText = getItemText(item);
-                    const isEdited = Boolean(customQuestionsMap[item.id]);
-                    return `
-                      <div class="p-4 sm:p-5 space-y-3">
-                        <div class="flex items-start justify-between gap-2">
-                          <p class="text-sm font-medium text-slate-800 leading-snug">
-                            <span class="inline-block px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 font-bold text-xs mr-2">#${item.num}</span>${itemText}
-                            ${isEdited ? `<span class="ml-1.5 px-1.5 py-0.5 rounded bg-brand-50 text-brand-700 border border-brand-200 text-[10px] font-semibold">Editada</span>` : ''}
-                          </p>
-                          <button type="button" onclick="openQuestionEditorModal('ARSM', '${item.id}')" title="Editar enunciado desta pergunta" class="p-1.5 rounded-lg text-slate-400 hover:text-brand-700 hover:bg-brand-50 transition shrink-0">
-                            <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
-                          </button>
-                        </div>
-                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                          ${ARSM_DATA.scale.map(opt => {
-                            const selected = currentVal === opt.value;
-// ... existing code ... -->
-            <div class="flex flex-wrap items-center gap-2 shrink-0">
-              <button onclick="openQuestionEditorModal('SP2')" class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 flex items-center gap-1.5 transition">
-                <i data-lucide="file-edit" class="w-3.5 h-3.5 text-brand-600"></i> Editar Perguntas PS2
-              </button>
-              <button onclick="openShareFamilyModal('SP2')" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-brand-600 hover:bg-brand-700 text-white flex items-center gap-1.5 transition">
-                <i data-lucide="qr-code" class="w-3.5 h-3.5"></i> Enviar PS2 para Família
-              </button>
-              <button onclick="togglePendingFilter()" class="px-3 py-2 rounded-xl text-xs font-semibold border transition ${
-                state.filterPendingOnly
-                  ? 'bg-amber-100 text-amber-900 border-amber-300'
-                  : 'bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200'
-              }">
-                ${state.filterPendingOnly ? 'Mostrando Pendentes' : 'Filtrar Pendentes'}
-              </button>
-            </div>
-          </div>
+    // =========================================================================
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-            ${res.quadrants.map(q => `
-              <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-2xs">
-                <div class="flex items-center justify-between">
-                  <span class="font-display font-bold text-xs text-slate-900">${q.name}</span>
-                  <span class="text-xs font-bold text-slate-700">${q.raw}/${q.max}</span>
-                </div>
-                <p class="text-[11px] text-slate-500 mt-1 line-clamp-1">${q.desc}</p>
-                <span class="inline-block mt-2 px-2 py-0.5 rounded-full text-[11px] font-semibold ${q.status.color}">${q.status.short}</span>
-              </div>
-            `).join('')}
-          </div>
+    function utf8ToBase64Url(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = '';
+      for (let i = 0; i < bytes.length; i++) {
+        bin += String.fromCharCode(bytes[i]);
+      }
+      return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
 
-          ${res.sections.map((sec, idx) => {
-            const visibleItems = state.filterPendingOnly
-              ? sec.items.filter(it => state.responses.SP2[it.id] === undefined)
-              : sec.items;
+    function base64UrlToUtf8(b64url) {
+      let b64 = b64url.replace(/-/g, '+').replace(/_/g, '/');
+      while (b64.length % 4) b64 += '=';
+      const bin = atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) {
+        bytes[i] = bin.charCodeAt(i);
+      }
+      return new TextDecoder().decode(bytes);
+    }
 
-            if (state.filterPendingOnly && visibleItems.length === 0) return '';
+    function normalizeTextToken(str) {
+      return String(str || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .trim();
+    }
 
-            return `
-              <div class="bg-white rounded-2xl border border-slate-200 shadow-2xs overflow-hidden">
-                <div class="p-4 sm:p-5 bg-slate-50 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                  <div>
-                    <h3 class="font-display font-bold text-base text-slate-900">${idx + 1}. ${sec.name}</h3>
-                    <span class="text-xs text-slate-500">${sec.answered}/${sec.totalItems} itens preenchidos</span>
-                  </div>
-                  <div class="flex items-center gap-2">
-                    <span class="text-xs font-bold text-slate-700">Escore Bruto: ${sec.raw}/${sec.max}</span>
-                    <span class="px-2.5 py-1 rounded-full text-xs font-bold ${sec.status.color}">${sec.status.short}</span>
-                  </div>
-                </div>
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+      const toast = document.createElement('div');
+      const colors = {
+        success: 'bg-slate-900 text-white border-slate-700',
+        info: 'bg-brand-800 text-white border-brand-600',
+        error: 'bg-rose-700 text-white border-rose-500'
+      };
+      toast.className = `pointer-events-auto px-4 py-3 rounded-xl border shadow-lg text-xs font-medium flex items-center gap-2 transition-all duration-300 ${colors[type] || colors.success}`;
+      toast.innerHTML = `<i data-lucide="${type === 'error' ? 'alert-circle' : 'check-circle-2'}" class="w-4 h-4 shrink-0"></i><span>${message}</span>`;
+      container.appendChild(toast);
+      if (window.lucide) lucide.createIcons();
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(6px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
 
-                <div class="divide-y divide-slate-100">
-                  ${visibleItems.map(item => {
-                    const currentVal = state.responses.SP2[item.id];
-                    const itemText = getItemText(item);
-                    const isEdited = Boolean(customQuestionsMap[item.id]);
-                    return `
-                      <div class="p-4 sm:p-5 space-y-2.5">
-                        <div class="flex items-start justify-between gap-3">
-                          <p class="text-sm font-medium text-slate-800 leading-snug">
-                            <span class="inline-block px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 font-bold text-xs mr-2">Item ${item.num}</span>${itemText}
-                            ${isEdited ? `<span class="ml-1.5 px-1.5 py-0.5 rounded bg-brand-50 text-brand-700 border border-brand-200 text-[10px] font-semibold">Editada</span>` : ''}
-                          </p>
-                          <div class="flex items-center gap-1.5 shrink-0">
-                            <button type="button" onclick="openQuestionEditorModal('SP2', '${item.id}')" title="Editar enunciado desta pergunta" class="p-1 rounded-lg text-slate-400 hover:text-brand-700 hover:bg-brand-50 transition">
-                              <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
-                            </button>
-                            <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-500 font-mono text-[10px] font-bold" title="Quadrante de Dunn">${item.q}</span>
-                          </div>
-                        </div>
-                        <div class="grid grid-cols-2 sm:grid-cols-6 gap-2">
-                          ${SP2_DATA.scale.map(opt => {
-                            const selected = currentVal === opt.value;
-// ... existing code ... -->
-            <div class="flex flex-wrap items-center gap-2 shrink-0">
-              <button onclick="openQuestionEditorModal('AVD')" class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 flex items-center gap-1.5 transition">
-                <i data-lucide="file-edit" class="w-3.5 h-3.5 text-brand-600"></i> Editar Perguntas AVDs
-              </button>
-              <button onclick="openShareFamilyModal('AVD')" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-brand-600 hover:bg-brand-700 text-white flex items-center gap-1.5 transition">
-                <i data-lucide="qr-code" class="w-3.5 h-3.5"></i> Enviar AVDs para Família
-              </button>
-              <button onclick="togglePendingFilter()" class="px-3 py-2 rounded-xl text-xs font-semibold border transition ${
-                state.filterPendingOnly
-                  ? 'bg-amber-100 text-amber-900 border-amber-300'
-                  : 'bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200'
-              }">
-                ${state.filterPendingOnly ? 'Mostrando Pendentes' : 'Filtrar Pendentes'}
-              </button>
-            </div>
-          </div>
+    function copyTextSafe(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+    }
 
-          ${res.areas.map((area, idx) => {
-            const visibleItems = state.filterPendingOnly
-              ? area.items.filter(it => state.responses.AVD[it.id] === undefined)
-              : area.items;
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+      if (window.lucide) lucide.createIcons();
+    }
 
-            if (state.filterPendingOnly && visibleItems.length === 0) return '';
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+    }
 
-            return `
-              <div class="bg-white rounded-2xl border border-slate-200 shadow-2xs overflow-hidden">
-                <div class="p-4 sm:p-5 bg-slate-50 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                  <div>
-                    <h3 class="font-display font-bold text-base text-slate-900">${idx + 1}. ${area.name}</h3>
-                    <span class="text-xs text-slate-500">${area.answered}/${area.totalItems} itens respondidos</span>
-                  </div>
-                  <div class="flex items-center gap-2">
-                    <span class="text-xs font-bold text-slate-700">${area.raw}/${area.max} pts (${area.pct}%)</span>
-                    <span class="px-2.5 py-1 rounded-full text-xs font-bold ${area.badgeClass}">${area.classification}</span>
-                  </div>
-                </div>
+    function handleBirthDateChange(val) {
+      state.patient.birthDate = val;
+      if (!val) return;
+      const birth = new Date(val + 'T00:00:00');
+      const now = new Date();
+      let years = now.getFullYear() - birth.getFullYear();
+      let months = now.getMonth() - birth.getMonth();
+      if (months < 0 || (months === 0 && now.getDate() < birth.getDate())) {
+        years--;
+        months += 12;
+      }
+      if (years >= 0 && years < 25) {
+        state.patient.age = `${years}a ${months}m`;
+        const ageInput = document.getElementById('pt-age');
+        if (ageInput) ageInput.value = state.patient.age;
+      }
+    }
 
-                <div class="divide-y divide-slate-100">
-                  ${visibleItems.map(item => {
-                    const currentVal = state.responses.AVD[item.id];
-                    const itemText = getItemText(item);
-                    const isEdited = Boolean(customQuestionsMap[item.id]);
-                    return `
-                      <div class="p-4 sm:p-5 space-y-2.5">
-                        <div class="flex items-start justify-between gap-2">
-                          <p class="text-sm font-medium text-slate-800 leading-snug">
-                            <span class="inline-block px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 font-bold text-xs mr-2">#${item.num}</span>${itemText}
-                            ${isEdited ? `<span class="ml-1.5 px-1.5 py-0.5 rounded bg-brand-50 text-brand-700 border border-brand-200 text-[10px] font-semibold">Editada</span>` : ''}
-                          </p>
-                          <button type="button" onclick="openQuestionEditorModal('AVD', '${item.id}')" title="Editar enunciado desta pergunta" class="p-1.5 rounded-lg text-slate-400 hover:text-brand-700 hover:bg-brand-50 transition shrink-0">
-                            <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
-                          </button>
-                        </div>
-                        <div class="grid grid-cols-1 sm:grid-cols-5 gap-2">
-                          ${AVD_DATA.scale.map(opt => {
-                            const selected = currentVal === opt.value;
-// ... existing code ... -->
-    function buildFamilyShareUrl() {
-      const scope = getSelectedShareScope();
-      const defaultClinic = [
-        brandingConfig.clinicName !== DEFAULT_BRANDING.clinicName ? brandingConfig.clinicName : '',
-        brandingConfig.therapistName,
-        brandingConfig.crefito
-      ].filter(Boolean).join(' • ');
+    function syncPatientField(field, value) {
+      state.patient[field] = value;
+      if (state.activeTab === 'REPORT') {
+        renderClinicianWorkspace();
+      }
+    }
 
-      // Inclui apenas as perguntas personalizadas relevantes para o formulário escolhido
-      const relevantCustomTexts = {};
-      Object.entries(customQuestionsMap).forEach(([id, txt]) => {
-        if ((scope === 'SP2' || scope === 'BOTH') && id.startsWith('sp2_')) {
-          relevantCustomTexts[id] = txt;
+    function populatePatientInputs() {
+      const map = {
+        'pt-child-name': state.patient.childName,
+        'pt-birth-date': state.patient.birthDate,
+        'pt-age': state.patient.age,
+        'pt-therapist': state.patient.therapist,
+        'pt-clinic': state.patient.clinic,
+        'pt-eval-date': state.patient.evalDate
+      };
+      Object.entries(map).forEach(([id, val]) => {
+        const el = document.getElementById(id);
+        if (el) el.value = val || '';
+      });
+    }
+
+    // =========================================================================
+    // 4. CÁLCULO CLÍNICO E PONTUAÇÃO (ARSM, PERFIL SENSORIAL 2, AVDs)
+    // =========================================================================
+
+    function classifySp2Score(raw, cutoffs, answeredCount) {
+      if (answeredCount === 0) {
+        return { label: 'Aguardando Preenchimento', short: 'Pendente', color: 'bg-slate-100 text-slate-600', level: 0 };
+      }
+      const [c1, c2, c3] = cutoffs;
+      if (raw <= c1) {
+        return { label: 'Muito Menos que Outros', short: 'Muito Menos (-2 DP)', color: 'bg-sky-100 text-sky-800', level: 1 };
+      }
+      if (raw <= c2) {
+        return { label: 'Como a Maioria dos Outros', short: 'Típico (Maioria)', color: 'bg-emerald-100 text-emerald-800', level: 2 };
+      }
+      if (raw <= c3) {
+        return { label: 'Mais que Outros (+1 DP)', short: 'Mais (+1 DP)', color: 'bg-amber-100 text-amber-900', level: 3 };
+      }
+      return { label: 'Muito Mais que Outros (+2 DP)', short: 'Muito Mais (+2 DP)', color: 'bg-rose-100 text-rose-800', level: 4 };
+    }
+
+    function computeArsmResults() {
+      let totalRaw = 0;
+      let totalAnswered = 0;
+      const totalItems = 25;
+
+      const domains = ARSM_DATA.domains.map(dom => {
+        let raw = 0;
+        let answered = 0;
+        dom.items.forEach(it => {
+          const val = state.responses.ARSM[it.id];
+          if (typeof val === 'number') {
+            raw += val;
+            answered++;
+          }
+        });
+        totalRaw += raw;
+        totalAnswered += answered;
+        const max = dom.items.length * 4;
+        const pct = answered > 0 ? Math.round((raw / (answered * 4)) * 100) : 0;
+
+        let status = 'Pendente';
+        let badgeClass = 'bg-slate-100 text-slate-600';
+        if (answered > 0) {
+          if (pct >= 80) {
+            status = 'Típico / Funcional';
+            badgeClass = 'bg-emerald-100 text-emerald-800';
+          } else if (pct >= 60) {
+            status = 'Dificuldade Leve';
+            badgeClass = 'bg-amber-100 text-amber-900';
+          } else {
+            status = 'Alteração Moderada/Severa';
+            badgeClass = 'bg-rose-100 text-rose-800';
+          }
         }
-        if ((scope === 'AVD' || scope === 'BOTH') && id.startsWith('avd_')) {
-          relevantCustomTexts[id] = txt;
-        }
+        return { ...dom, raw, max, answered, totalItems: dom.items.length, pct, status, badgeClass };
       });
 
+      const globalPct = totalAnswered > 0 ? Math.round((totalRaw / (totalAnswered * 4)) * 100) : 0;
+      return { domains, totalRaw, maxTotal: 100, totalAnswered, totalItems, globalPct };
+    }
+
+    function computeSp2Results() {
+      let totalAnswered = 0;
+      const quadTotals = { SK: 0, AV: 0, SN: 0, RG: 0 };
+      const quadAnswered = { SK: 0, AV: 0, SN: 0, RG: 0 };
+      const quadCounts = { SK: 0, AV: 0, SN: 0, RG: 0 };
+
+      const sections = SP2_DATA.sections.map(sec => {
+        let raw = 0;
+        let answered = 0;
+        sec.items.forEach(it => {
+          quadCounts[it.q]++;
+          const val = state.responses.SP2[it.id];
+          if (typeof val === 'number') {
+            raw += val;
+            answered++;
+            totalAnswered++;
+            quadTotals[it.q] += val;
+            quadAnswered[it.q]++;
+          }
+        });
+        const max = sec.items.length * 5;
+        const status = classifySp2Score(raw, sec.cutoffs, answered);
+        return { ...sec, raw, max, answered, totalItems: sec.items.length, status };
+      });
+
+      const quadrants = Object.values(SP2_DATA.quadrants).map(q => {
+        const raw = quadTotals[q.code];
+        const answered = quadAnswered[q.code];
+        const total = quadCounts[q.code];
+        const max = total * 5;
+        const status = classifySp2Score(raw, q.cutoffs, answered);
+        return { ...q, raw, max, answered, total, status };
+      });
+
+      return { sections, quadrants, totalAnswered, totalItems: 86 };
+    }
+
+    function computeAvdResults() {
+      let totalRaw = 0;
+      let totalAnswered = 0;
+
+      const areas = AVD_DATA.areas.map(area => {
+        let raw = 0;
+        let answered = 0;
+        area.items.forEach(it => {
+          const val = state.responses.AVD[it.id];
+          if (typeof val === 'number') {
+            raw += val;
+            answered++;
+          }
+        });
+        totalRaw += raw;
+        totalAnswered += answered;
+        const max = area.items.length * 4;
+        const pct = answered > 0 ? Math.round((raw / (answered * 4)) * 100) : 0;
+
+        let classification = 'Pendente';
+        let badgeClass = 'bg-slate-100 text-slate-600';
+        if (answered > 0) {
+          if (pct >= 85) {
+            classification = 'Independente';
+            badgeClass = 'bg-emerald-100 text-emerald-800';
+          } else if (pct >= 65) {
+            classification = 'Supervisão / Pistas';
+            badgeClass = 'bg-sky-100 text-sky-800';
+          } else if (pct >= 40) {
+            classification = 'Assistência Moderada';
+            badgeClass = 'bg-amber-100 text-amber-900';
+          } else {
+            classification = 'Dependência Significativa';
+            badgeClass = 'bg-rose-100 text-rose-800';
+          }
+        }
+        return { ...area, raw, max, answered, totalItems: area.items.length, pct, classification, badgeClass };
+      });
+
+      const globalPct = totalAnswered > 0 ? Math.round((totalRaw / (totalAnswered * 4)) * 100) : 0;
+      return { areas, totalRaw, maxTotal: 100, totalAnswered, totalItems: 25, globalPct };
+    }
+
+    // =========================================================================
+    // 5. RENDERIZAÇÃO DO PAINEL DO TERAPEUTA (ARSM, SP2, AVD, RELATÓRIO)
+    // =========================================================================
+
+    function updateNavigationBadges() {
+      const arsm = computeArsmResults();
+      const sp2 = computeSp2Results();
+      const avd = computeAvdResults();
+
+      const bArsm = document.getElementById('badge-progress-ARSM');
+      const bSp2 = document.getElementById('badge-progress-SP2');
+      const bAvd = document.getElementById('badge-progress-AVD');
+
+      if (bArsm) bArsm.textContent = `${arsm.totalAnswered}/25`;
+      if (bSp2) bSp2.textContent = `${sp2.totalAnswered}/86`;
+      if (bAvd) bAvd.textContent = `${avd.totalAnswered}/25`;
+
+      ['ARSM', 'SP2', 'AVD', 'REPORT'].forEach(tab => {
+        const btn = document.getElementById(`nav-tab-${tab}`);
+        if (!btn) return;
+        if (state.activeTab === tab) {
+          btn.className = 'p-3 rounded-xl border-2 border-brand-600 bg-brand-50/50 text-left transition flex items-start justify-between gap-2 shadow-2xs';
+        } else {
+          btn.className = 'p-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-left transition flex items-start justify-between gap-2';
+        }
+      });
+    }
+
+    function switchClinicianTab(tab) {
+      state.activeTab = tab;
+      updateNavigationBadges();
+      renderClinicianWorkspace();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function togglePendingFilter() {
+      state.filterPendingOnly = !state.filterPendingOnly;
+      renderClinicianWorkspace();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function setClinicianAnswer(instrument, itemId, val) {
+      state.responses[instrument][itemId] = val;
+      updateNavigationBadges();
+      renderClinicianWorkspace();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderClinicianWorkspace() {
+      const ws = document.getElementById('clinician-workspace');
+      if (!ws) return;
+
+      if (state.activeTab === 'ARSM') {
+        const res = computeArsmResults();
+        ws.innerHTML = `
+          <div class="space-y-5">
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-indigo-100 text-indigo-800">EXCLUSIVO DO TERAPEUTA EM SESSÃO</span>
+                  <span class="text-xs font-semibold text-slate-500">${res.totalAnswered}/25 itens • Escore Global: ${res.totalRaw}/${res.maxTotal} (${res.globalPct}%)</span>
+                </div>
+                <h2 class="font-display font-bold text-lg text-slate-900 mt-1">${ARSM_DATA.title}</h2>
+                <p class="text-xs text-slate-500">${ARSM_DATA.subtitle}</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 shrink-0">
+                <button type="button" onclick="openQuestionEditorModal('ARSM')" class="px-3 py-2 rounded-xl text-xs font-semibold bg-brand-50 hover:bg-brand-100 text-brand-800 border border-brand-200 flex items-center gap-1.5 transition">
+                  <i data-lucide="file-edit" class="w-3.5 h-3.5"></i> Editar Perguntas ARSM
+                </button>
+                <button type="button" onclick="togglePendingFilter()" class="px-3 py-2 rounded-xl text-xs font-semibold border transition ${
+                  state.filterPendingOnly
+                    ? 'bg-amber-100 text-amber-900 border-amber-300'
+                    : 'bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200'
+                }">
+                  ${state.filterPendingOnly ? 'Mostrando Pendentes' : 'Filtrar Pendentes'}
+                </button>
+              </div>
+            </div>
+
+            ${res.domains.map(dom => {
+              const visibleItems = state.filterPendingOnly
+                ? dom.items.filter(it => state.responses.ARSM[it.id] === undefined)
+                : dom.items;
+
+              return `
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-2xs overflow-hidden">
+                  <div class="p-4 sm:p-5 bg-slate-50 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                      <div class="flex items-center gap-2">
+                        <span class="px-2 py-0.5 rounded bg-indigo-600 text-white font-mono text-[10px] font-bold">${dom.code}</span>
+                        <h3 class="font-display font-bold text-base text-slate-900">${dom.name}</h3>
+                      </div>
+                      <p class="text-xs text-slate-500 mt-0.5">${dom.description}</p>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                      <span class="text-xs font-bold text-slate-700">${dom.raw}/${dom.max} (${dom.pct}%)</span>
+                      <span class="px-2.5 py-1 rounded-full text-xs font-bold ${dom.badgeClass}">${dom.status}</span>
+                    </div>
+                  </div>
+
+                  <div class="divide-y divide-slate-100">
+                    ${visibleItems.map(item => {
+                      const currentVal = state.responses.ARSM[item.id];
+                      const itemText = getItemText(item);
+                      const isEdited = Boolean(customQuestionsMap[item.id]);
+                      return `
+                        <div class="p-4 sm:p-5 space-y-3">
+                          <div class="flex items-start justify-between gap-2">
+                            <p class="text-sm font-medium text-slate-800 leading-snug">
+                              <span class="inline-block px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 font-bold text-xs mr-2">#${item.num}</span>${itemText}
+                              ${isEdited ? `<span class="ml-1.5 px-1.5 py-0.5 rounded bg-brand-50 text-brand-700 border border-brand-200 text-[10px] font-semibold">Editada</span>` : ''}
+                            </p>
+                            <button type="button" onclick="openQuestionEditorModal('ARSM', '${item.id}')" title="Editar enunciado desta pergunta" class="p-1.5 rounded-lg text-slate-400 hover:text-brand-700 hover:bg-brand-50 transition shrink-0">
+                              <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                            </button>
+                          </div>
+                          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                            ${ARSM_DATA.scale.map(opt => {
+                              const selected = currentVal === opt.value;
+                              return `
+                                <button type="button" onclick="setClinicianAnswer('ARSM', '${item.id}', ${opt.value})" class="p-2.5 rounded-xl border text-left transition ${
+                                  selected
+                                    ? 'border-indigo-600 bg-indigo-50 text-indigo-950 ring-1 ring-indigo-600'
+                                    : 'border-slate-200 bg-white hover:bg-slate-50 text-slate-700'
+                                }">
+                                  <span class="block text-xs font-bold">${opt.short}</span>
+                                  <span class="block text-[10px] text-slate-500 mt-0.5">${opt.desc}</span>
+                                </button>
+                              `;
+                            }).join('')}
+                          </div>
+                        </div>
+                      `;
+                    }).join('')}
+                  </div>
+
+                  <div class="p-4 bg-slate-50/70 border-t border-slate-100">
+                    <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Observações Clínicas do Domínio (${dom.code})</label>
+                    <textarea rows="2" oninput="state.arsmNotes['${dom.id}'] = this.value" placeholder="Registre respostas qualitativas observadas em sessão..." class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs text-slate-800 focus:outline-none focus:border-brand-600">${state.arsmNotes[dom.id] || ''}</textarea>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+        return;
+      }
+
+      if (state.activeTab === 'SP2') {
+        const res = computeSp2Results();
+        ws.innerHTML = `
+          <div class="space-y-5">
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-teal-100 text-teal-800">WINNIE DUNN • 86 ITENS</span>
+                  <span class="text-xs font-semibold text-slate-500">${res.totalAnswered}/86 itens respondidos</span>
+                </div>
+                <h2 class="font-display font-bold text-lg text-slate-900 mt-1">${SP2_DATA.title}</h2>
+                <p class="text-xs text-slate-500">Pontuação 1 a 5 (0 = Não se Aplica). Os quadrantes e seções são calculados em tempo real.</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 shrink-0">
+                <button type="button" onclick="openQuestionEditorModal('SP2')" class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 flex items-center gap-1.5 transition">
+                  <i data-lucide="file-edit" class="w-3.5 h-3.5 text-brand-600"></i> Editar Perguntas PS2
+                </button>
+                <button type="button" onclick="openShareFamilyModal('SP2')" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-brand-600 hover:bg-brand-700 text-white flex items-center gap-1.5 transition">
+                  <i data-lucide="qr-code" class="w-3.5 h-3.5"></i> Enviar PS2 para Família
+                </button>
+                <button type="button" onclick="togglePendingFilter()" class="px-3 py-2 rounded-xl text-xs font-semibold border transition ${
+                  state.filterPendingOnly
+                    ? 'bg-amber-100 text-amber-900 border-amber-300'
+                    : 'bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200'
+                }">
+                  ${state.filterPendingOnly ? 'Mostrando Pendentes' : 'Filtrar Pendentes'}
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              ${res.quadrants.map(q => `
+                <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-2xs">
+                  <div class="flex items-center justify-between">
+                    <span class="font-display font-bold text-xs text-slate-900">${q.name}</span>
+                    <span class="text-xs font-bold text-slate-700">${q.raw}/${q.max}</span>
+                  </div>
+                  <p class="text-[11px] text-slate-500 mt-1 line-clamp-1">${q.desc}</p>
+                  <span class="inline-block mt-2 px-2 py-0.5 rounded-full text-[11px] font-semibold ${q.status.color}">${q.status.short}</span>
+                </div>
+              `).join('')}
+            </div>
+
+            ${res.sections.map((sec, idx) => {
+              const visibleItems = state.filterPendingOnly
+                ? sec.items.filter(it => state.responses.SP2[it.id] === undefined)
+                : sec.items;
+
+              if (state.filterPendingOnly && visibleItems.length === 0) return '';
+
+              return `
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-2xs overflow-hidden">
+                  <div class="p-4 sm:p-5 bg-slate-50 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                      <h3 class="font-display font-bold text-base text-slate-900">${idx + 1}. ${sec.name}</h3>
+                      <span class="text-xs text-slate-500">${sec.answered}/${sec.totalItems} itens preenchidos</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <span class="text-xs font-bold text-slate-700">Escore Bruto: ${sec.raw}/${sec.max}</span>
+                      <span class="px-2.5 py-1 rounded-full text-xs font-bold ${sec.status.color}">${sec.status.short}</span>
+                    </div>
+                  </div>
+
+                  <div class="divide-y divide-slate-100">
+                    ${visibleItems.map(item => {
+                      const currentVal = state.responses.SP2[item.id];
+                      const itemText = getItemText(item);
+                      const isEdited = Boolean(customQuestionsMap[item.id]);
+                      return `
+                        <div class="p-4 sm:p-5 space-y-2.5">
+                          <div class="flex items-start justify-between gap-3">
+                            <p class="text-sm font-medium text-slate-800 leading-snug">
+                              <span class="inline-block px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 font-bold text-xs mr-2">Item ${item.num}</span>${itemText}
+                              ${isEdited ? `<span class="ml-1.5 px-1.5 py-0.5 rounded bg-brand-50 text-brand-700 border border-brand-200 text-[10px] font-semibold">Editada</span>` : ''}
+                            </p>
+                            <div class="flex items-center gap-1.5 shrink-0">
+                              <button type="button" onclick="openQuestionEditorModal('SP2', '${item.id}')" title="Editar enunciado desta pergunta" class="p-1 rounded-lg text-slate-400 hover:text-brand-700 hover:bg-brand-50 transition">
+                                <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                              </button>
+                              <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-500 font-mono text-[10px] font-bold" title="Quadrante de Dunn">${item.q}</span>
+                            </div>
+                          </div>
+                          <div class="grid grid-cols-2 sm:grid-cols-6 gap-2">
+                            ${SP2_DATA.scale.map(opt => {
+                              const selected = currentVal === opt.value;
+                              return `
+                                <button type="button" onclick="setClinicianAnswer('SP2', '${item.id}', ${opt.value})" class="p-2 rounded-xl border text-center transition ${
+                                  selected
+                                    ? 'border-brand-600 bg-brand-50 text-brand-950 ring-1 ring-brand-600'
+                                    : 'border-slate-200 bg-white hover:bg-slate-50 text-slate-700'
+                                }">
+                                  <span class="block text-xs font-bold">${opt.value} • ${opt.label}</span>
+                                  <span class="block text-[10px] text-slate-500">${opt.desc}</span>
+                                </button>
+                              `;
+                            }).join('')}
+                          </div>
+                        </div>
+                      `;
+                    }).join('')}
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+        return;
+      }
+
+      if (state.activeTab === 'AVD') {
+        const res = computeAvdResults();
+        ws.innerHTML = `
+          <div class="space-y-5">
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-teal-100 text-teal-800">AUTOCUIDADO • 25 ITENS</span>
+                  <span class="text-xs font-semibold text-slate-500">${res.totalAnswered}/25 itens • Índice de Independência: ${res.globalPct}%</span>
+                </div>
+                <h2 class="font-display font-bold text-lg text-slate-900 mt-1">${AVD_DATA.title}</h2>
+                <p class="text-xs text-slate-500">${AVD_DATA.subtitle}</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 shrink-0">
+                <button type="button" onclick="openQuestionEditorModal('AVD')" class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 flex items-center gap-1.5 transition">
+                  <i data-lucide="file-edit" class="w-3.5 h-3.5 text-brand-600"></i> Editar Perguntas AVDs
+                </button>
+                <button type="button" onclick="openShareFamilyModal('AVD')" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-brand-600 hover:bg-brand-700 text-white flex items-center gap-1.5 transition">
+                  <i data-lucide="qr-code" class="w-3.5 h-3.5"></i> Enviar AVDs para Família
+                </button>
+                <button type="button" onclick="togglePendingFilter()" class="px-3 py-2 rounded-xl text-xs font-semibold border transition ${
+                  state.filterPendingOnly
+                    ? 'bg-amber-100 text-amber-900 border-amber-300'
+                    : 'bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200'
+                }">
+                  ${state.filterPendingOnly ? 'Mostrando Pendentes' : 'Filtrar Pendentes'}
+                </button>
+              </div>
+            </div>
+
+            ${res.areas.map((area, idx) => {
+              const visibleItems = state.filterPendingOnly
+                ? area.items.filter(it => state.responses.AVD[it.id] === undefined)
+                : area.items;
+
+              if (state.filterPendingOnly && visibleItems.length === 0) return '';
+
+              return `
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-2xs overflow-hidden">
+                  <div class="p-4 sm:p-5 bg-slate-50 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                      <h3 class="font-display font-bold text-base text-slate-900">${idx + 1}. ${area.name}</h3>
+                      <span class="text-xs text-slate-500">${area.answered}/${area.totalItems} itens respondidos</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <span class="text-xs font-bold text-slate-700">${area.raw}/${area.max} pts (${area.pct}%)</span>
+                      <span class="px-2.5 py-1 rounded-full text-xs font-bold ${area.badgeClass}">${area.classification}</span>
+                    </div>
+                  </div>
+
+                  <div class="divide-y divide-slate-100">
+                    ${visibleItems.map(item => {
+                      const currentVal = state.responses.AVD[item.id];
+                      const itemText = getItemText(item);
+                      const isEdited = Boolean(customQuestionsMap[item.id]);
+                      return `
+                        <div class="p-4 sm:p-5 space-y-2.5">
+                          <div class="flex items-start justify-between gap-2">
+                            <p class="text-sm font-medium text-slate-800 leading-snug">
+                              <span class="inline-block px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 font-bold text-xs mr-2">#${item.num}</span>${itemText}
+                              ${isEdited ? `<span class="ml-1.5 px-1.5 py-0.5 rounded bg-brand-50 text-brand-700 border border-brand-200 text-[10px] font-semibold">Editada</span>` : ''}
+                            </p>
+                            <button type="button" onclick="openQuestionEditorModal('AVD', '${item.id}')" title="Editar enunciado desta pergunta" class="p-1.5 rounded-lg text-slate-400 hover:text-brand-700 hover:bg-brand-50 transition shrink-0">
+                              <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                            </button>
+                          </div>
+                          <div class="grid grid-cols-1 sm:grid-cols-5 gap-2">
+                            ${AVD_DATA.scale.map(opt => {
+                              const selected = currentVal === opt.value;
+                              return `
+                                <button type="button" onclick="setClinicianAnswer('AVD', '${item.id}', ${opt.value})" class="p-2.5 rounded-xl border text-left transition ${
+                                  selected
+                                    ? 'border-brand-600 bg-brand-50 text-brand-950 ring-1 ring-brand-600'
+                                    : 'border-slate-200 bg-white hover:bg-slate-50 text-slate-700'
+                                }">
+                                  <span class="block text-xs font-bold">${opt.short}</span>
+                                  <span class="block text-[10px] text-slate-500 mt-0.5">${opt.desc}</span>
+                                </button>
+                              `;
+                            }).join('')}
+                          </div>
+                        </div>
+                      `;
+                    }).join('')}
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+        return;
+      }
+
+      // RELATÓRIO INTEGRADO E LAUDO
+      const arsm = computeArsmResults();
+      const sp2 = computeSp2Results();
+      const avd = computeAvdResults();
+
+      if (!state.synthesisManuallyEdited) {
+        state.integratedSynthesis = buildAutoClinicalSynthesis(arsm, sp2, avd);
+      }
+
+      ws.innerHTML = `
+        <div class="space-y-6">
+          <!-- KPIs Consolidados -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 print-break-inside">
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs print-shadow-none">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-700">Avaliação Direta (Sessão)</span>
+              <h3 class="font-display font-bold text-base text-slate-900 mt-1">ARSM — Regulação Sensório-Motora</h3>
+              <div class="flex items-baseline justify-between mt-3">
+                <span class="font-display font-extrabold text-2xl text-slate-900">${arsm.globalPct}%</span>
+                <span class="text-xs text-slate-500">${arsm.totalRaw}/${arsm.maxTotal} pts (${arsm.totalAnswered}/25 itens)</span>
+              </div>
+              <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden mt-2">
+                <div class="h-full bg-indigo-600 rounded-full" style="width: ${arsm.globalPct}%"></div>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs print-shadow-none">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-brand-700">Avaliação Indireta (Família)</span>
+              <h3 class="font-display font-bold text-base text-slate-900 mt-1">Perfil Sensorial 2 (Winnie Dunn)</h3>
+              <div class="flex items-baseline justify-between mt-3">
+                <span class="font-display font-extrabold text-2xl text-slate-900">${sp2.totalAnswered}/86</span>
+                <span class="text-xs text-slate-500">${sp2.quadrants.filter(q => q.status.level >= 3).length} quadrantes acima da média</span>
+              </div>
+              <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden mt-2">
+                <div class="h-full bg-brand-600 rounded-full" style="width: ${Math.round((sp2.totalAnswered / 86) * 100)}%"></div>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs print-shadow-none">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">Participação Funcional</span>
+              <h3 class="font-display font-bold text-base text-slate-900 mt-1">Checklist de AVDs</h3>
+              <div class="flex items-baseline justify-between mt-3">
+                <span class="font-display font-extrabold text-2xl text-slate-900">${avd.globalPct}%</span>
+                <span class="text-xs text-slate-500">${avd.totalRaw}/${avd.maxTotal} pts (${avd.totalAnswered}/25 itens)</span>
+              </div>
+              <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden mt-2">
+                <div class="h-full bg-emerald-600 rounded-full" style="width: ${avd.globalPct}%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quadrantes do Perfil Sensorial 2 -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs print-shadow-none print-break-inside">
+            <h3 class="font-display font-bold text-base text-slate-900 mb-3">Quadrantes do Processamento Sensorial (Perfil Sensorial 2)</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+              ${sp2.quadrants.map(q => `
+                <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/60 space-y-2">
+                  <div class="flex items-center justify-between">
+                    <span class="font-display font-bold text-sm text-slate-900">${q.name}</span>
+                    <span class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-white border border-slate-200 text-slate-700">${q.raw}/${q.max}</span>
+                  </div>
+                  <p class="text-xs text-slate-600 leading-relaxed">${q.desc}</p>
+                  <span class="inline-block px-2.5 py-1 rounded-full text-xs font-bold ${q.status.color}">${q.status.label}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Tabelas Comparativas: ARSM, Seções PS2 e AVDs -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 print-break-inside">
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs print-shadow-none space-y-3">
+              <h3 class="font-display font-bold text-base text-slate-900">Desempenho por Domínio — ARSM</h3>
+              <div class="space-y-3">
+                ${arsm.domains.map(d => `
+                  <div class="space-y-1">
+                    <div class="flex items-center justify-between text-xs">
+                      <span class="font-semibold text-slate-800">${d.code} — ${d.name}</span>
+                      <span class="font-bold text-slate-700">${d.raw}/${d.max} (${d.pct}%)</span>
+                    </div>
+                    <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                      <div class="h-full bg-indigo-600 rounded-full" style="width: ${d.pct}%"></div>
+                    </div>
+                    ${state.arsmNotes[d.id] ? `<p class="text-[11px] text-slate-600 italic">Obs: ${state.arsmNotes[d.id]}</p>` : ''}
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs print-shadow-none space-y-3">
+              <h3 class="font-display font-bold text-base text-slate-900">Independência Funcional por Área — AVDs</h3>
+              <div class="space-y-3">
+                ${avd.areas.map(a => `
+                  <div class="space-y-1">
+                    <div class="flex items-center justify-between text-xs">
+                      <span class="font-semibold text-slate-800">${a.name}</span>
+                      <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${a.badgeClass}">${a.classification} (${a.pct}%)</span>
+                    </div>
+                    <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                      <div class="h-full bg-emerald-600 rounded-full" style="width: ${a.pct}%"></div>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+
+          <!-- Sistemas Sensoriais (9 Seções do Perfil Sensorial 2) -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs print-shadow-none print-break-inside">
+            <h3 class="font-display font-bold text-base text-slate-900 mb-3">Sistemas Sensoriais e Comportamentais (Perfil Sensorial 2)</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              ${sp2.sections.map(s => `
+                <div class="p-3.5 rounded-xl border border-slate-200 flex flex-col justify-between gap-2">
+                  <div class="flex items-start justify-between gap-2">
+                    <span class="text-xs font-bold text-slate-800">${s.name}</span>
+                    <span class="text-xs font-mono font-bold text-slate-600 shrink-0">${s.raw}/${s.max}</span>
+                  </div>
+                  <span class="self-start px-2.5 py-0.5 rounded-full text-[11px] font-bold ${s.status.color}">${s.status.label}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Parecer e Raciocínio Clínico Integrado -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs print-shadow-none space-y-3 print-break-inside">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="font-display font-bold text-base text-slate-900">Parecer Clínico Integrado &amp; Plano Terapêutico Ocupacional</h3>
+              <button type="button" onclick="regenerateClinicalSynthesis()" class="no-print px-3 py-1.5 rounded-lg text-xs font-semibold bg-brand-50 hover:bg-brand-100 text-brand-800 border border-brand-200 flex items-center gap-1.5 transition">
+                <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Atualizar Síntese Automática
+              </button>
+            </div>
+            <textarea id="clinical-synthesis-textarea" rows="8" oninput="state.integratedSynthesis = this.value; state.synthesisManuallyEdited = true" class="w-full p-3.5 rounded-xl border border-slate-300 text-xs text-slate-800 leading-relaxed focus:outline-none focus:border-brand-600">${state.integratedSynthesis}</textarea>
+
+            <!-- Assinatura Profissional -->
+            <div class="pt-6 mt-4 border-t border-slate-200 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+              <div class="text-[11px] text-slate-500">
+                ${brandingConfig.contactInfo ? `<p>${brandingConfig.contactInfo}</p>` : ''}
+                <p>Documento técnico emitido via ${brandingConfig.clinicName || 'TO Integra Kids'}.</p>
+              </div>
+              <div class="text-center sm:text-right">
+                <div class="w-64 border-b border-slate-400 mb-1 ml-auto"></div>
+                <p class="text-xs font-bold text-slate-900">${state.patient.therapist || brandingConfig.therapistName || 'Terapeuta Ocupacional'}</p>
+                <p class="text-[11px] text-slate-500">${brandingConfig.crefito || 'Terapia Ocupacional Pediátrica'}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function buildAutoClinicalSynthesis(arsm, sp2, avd) {
+      const child = state.patient.childName || 'O(A) paciente';
+      const flaggedQuads = sp2.quadrants.filter(q => q.status.level >= 3).map(q => `${q.name} (${q.status.label})`);
+      const flaggedSecs = sp2.sections.filter(s => s.status.level >= 3).map(s => s.name);
+      const weakArsm = arsm.domains.filter(d => d.answered > 0 && d.pct < 75).map(d => `${d.name} (${d.pct}%)`);
+      const supportAvds = avd.areas.filter(a => a.answered > 0 && a.pct < 75).map(a => `${a.name} (${a.classification})`);
+
+      const lines = [];
+      lines.push(`SÍNTESE DA AVALIAÇÃO TERAPÊUTICA OCUPACIONAL — ${child.toUpperCase()}`);
+      lines.push('');
+
+      if (arsm.totalAnswered > 0) {
+        lines.push(`1. Observação Direta em Sessão (ARSM): Desempenho global de ${arsm.globalPct}% (${arsm.totalRaw}/${arsm.maxTotal} pontos). ` +
+          (weakArsm.length > 0
+            ? `Principais demandas observadas em: ${weakArsm.join(', ')}.`
+            : `Apresentou boa regulação sensório-motora, estabilidade postural e práxis funcional nos domínios avaliados.`));
+      } else {
+        lines.push(`1. Observação Direta em Sessão (ARSM): Pendente de preenchimento pelo terapeuta.`);
+      }
+
+      if (sp2.totalAnswered > 0) {
+        lines.push(`2. Processamento Sensorial no Cotidiano (Perfil Sensorial 2): ` +
+          (flaggedQuads.length > 0
+            ? `Tendências atípicas identificadas nos quadrantes de ${flaggedQuads.join('; ')}. `
+            : `Quadrantes sensoriais dentro da faixa esperada para a maioria das crianças. `) +
+          (flaggedSecs.length > 0
+            ? `Sistemas sensoriais com maior impacto: ${flaggedSecs.join(', ')}.`
+            : ''));
+      } else {
+        lines.push(`2. Processamento Sensorial no Cotidiano (Perfil Sensorial 2): Aguardando respostas do cuidador.`);
+      }
+
+      if (avd.totalAnswered > 0) {
+        lines.push(`3. Autonomia e Participação nas AVDs: Índice global de independência de ${avd.globalPct}%. ` +
+          (supportAvds.length > 0
+            ? `Áreas que requerem mediação, treino funcional ou adaptações ambientais: ${supportAvds.join(', ')}.`
+            : `Demonstra independência funcional compatível com a rotina diária.`));
+      } else {
+        lines.push(`3. Autonomia e Participação nas AVDs: Aguardando preenchimento.`);
+      }
+
+      lines.push('');
+      lines.push('4. Diretrizes Terapêuticas Sugeridas: Intervenção em Terapia Ocupacional com abordagem de Integração Sensorial de Ayres®, graduação de desafios motores e práxis, treino funcional de AVDs e orientação continuada aos cuidadores.');
+
+      return lines.join('\n');
+    }
+
+    function regenerateClinicalSynthesis() {
+      state.synthesisManuallyEdited = false;
+      renderClinicianWorkspace();
+      showToast('Parecer clínico atualizado com os escores atuais!');
+    }
+
+    function printClinicalReport() {
+      if (state.activeTab !== 'REPORT') {
+        switchClinicianTab('REPORT');
+      }
+      const titleEl = document.getElementById('print-clinic-title');
+      const therEl = document.getElementById('print-therapist-info');
+      const dateEl = document.getElementById('print-eval-date');
+
+      if (titleEl) titleEl.textContent = `${brandingConfig.clinicName || 'TO Integra Kids'} — Relatório Clínico de Terapia Ocupacional`;
+      if (therEl) therEl.textContent = state.patient.therapist || brandingConfig.therapistName || '';
+      if (dateEl) dateEl.textContent = `Data: ${state.patient.evalDate || new Date().toLocaleDateString('pt-BR')}`;
+
+      setTimeout(() => window.print(), 150);
+    }
+
+    // =========================================================================
+    // 6. LINK DA FAMÍLIA, QR CODE, DEVOLUÇÃO E IMPORTAÇÃO GOOGLE FORMS
+    // =========================================================================
+
+    function getSelectedShareScope() {
+      const checked = document.querySelector('input[name="family-scope"]:checked');
+      return checked ? checked.value : 'BOTH';
+    }
+
+    function openShareFamilyModal(defaultScope) {
+      if (defaultScope) {
+        const radio = document.querySelector(`input[name="family-scope"][value="${defaultScope}"]`);
+        if (radio) radio.checked = true;
+      }
+      const childInput = document.getElementById('share-child');
+      const clinicInput = document.getElementById('share-clinic');
+      if (childInput && !childInput.value) childInput.value = state.patient.childName || '';
+      if (clinicInput && !clinicInput.value) {
+        clinicInput.value = [state.patient.therapist, state.patient.clinic].filter(Boolean).join(' • ');
+      }
+
+      const warnEl = document.getElementById('local-file-warning');
+      if (warnEl) {
+        if (window.location.protocol === 'file:') {
+          warnEl.classList.remove('hidden');
+        } else {
+          warnEl.classList.add('hidden');
+        }
+      }
+
+      openModal('modal-share-family');
+      updateShareLinkAndQr();
+    }
+
+    function buildFamilyShareUrl() {
+      const scope = getSelectedShareScope();
+      const childName = (document.getElementById('share-child')?.value || '').trim();
+      const clinicInfo = (document.getElementById('share-clinic')?.value || '').trim();
       const payload = {
         v: 1,
         scope,
+        childName,
+        clinicInfo,
         clinicName: brandingConfig.clinicName || DEFAULT_BRANDING.clinicName,
-        primaryColor: brandingConfig.primaryColor || DEFAULT_BRANDING.primaryColor,
-        secondaryColor: brandingConfig.secondaryColor || DEFAULT_BRANDING.secondaryColor,
-        childName: (document.getElementById('share-child')?.value || state.patient.childName || '').trim(),
-        clinicInfo: (document.getElementById('share-clinic')?.value || defaultClinic).trim(),
-        customTexts: Object.keys(relevantCustomTexts).length > 0 ? relevantCustomTexts : undefined
+        primaryColor: brandingConfig.primaryColor || '#0d9488',
+        secondaryColor: brandingConfig.secondaryColor || '#0284c7',
+        customQuestions: Object.keys(customQuestionsMap).length > 0 ? customQuestionsMap : undefined
       };
-      const encoded = utf8ToBase64Url(JSON.stringify(payload));
-      const base = `${window.location.origin}${window.location.pathname}`;
-      return `${base}#familia=${encoded}`;
+      const baseUrl = window.location.href.split('#')[0];
+      return `${baseUrl}#familia=${utf8ToBase64Url(JSON.stringify(payload))}`;
     }
 
     function updateShareLinkAndQr() {
       const url = buildFamilyShareUrl();
-      const input = document.getElementById('share-url-output');
-      if (input) input.value = url;
+      const output = document.getElementById('share-url-output');
+      if (output) output.value = url;
 
-      const qrBox = document.getElementById('qr-render-area');
-      if (!qrBox) return;
-      qrBox.innerHTML = '';
-
-      if (typeof qrcode === 'function') {
-        try {
-          const qr = qrcode(0, 'M');
+      const qrContainer = document.getElementById('qr-render-area');
+      if (!qrContainer) return;
+      qrContainer.innerHTML = '';
+      try {
+        if (typeof qrcode === 'function') {
+          const qr = qrcode(0, 'L');
           qr.addData(url);
           qr.make();
-          qrBox.innerHTML = qr.createSvgTag({ cellSize: 4, margin: 2, scalable: true });
-          const svg = qrBox.querySelector('svg');
+          qrContainer.innerHTML = qr.createSvgTag({ cellSize: 3, margin: 2, scalable: true });
+          const svg = qrContainer.querySelector('svg');
           if (svg) {
-            svg.style.width = '144px';
-            svg.style.height = '144px';
+            svg.style.width = '100%';
+            svg.style.height = '100%';
           }
-        } catch (err) {
-          qrBox.innerHTML = '<span class="text-[11px] text-slate-500 text-center">Use o botão Copiar Link ao lado.</span>';
         }
+      } catch (e) {
+        qrContainer.innerHTML = '<span class="text-[11px] text-slate-400 text-center">Use o botão Copiar Link ao lado</span>';
       }
     }
 
     function copyShareUrl() {
-      const url = document.getElementById('share-url-output').value;
+      const url = document.getElementById('share-url-output')?.value || buildFamilyShareUrl();
       copyTextSafe(url);
-      showToast('Link da família copiado!');
+      showToast('Link direto da família copiado!');
     }
 
     function copyWhatsAppInvite() {
-      const url = document.getElementById('share-url-output').value;
-      const child = document.getElementById('share-child').value || 'seu(sua) filho(a)';
-      const scope = getSelectedShareScope();
-      const formLabel = scope === 'SP2'
-        ? 'o questionário Perfil Sensorial 2'
-        : scope === 'AVD'
-          ? 'o Checklist de Atividades de Vida Diária (AVDs)'
-          : 'os formulários de Perfil Sensorial 2 e Checklist de AVDs';
-
-      const msg = `Olá! Segue o link seguro da Terapia Ocupacional para preencher ${formLabel} referente a ${child}.\n\n` +
-        `Acesse pelo celular ou computador:\n${url}\n\n` +
-        `Ao finalizar, basta clicar em "Concluir e Gerar Código para TO" e me enviar o código gerado por aqui. Muito obrigado(a)!`;
-
+      const url = document.getElementById('share-url-output')?.value || buildFamilyShareUrl();
+      const child = (document.getElementById('share-child')?.value || state.patient.childName || 'a criança').trim();
+      const clinic = brandingConfig.clinicName || 'Terapia Ocupacional';
+      const msg = `Olá! Segue o link seguro de *${clinic}* para preenchimento do questionário da família referente a *${child}*:\n\n${url}\n\nVocê pode responder pelo celular ou computador. Ao finalizar, clique em *"Concluir e Gerar Código para TO"* e nos envie o código gerado.`;
       copyTextSafe(msg);
-      showToast('Mensagem pronta para WhatsApp copiada!');
+      showToast('Convite formatado para WhatsApp copiado!');
     }
 
     function previewFamilyInterface() {
       const url = buildFamilyShareUrl();
+      const hashPart = url.split('#')[1];
       closeModal('modal-share-family');
-      window.location.hash = url.split('#')[1];
-      activateFamilyModeFromHash();
+      if (hashPart) {
+        window.location.hash = hashPart;
+        activateFamilyModeFromHash();
+      }
     }
 
     function saveFamilyDraftToStorage() {
-      if (!state.familyMode.active) return;
       try {
         const draft = {
-          childName: state.patient.childName,
-          respondent: state.patient.respondent,
+          childName: state.patient.childName || '',
+          respondent: state.patient.respondent || '',
           sp2: state.responses.SP2,
-          avd: state.responses.AVD,
-          updatedAt: new Date().toISOString()
+          avd: state.responses.AVD
         };
         localStorage.setItem(FAMILY_DRAFT_KEY, JSON.stringify(draft));
       } catch (e) {
@@ -1936,21 +2622,17 @@
       }
     }
 
-    function restoreFamilyDraftFromStorage() {
+    function loadFamilyDraftFromStorage() {
       try {
         const raw = localStorage.getItem(FAMILY_DRAFT_KEY);
         if (!raw) return;
         const draft = JSON.parse(raw);
         if (draft.childName && !state.patient.childName) state.patient.childName = draft.childName;
         if (draft.respondent && !state.patient.respondent) state.patient.respondent = draft.respondent;
-        if (draft.sp2 && typeof draft.sp2 === 'object') {
-          state.responses.SP2 = { ...draft.sp2, ...state.responses.SP2 };
-        }
-        if (draft.avd && typeof draft.avd === 'object') {
-          state.responses.AVD = { ...draft.avd, ...state.responses.AVD };
-        }
+        if (draft.sp2) state.responses.SP2 = { ...draft.sp2, ...state.responses.SP2 };
+        if (draft.avd) state.responses.AVD = { ...draft.avd, ...state.responses.AVD };
       } catch (e) {
-        // Ignora falha
+        // Ignora erro
       }
     }
 
@@ -1959,8 +2641,8 @@
       state.responses.SP2 = {};
       state.responses.AVD = {};
       state.patient.respondent = '';
-      document.getElementById('fam-input-respondent').value = '';
-      document.getElementById('family-done-card').classList.add('hidden');
+      const respEl = document.getElementById('fam-input-respondent');
+      if (respEl) respEl.value = '';
       renderFamilyView();
       showToast('Rascunho limpo.', 'info');
     }
@@ -1974,41 +2656,41 @@
       }
 
       try {
-        const rawB64 = hash.slice('#familia='.length);
-        const decoded = JSON.parse(base64UrlToUtf8(rawB64));
-        const validScope = ['SP2', 'AVD', 'BOTH'].includes(decoded.scope) ? decoded.scope : 'BOTH';
-
+        const encoded = hash.slice('#familia='.length);
+        const decoded = JSON.parse(base64UrlToUtf8(encoded));
         state.familyMode.active = true;
-        state.familyMode.scope = validScope;
-        state.familyMode.currentFamilyTab = validScope === 'AVD' ? 'AVD' : 'SP2';
-
-        // Aplica textos personalizados enviados pelo terapeuta no link da família
-        if (decoded.customTexts && typeof decoded.customTexts === 'object') {
-          customQuestionsMap = { ...customQuestionsMap, ...decoded.customTexts };
-        }
+        state.familyMode.scope = ['SP2', 'AVD', 'BOTH'].includes(decoded.scope) ? decoded.scope : 'BOTH';
+        state.familyMode.currentFamilyTab = state.familyMode.scope === 'AVD' ? 'AVD' : 'SP2';
 
         if (decoded.childName) state.patient.childName = decoded.childName;
-        restoreFamilyDraftFromStorage();
-
+        if (decoded.customQuestions && typeof decoded.customQuestions === 'object') {
+          customQuestionsMap = { ...customQuestionsMap, ...decoded.customQuestions };
+        }
         if (decoded.primaryColor || decoded.secondaryColor) {
           applyPaletteVariables(decoded.primaryColor || '#0d9488', decoded.secondaryColor || '#0284c7');
         }
-        const familyTag = document.getElementById('family-brand-tag');
-        if (familyTag && decoded.clinicName) {
-          familyTag.textContent = `Questionário da Família • ${decoded.clinicName}`;
+
+        const tagEl = document.getElementById('family-brand-tag');
+        if (tagEl && decoded.clinicName) {
+          tagEl.textContent = `Questionário da Família • ${decoded.clinicName}`;
+        }
+        const subEl = document.getElementById('family-header-subtitle');
+        if (subEl && decoded.clinicInfo) {
+          subEl.textContent = `Solicitado por: ${decoded.clinicInfo}`;
         }
 
+        loadFamilyDraftFromStorage();
         document.body.classList.add('is-family-mode');
-        document.getElementById('fam-input-child').value = state.patient.childName || '';
-        document.getElementById('fam-input-respondent').value = state.patient.respondent || '';
-        document.getElementById('family-header-subtitle').textContent = decoded.clinicInfo
-          ? `Solicitado por: ${decoded.clinicInfo} • Preenchimento confidencial sem pontuações.`
-          : 'Responda considerando o comportamento habitual da criança no dia a dia.';
+
+        const childInput = document.getElementById('fam-input-child');
+        const respInput = document.getElementById('fam-input-respondent');
+        if (childInput) childInput.value = state.patient.childName || '';
+        if (respInput) respInput.value = state.patient.respondent || '';
 
         renderFamilyView();
         if (window.lucide) lucide.createIcons();
         return true;
-      } catch (err) {
+      } catch (e) {
         return false;
       }
     }
@@ -2024,6 +2706,11 @@
       if (window.lucide) lucide.createIcons();
     }
 
+    function scrollToFamilySection(elementId) {
+      const el = document.getElementById(elementId);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
     function switchFamilyFormTab(tab) {
       state.familyMode.currentFamilyTab = tab;
       renderFamilyView();
@@ -2035,33 +2722,28 @@
       renderFamilyView();
     }
 
-    function scrollToFamilySection(sectionId) {
-      const target = document.getElementById(sectionId);
-      if (target) {
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-    }
-
     function renderFamilyView() {
       const scope = state.familyMode.scope;
       const tabButtonsEl = document.getElementById('family-tab-buttons');
 
-      if (scope === 'BOTH') {
-        tabButtonsEl.innerHTML = `
-          <button onclick="switchFamilyFormTab('SP2')" class="px-3.5 py-2 rounded-xl text-xs font-bold transition ${
-            state.familyMode.currentFamilyTab === 'SP2'
-              ? 'bg-brand-600 text-white shadow-2xs'
-              : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
-          }">1. Perfil Sensorial 2 (86 itens)</button>
-          <button onclick="switchFamilyFormTab('AVD')" class="px-3.5 py-2 rounded-xl text-xs font-bold transition ${
-            state.familyMode.currentFamilyTab === 'AVD'
-              ? 'bg-brand-600 text-white shadow-2xs'
-              : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
-          }">2. Checklist de AVDs (25 itens)</button>
-        `;
-      } else {
-        const singleLabel = scope === 'SP2' ? 'Perfil Sensorial 2 (86 itens)' : 'Checklist de AVDs (25 itens)';
-        tabButtonsEl.innerHTML = `<span class="px-3 py-1.5 rounded-lg bg-brand-50 text-brand-800 border border-brand-200 text-xs font-bold">${singleLabel}</span>`;
+      if (tabButtonsEl) {
+        if (scope === 'BOTH') {
+          tabButtonsEl.innerHTML = `
+            <button type="button" onclick="switchFamilyFormTab('SP2')" class="px-3.5 py-2 rounded-xl text-xs font-bold transition ${
+              state.familyMode.currentFamilyTab === 'SP2'
+                ? 'bg-brand-600 text-white shadow-2xs'
+                : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+            }">1. Perfil Sensorial 2 (86 itens)</button>
+            <button type="button" onclick="switchFamilyFormTab('AVD')" class="px-3.5 py-2 rounded-xl text-xs font-bold transition ${
+              state.familyMode.currentFamilyTab === 'AVD'
+                ? 'bg-brand-600 text-white shadow-2xs'
+                : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+            }">2. Checklist de AVDs (25 itens)</button>
+          `;
+        } else {
+          const singleLabel = scope === 'SP2' ? 'Perfil Sensorial 2 (86 itens)' : 'Checklist de AVDs (25 itens)';
+          tabButtonsEl.innerHTML = `<span class="px-3 py-1.5 rounded-lg bg-brand-50 text-brand-800 border border-brand-200 text-xs font-bold">${singleLabel}</span>`;
+        }
       }
 
       let totalItems = 0;
@@ -2074,15 +2756,20 @@
         totalItems += 25;
         answeredItems += Object.keys(state.responses.AVD).length;
       }
-      const pct = totalItems > 0 ? Math.round((answeredItems / totalItems) * 100) : 0;
-      document.getElementById('family-progress-label').textContent = `${answeredItems} de ${totalItems} itens respondidos (${pct}%)`;
-      document.getElementById('family-progress-fill').style.width = `${pct}%`;
 
+      const pct = totalItems > 0 ? Math.round((answeredItems / totalItems) * 100) : 0;
+      const progLabel = document.getElementById('family-progress-label');
+      const progFill = document.getElementById('family-progress-fill');
       const mobProg = document.getElementById('family-mobile-progress');
+
+      if (progLabel) progLabel.textContent = `${answeredItems} de ${totalItems} itens respondidos (${pct}%)`;
+      if (progFill) progFill.style.width = `${pct}%`;
       if (mobProg) mobProg.textContent = `${answeredItems}/${totalItems} (${pct}%)`;
 
       const quickNav = document.getElementById('family-quick-nav');
       const container = document.getElementById('family-items-container');
+      if (!container) return;
+
       const activeForm = state.familyMode.currentFamilyTab;
 
       if (activeForm === 'SP2') {
@@ -2092,7 +2779,7 @@
             const complete = doneCount === sec.items.length;
             return `<button type="button" onclick="scrollToFamilySection('fam-sec-${sec.id}')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold whitespace-nowrap border transition ${
               complete ? 'bg-emerald-50 text-emerald-800 border-emerald-200' : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100'
-            }">${idx + 1}. ${sec.name.replace('Processamento ', '').replace(' Associadas ao Processamento Sensorial', '').replace(' Associada ao Processamento Sensorial', '')} (${doneCount}/${sec.items.length})</button>`;
+            }">${idx + 1}. ${sec.name.replace('Processamento ', '').split(' ')[0]} (${doneCount}/${sec.items.length})</button>`;
           }).join('');
         }
 
@@ -2114,7 +2801,41 @@
                     <div class="grid grid-cols-2 sm:grid-cols-6 gap-2">
                       ${SP2_DATA.scale.map(opt => {
                         const active = chosen === opt.value;
-// ... existing code ... -->
+                        return `
+                          <button type="button" onclick="setFamilyAnswer('SP2', '${item.id}', ${opt.value})" class="p-2.5 rounded-xl border text-center transition ${
+                            active
+                              ? 'border-brand-600 bg-brand-50 text-brand-950 ring-1 ring-brand-600'
+                              : 'border-slate-200 bg-white hover:bg-slate-50 text-slate-700'
+                          }">
+                            <span class="block text-xs font-bold">${opt.label}</span>
+                            <span class="block text-[10px] text-slate-500 mt-0.5">${opt.desc}</span>
+                          </button>
+                        `;
+                      }).join('')}
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `).join('');
+      } else {
+        if (quickNav) {
+          quickNav.innerHTML = AVD_DATA.areas.map((area, idx) => {
+            const doneCount = area.items.filter(i => state.responses.AVD[i.id] !== undefined).length;
+            const complete = doneCount === area.items.length;
+            return `<button type="button" onclick="scrollToFamilySection('fam-area-${area.id}')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold whitespace-nowrap border transition ${
+              complete ? 'bg-emerald-50 text-emerald-800 border-emerald-200' : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100'
+            }">${idx + 1}. ${area.name.split(' ')[0]} (${doneCount}/${area.items.length})</button>`;
+          }).join('');
+        }
+
+        container.innerHTML = AVD_DATA.areas.map((area, aIdx) => `
+          <div id="fam-area-${area.id}" class="bg-white rounded-2xl border border-slate-200 shadow-2xs overflow-hidden scroll-mt-4">
+            <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+              <h3 class="font-display font-bold text-sm text-slate-900">${aIdx + 1}. ${area.name}</h3>
+              <span class="text-xs font-semibold text-slate-500">${area.items.filter(i => state.responses.AVD[i.id] !== undefined).length}/${area.items.length}</span>
+            </div>
             <div class="divide-y divide-slate-100">
               ${area.items.map(item => {
                 const chosen = state.responses.AVD[item.id];
@@ -2127,34 +2848,283 @@
                     <div class="grid grid-cols-1 sm:grid-cols-5 gap-2">
                       ${AVD_DATA.scale.map(opt => {
                         const active = chosen === opt.value;
-// ... existing code ... -->
-      SP2_DATA.sections.forEach(sec => {
-        lines.push(`[${sec.name}]`);
-        sec.items.forEach(it => lines.push(`${it.num}. ${getItemText(it)}`));
-        lines.push('');
-      });
-      lines.push('--- PARTE 2: CHECKLIST DE AVDs (25 ITENS) ---');
-      lines.push('Opções de múltipla escolha / grade: Independente | Supervisão / Pistas | Ajuda Moderada | Ajuda Máxima | Não Realiza');
-      lines.push('');
-      AVD_DATA.areas.forEach(area => {
-        lines.push(`[${area.name}]`);
-        area.items.forEach(it => lines.push(`${it.num}. ${getItemText(it)}`));
-        lines.push('');
+                        return `
+                          <button type="button" onclick="setFamilyAnswer('AVD', '${item.id}', ${opt.value})" class="p-2.5 rounded-xl border text-left transition ${
+                            active
+                              ? 'border-brand-600 bg-brand-50 text-brand-950 ring-1 ring-brand-600'
+                              : 'border-slate-200 bg-white hover:bg-slate-50 text-slate-700'
+                          }">
+                            <span class="block text-xs font-bold">${opt.short.replace(/^\d+\s•\s/, '')}</span>
+                            <span class="block text-[10px] text-slate-500 mt-0.5">${opt.desc}</span>
+                          </button>
+                        `;
+                      }).join('')}
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `).join('');
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function generateFamilyReturnCode() {
+      const payload = {
+        app: 'TO_INTEGRA_KIDS_FAMILY_RETURN',
+        v: 1,
+        submittedAt: new Date().toISOString(),
+        childName: state.patient.childName || '',
+        respondent: state.patient.respondent || '',
+        sp2: state.responses.SP2,
+        avd: state.responses.AVD
+      };
+      const code = `TO-RESP:${utf8ToBase64Url(JSON.stringify(payload))}`;
+      const doneCard = document.getElementById('family-done-card');
+      const box = document.getElementById('family-return-code-box');
+      if (box) box.value = code;
+      if (doneCard) {
+        doneCard.classList.remove('hidden');
+        doneCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+      showToast('Código de respostas gerado com sucesso!');
+    }
+
+    function copyFamilyReturnCode() {
+      const code = document.getElementById('family-return-code-box')?.value || '';
+      copyTextSafe(code);
+      showToast('Código copiado! Cole no WhatsApp do terapeuta.');
+    }
+
+    function sendFamilyReturnViaWhatsApp() {
+      const code = document.getElementById('family-return-code-box')?.value || '';
+      const child = state.patient.childName || 'a criança';
+      const text = encodeURIComponent(`Olá! Seguem as respostas do questionário da Terapia Ocupacional referente a ${child}:\n\n${code}`);
+      window.open(`https://wa.me/?text=${text}`, '_blank');
+    }
+
+    function downloadFamilyReturnJson() {
+      const payload = {
+        app: 'TO_INTEGRA_KIDS_FAMILY_RETURN',
+        v: 1,
+        submittedAt: new Date().toISOString(),
+        childName: state.patient.childName || '',
+        respondent: state.patient.respondent || '',
+        sp2: state.responses.SP2,
+        avd: state.responses.AVD
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `respostas-familia-${(state.patient.childName || 'crianca').toLowerCase().replace(/\s+/g, '-')}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function switchImportSourceTab(tab) {
+      const codeTab = document.getElementById('imp-tab-code');
+      const formsTab = document.getElementById('imp-tab-forms');
+      const codePanel = document.getElementById('imp-panel-code');
+      const formsPanel = document.getElementById('imp-panel-forms');
+
+      if (tab === 'CODE') {
+        codeTab.className = 'px-3.5 py-2 rounded-t-xl text-xs font-bold border-b-2 border-brand-600 text-brand-700 bg-brand-50/50 transition';
+        formsTab.className = 'px-3.5 py-2 rounded-t-xl text-xs font-bold border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition flex items-center gap-1.5';
+        codePanel.classList.remove('hidden');
+        formsPanel.classList.add('hidden');
+      } else {
+        formsTab.className = 'px-3.5 py-2 rounded-t-xl text-xs font-bold border-b-2 border-brand-600 text-brand-700 bg-brand-50/50 transition flex items-center gap-1.5';
+        codeTab.className = 'px-3.5 py-2 rounded-t-xl text-xs font-bold border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition';
+        formsPanel.classList.remove('hidden');
+        codePanel.classList.add('hidden');
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function readFamilyResponseFile(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        const ta = document.getElementById('import-family-textarea');
+        if (ta) ta.value = e.target.result;
+      };
+      reader.readAsText(file);
+    }
+
+    function processImportedFamilyPayload() {
+      const raw = (document.getElementById('import-family-textarea')?.value || '').trim();
+      if (!raw) {
+        showToast('Cole o código TO-RESP:... ou selecione o arquivo .json.', 'error');
+        return;
+      }
+
+      try {
+        let data = null;
+        if (raw.startsWith('TO-RESP:')) {
+          data = JSON.parse(base64UrlToUtf8(raw.slice('TO-RESP:'.length).trim()));
+        } else {
+          data = JSON.parse(raw);
+        }
+
+        if (!data || typeof data !== 'object') {
+          throw new Error('Formato inválido');
+        }
+
+        if (data.childName) state.patient.childName = data.childName;
+        if (data.respondent) state.patient.respondent = data.respondent;
+
+        let importedCount = 0;
+        if (data.sp2 && typeof data.sp2 === 'object') {
+          Object.entries(data.sp2).forEach(([k, v]) => {
+            if (typeof v === 'number') {
+              state.responses.SP2[k] = v;
+              importedCount++;
+            }
+          });
+        }
+        if (data.avd && typeof data.avd === 'object') {
+          Object.entries(data.avd).forEach(([k, v]) => {
+            if (typeof v === 'number') {
+              state.responses.AVD[k] = v;
+              importedCount++;
+            }
+          });
+        }
+
+        state.synthesisManuallyEdited = false;
+        populatePatientInputs();
+        closeModal('modal-import-family');
+        switchClinicianTab('REPORT');
+        showToast(`${importedCount} respostas importadas e integradas ao relatório!`);
+      } catch (err) {
+        showToast('Código inválido ou incompleto. Verifique se copiou todo o texto.', 'error');
+      }
+    }
+
+    function parseSp2Token(token) {
+      const norm = normalizeTextToken(token);
+      if (!norm) return null;
+      if (/^[0-5]$/.test(norm)) return Number(norm);
+      if (norm.includes('quase sempre') || norm.includes('90%')) return 5;
+      if (norm.includes('frequentemente') || norm.includes('75%')) return 4;
+      if (norm.includes('metade') || norm.includes('50%')) return 3;
+      if (norm.includes('ocasionalmente') || norm.includes('25%')) return 2;
+      if (norm.includes('quase nunca') || norm.includes('10%')) return 1;
+      if (norm.includes('nao se aplica') || norm.includes('sem oportunidade')) return 0;
+      return null;
+    }
+
+    function parseAvdToken(token) {
+      const norm = normalizeTextToken(token);
+      if (!norm) return null;
+      if (/^[0-4]$/.test(norm)) return Number(norm);
+      if (norm.includes('independente') || norm.includes('autonomia')) return 4;
+      if (norm.includes('supervisao') || norm.includes('pistas')) return 3;
+      if (norm.includes('ajuda moderada') || norm.includes('parcialmente')) return 2;
+      if (norm.includes('ajuda maxima') || norm.includes('fisica total')) return 1;
+      if (norm.includes('nao realiza') || norm.includes('recusa')) return 0;
+      return null;
+    }
+
+    function processGoogleFormsRowImport() {
+      const raw = (document.getElementById('forms-row-textarea')?.value || '').trim();
+      const target = document.getElementById('forms-import-target')?.value || 'SP2';
+      if (!raw) {
+        showToast('Cole a linha copiada da planilha do Google Forms.', 'error');
+        return;
+      }
+
+      const cells = raw.includes('\t')
+        ? raw.split('\t').map(c => c.trim())
+        : raw.split(';').map(c => c.trim());
+
+      const answerValues = [];
+      const metaStrings = [];
+
+      cells.forEach(cell => {
+        const vSp2 = parseSp2Token(cell);
+        const vAvd = parseAvdToken(cell);
+        if (vSp2 !== null || vAvd !== null) {
+          answerValues.push(cell);
+        } else if (cell && !/^\d{1,2}\/\d{1,2}\/\d{2,4}/.test(cell)) {
+          metaStrings.push(cell);
+        }
       });
 
+      if (metaStrings[0] && !state.patient.childName) state.patient.childName = metaStrings[0];
+      if (metaStrings[1] && !state.patient.respondent) state.patient.respondent = metaStrings[1];
+
+      let count = 0;
+      if (target === 'SP2' || target === 'BOTH') {
+        for (let i = 0; i < Math.min(86, answerValues.length); i++) {
+          const val = parseSp2Token(answerValues[i]);
+          if (val !== null) {
+            state.responses.SP2[`sp2_${i + 1}`] = val;
+            count++;
+          }
+        }
+      }
+      if (target === 'AVD') {
+        for (let i = 0; i < Math.min(25, answerValues.length); i++) {
+          const val = parseAvdToken(answerValues[i]);
+          if (val !== null) {
+            state.responses.AVD[`avd_${i + 1}`] = val;
+            count++;
+          }
+        }
+      } else if (target === 'BOTH' && answerValues.length > 86) {
+        for (let i = 0; i < Math.min(25, answerValues.length - 86); i++) {
+          const val = parseAvdToken(answerValues[86 + i]);
+          if (val !== null) {
+            state.responses.AVD[`avd_${i + 1}`] = val;
+            count++;
+          }
+        }
+      }
+
+      if (count === 0) {
+        showToast('Nenhuma resposta válida reconhecida na linha colada.', 'error');
+        return;
+      }
+
+      state.synthesisManuallyEdited = false;
+      populatePatientInputs();
+      closeModal('modal-import-family');
+      switchClinicianTab('REPORT');
+      showToast(`${count} respostas do Google Forms importadas com sucesso!`);
+    }
+
+    function copyGoogleFormsTemplateGuide() {
+      const lines = [];
+      lines.push('=== PERGUNTAS PARA GOOGLE FORMS (TO INTEGRA KIDS) ===');
+      lines.push('1. Nome da Criança (Resposta curta)');
+      lines.push('2. Quem está respondendo (Resposta curta)');
+      lines.push('');
+      lines.push('--- PERFIL SENSORIAL 2 (Opções: Quase Sempre | Frequentemente | Metade do Tempo | Ocasionalmente | Quase Nunca | Não se Aplica) ---');
+      SP2_DATA.sections.forEach(s => {
+        s.items.forEach(it => lines.push(`${it.num}. ${getItemText(it)}`));
+      });
+      lines.push('');
+      lines.push('--- CHECKLIST DE AVDs (Opções: Independente | Supervisão / Pistas | Ajuda Moderada | Ajuda Máxima | Não Realiza) ---');
+      AVD_DATA.areas.forEach(a => {
+        a.items.forEach(it => lines.push(`${it.num}. ${getItemText(it)}`));
+      });
       copyTextSafe(lines.join('\n'));
-      showToast('Lista completa dos 86 itens (PS2) + 25 itens (AVDs) copiada para montar seu Google Forms!');
+      showToast('Lista de perguntas copiada para montar no Google Forms!');
     }
 
     // =========================================================================
-    // 7. PERSISTÊNCIA LOCAL DE PRONTUÁRIOS E BACKUP
+    // 7. PRONTUÁRIOS SALVOS NO NAVEGADOR, BACKUP E CASO EXEMPLO
     // =========================================================================
 
     function getSavedEvaluationsList() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        const parsed = raw ? JSON.parse(raw) : [];
-        return Array.isArray(parsed) ? parsed : [];
+        const list = raw ? JSON.parse(raw) : [];
+        return Array.isArray(list) ? list : [];
       } catch (e) {
         return [];
       }
@@ -2180,7 +3150,7 @@
         integratedSynthesis: state.integratedSynthesis
       };
       list.unshift(record);
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(list.slice(0, 50)));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list.slice(0, 40)));
       updateSavedCounterBadge();
       showToast('Avaliação salva no prontuário local!');
     }
@@ -2188,6 +3158,8 @@
     function openSavedPatientsModal() {
       const list = getSavedEvaluationsList();
       const container = document.getElementById('saved-patients-list');
+      if (!container) return;
+
       if (list.length === 0) {
         container.innerHTML = `<p class="text-xs text-slate-500 text-center py-8">Nenhuma avaliação salva ainda. Clique em <strong>Salvar</strong> no topo após preencher um paciente.</p>`;
       } else {
@@ -2198,8 +3170,8 @@
               <p class="text-[11px] text-slate-500">Salvo em ${item.savedAt} • ${item.patient.therapist || 'TO'}</p>
             </div>
             <div class="flex items-center gap-2">
-              <button onclick="loadSavedEvaluation('${item.id}')" class="px-3 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold transition">Abrir</button>
-              <button onclick="deleteSavedEvaluation('${item.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition" title="Excluir">
+              <button type="button" onclick="loadSavedEvaluation('${item.id}')" class="px-3 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold transition">Abrir</button>
+              <button type="button" onclick="deleteSavedEvaluation('${item.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition" title="Excluir">
                 <i data-lucide="trash-2" class="w-4 h-4"></i>
               </button>
             </div>
@@ -2237,18 +3209,14 @@
 
     function exportAllRecordsBackup() {
       const list = getSavedEvaluationsList();
-      if (list.length === 0) {
-        showToast('Não há prontuários salvos para exportar.', 'info');
-        return;
-      }
-      const blob = new Blob([JSON.stringify({ app: 'TO_INTEGRA_KIDS_BACKUP', exportedAt: new Date().toISOString(), records: list }, null, 2)], { type: 'application/json' });
+      const blob = new Blob([JSON.stringify(list, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
       a.download = `backup-prontuarios-to-${new Date().toISOString().slice(0, 10)}.json`;
       a.click();
       URL.revokeObjectURL(url);
-      showToast('Backup completo exportado!');
+      showToast('Backup dos prontuários exportado!');
     }
 
     function importAllRecordsBackup(event) {
@@ -2257,20 +3225,16 @@
       const reader = new FileReader();
       reader.onload = e => {
         try {
-          const parsed = JSON.parse(e.target.result);
-          const records = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.records) ? parsed.records : null);
-          if (!records) {
-            showToast('Arquivo de backup inválido.', 'error');
-            return;
-          }
+          const imported = JSON.parse(e.target.result);
+          if (!Array.isArray(imported)) throw new Error('Formato inválido');
           const current = getSavedEvaluationsList();
-          const merged = [...records, ...current].slice(0, 50);
+          const merged = [...imported, ...current].slice(0, 50);
           localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
           updateSavedCounterBadge();
           openSavedPatientsModal();
-          showToast(`${records.length} prontuários restaurados com sucesso!`);
+          showToast(`${imported.length} prontuários restaurados!`);
         } catch (err) {
-          showToast('Erro ao ler o arquivo de backup.', 'error');
+          showToast('Arquivo de backup inválido.', 'error');
         }
       };
       reader.readAsText(file);
@@ -2293,6 +3257,7 @@
       populatePatientInputs();
       updateNavigationBadges();
       renderClinicianWorkspace();
+      if (window.lucide) lucide.createIcons();
       showToast('Formulários limpos para novo atendimento.', 'info');
     }
 
@@ -2342,8 +3307,8 @@
     // =========================================================================
 
     window.addEventListener('DOMContentLoaded', () => {
-      loadBrandingFromStorage();
       loadCustomQuestionsFromStorage();
+      loadBrandingFromStorage();
       populatePatientInputs();
       updateSavedCounterBadge();
       updateNavigationBadges();
