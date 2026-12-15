@@ -242,6 +242,85 @@
   </div>
 
   <!-- ======================================================================= -->
+  <!-- MODAL 1.2: EDITOR VISUAL DE PERGUNTAS (SEM EDITAR CÓDIGO)               -->
+  <!-- ======================================================================= -->
+  <div id="modal-question-editor" onclick="if(event.target===this) closeQuestionEditorModal()" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-4xl w-full max-h-[92vh] flex flex-col">
+      <!-- Cabeçalho do Modal -->
+      <div class="p-5 border-b border-slate-100 flex items-center justify-between bg-slate-50 rounded-t-2xl shrink-0">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-brand-100 text-brand-700 flex items-center justify-center">
+            <i data-lucide="file-edit" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h2 class="font-display font-bold text-slate-900 text-base">Editor Visual de Perguntas</h2>
+              <span id="qe-edited-badge" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-brand-100 text-brand-800">0 editadas</span>
+            </div>
+            <p class="text-xs text-slate-500">Adapte o enunciado de qualquer item. As alterações são salvas e enviadas automaticamente no link da família.</p>
+          </div>
+        </div>
+        <button onclick="closeQuestionEditorModal()" class="p-2 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200/70 transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Abas dos Protocolos + Barra de Busca -->
+      <div class="px-5 pt-3.5 pb-3 border-b border-slate-200 bg-white space-y-3 shrink-0">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" id="qe-tab-ARSM" onclick="switchQuestionEditorTab('ARSM')" class="px-3.5 py-2 rounded-xl text-xs font-bold transition">
+              1. ARSM (25 itens)
+            </button>
+            <button type="button" id="qe-tab-SP2" onclick="switchQuestionEditorTab('SP2')" class="px-3.5 py-2 rounded-xl text-xs font-bold transition">
+              2. Perfil Sensorial 2 (86 itens)
+            </button>
+            <button type="button" id="qe-tab-AVD" onclick="switchQuestionEditorTab('AVD')" class="px-3.5 py-2 rounded-xl text-xs font-bold transition">
+              3. Checklist de AVDs (25 itens)
+            </button>
+          </div>
+
+          <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer select-none bg-slate-50 px-3 py-1.5 rounded-lg border border-slate-200">
+            <input type="checkbox" id="qe-only-edited" onchange="renderQuestionEditorList()" class="rounded text-brand-600 focus:ring-brand-500" />
+            <span>Mostrar apenas editadas</span>
+          </label>
+        </div>
+
+        <div class="relative">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+          <input type="text" id="qe-search-input" oninput="renderQuestionEditorList()" placeholder="Pesquisar pergunta por número (ex: 12) ou palavra-chave (ex: colher, barulho, equilíbrio)..." class="w-full pl-9 pr-3.5 py-2 rounded-xl border border-slate-300 text-xs text-slate-900 focus:outline-none focus:border-brand-600" />
+        </div>
+      </div>
+
+      <!-- Lista Rolável de Perguntas Editáveis -->
+      <div id="qe-items-list" class="p-5 overflow-y-auto space-y-3 flex-1 bg-slate-50/40"></div>
+
+      <!-- Rodapé de Ações do Editor -->
+      <div class="p-4 border-t border-slate-200 bg-slate-50 rounded-b-2xl flex flex-wrap items-center justify-between gap-2 shrink-0">
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="exportCustomQuestionsJson()" class="px-3 py-2 rounded-lg text-xs font-semibold text-slate-700 bg-white border border-slate-300 hover:bg-slate-100 flex items-center gap-1.5 transition">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i> Exportar Perguntas (.json)
+          </button>
+          <label class="px-3 py-2 rounded-lg text-xs font-semibold text-slate-700 bg-white border border-slate-300 hover:bg-slate-100 flex items-center gap-1.5 cursor-pointer transition">
+            <i data-lucide="upload" class="w-3.5 h-3.5"></i> Importar (.json)
+            <input type="file" accept=".json" onchange="importCustomQuestionsJson(event)" class="hidden" />
+          </label>
+          <button type="button" onclick="restoreAllQuestionsToDefault()" class="px-3 py-2 rounded-lg text-xs font-semibold text-rose-700 hover:bg-rose-50 transition">
+            Restaurar Todas ao Padrão
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="closeQuestionEditorModal()" class="px-4 py-2 rounded-lg text-xs font-semibold text-slate-600 bg-white border border-slate-200 hover:bg-slate-100 transition">Cancelar</button>
+          <button type="button" onclick="saveQuestionEditorChanges()" class="px-4 py-2 rounded-lg text-xs font-bold text-white bg-brand-600 hover:bg-brand-700 flex items-center gap-1.5 transition shadow-xs">
+            <i data-lucide="check" class="w-4 h-4"></i> Salvar Perguntas
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
   <!-- MODAL 1.5: COMPARTILHAR LINK / QR CODE COM A FAMÍLIA                    -->
   <!-- ======================================================================= -->
   <div id="modal-share-family" onclick="if(event.target===this) closeModal('modal-share-family')" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4 no-print">
@@ -596,6 +675,11 @@
 
       <!-- Barra de Ações Clínicas -->
       <div class="flex items-center gap-2 flex-wrap justify-end shrink-0">
+        <button onclick="openQuestionEditorModal()" title="Editar o texto de qualquer pergunta dos protocolos" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-200 transition">
+          <i data-lucide="file-edit" class="w-3.5 h-3.5 text-brand-600"></i>
+          <span>Editar Perguntas</span>
+        </button>
+
         <button onclick="openBrandingModal()" title="Personalizar nome, logo, assinatura e cores" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-200 transition">
           <i data-lucide="palette" class="w-3.5 h-3.5 text-brand-600"></i>
           <span class="hidden md:inline">Personalizar</span>
@@ -1076,6 +1160,11 @@
 
     const STORAGE_KEY = 'to_integra_kids_records_v1';
     const FAMILY_DRAFT_KEY = 'to_integra_kids_family_draft_v1';
+    const CUSTOM_QUESTIONS_KEY = 'to_integra_kids_custom_questions_v1';
+
+    let customQuestionsMap = {};
+    let draftCustomQuestionsMap = {};
+    let activeQuestionEditorTab = 'ARSM';
 
     const state = {
       activeTab: 'ARSM',
@@ -1340,474 +1429,280 @@
     }
 
     // =========================================================================
-    // 3. UTILITÁRIOS SEGUROS (UTF-8 BASE64, TOAST, CLIPBOARD, IDADE)
+    // 2.8 EDITOR VISUAL DE PERGUNTAS (PERSISTÊNCIA E INTERFACE)
     // =========================================================================
 
-    function utf8ToBase64Url(str) {
-      const bytes = new TextEncoder().encode(str);
-      let binary = '';
-      for (let i = 0; i < bytes.length; i++) {
-        binary += String.fromCharCode(bytes[i]);
-      }
-      return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-    }
-
-    function base64UrlToUtf8(b64Url) {
-      const base64 = b64Url.replace(/-/g, '+').replace(/_/g, '/');
-      const padLength = (4 - (base64.length % 4)) % 4;
-      const padded = base64 + '='.repeat(padLength);
-      const binary = atob(padded);
-      const bytes = new Uint8Array(binary.length);
-      for (let i = 0; i < binary.length; i++) {
-        bytes[i] = binary.charCodeAt(i);
-      }
-      return new TextDecoder().decode(bytes);
-    }
-
-    function showToast(message, type = 'success') {
-      const container = document.getElementById('toast-container');
-      if (!container) return;
-      const el = document.createElement('div');
-      const colors = {
-        success: 'bg-slate-900 text-white border-slate-700',
-        info: 'bg-brand-700 text-white border-brand-600',
-        error: 'bg-rose-700 text-white border-rose-600'
-      };
-      el.className = `px-4 py-3 rounded-xl border shadow-lg text-xs font-medium flex items-center gap-2 transition-all duration-300 ${colors[type] || colors.success}`;
-      el.textContent = message;
-      container.appendChild(el);
-      setTimeout(() => {
-        el.style.opacity = '0';
-        setTimeout(() => el.remove(), 300);
-      }, 3400);
-    }
-
-    function copyTextSafe(text) {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
+    function loadCustomQuestionsFromStorage() {
       try {
-        document.execCommand('copy');
+        const raw = localStorage.getItem(CUSTOM_QUESTIONS_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            customQuestionsMap = parsed;
+          }
+        }
       } catch (e) {
-        // Fallback silencioso
-      }
-      document.body.removeChild(ta);
-    }
-
-    function openModal(id) {
-      const el = document.getElementById(id);
-      if (!el) return;
-      el.classList.remove('hidden');
-      el.classList.add('flex');
-      if (window.lucide) lucide.createIcons();
-    }
-
-    function closeModal(id) {
-      const el = document.getElementById(id);
-      if (!el) return;
-      el.classList.add('hidden');
-      el.classList.remove('flex');
-    }
-
-    function syncPatientField(field, value) {
-      state.patient[field] = value;
-    }
-
-    function handleBirthDateChange(birthStr) {
-      state.patient.birthDate = birthStr;
-      if (!birthStr) return;
-      const dob = new Date(birthStr + 'T00:00:00');
-      const ref = state.patient.evalDate ? new Date(state.patient.evalDate + 'T00:00:00') : new Date();
-      let years = ref.getFullYear() - dob.getFullYear();
-      let months = ref.getMonth() - dob.getMonth();
-      if (ref.getDate() < dob.getDate()) months--;
-      if (months < 0) {
-        years--;
-        months += 12;
-      }
-      if (years >= 0) {
-        const formattedAge = `${years}a ${months}m`;
-        state.patient.age = formattedAge;
-        const ageInput = document.getElementById('pt-age');
-        if (ageInput) ageInput.value = formattedAge;
+        customQuestionsMap = {};
       }
     }
 
-    function populatePatientInputs() {
-      const map = {
-        'pt-child-name': state.patient.childName,
-        'pt-birth-date': state.patient.birthDate,
-        'pt-age': state.patient.age,
-        'pt-therapist': state.patient.therapist,
-        'pt-clinic': state.patient.clinic,
-        'pt-eval-date': state.patient.evalDate
-      };
-      Object.entries(map).forEach(([id, val]) => {
-        const el = document.getElementById(id);
-        if (el) el.value = val || '';
-      });
+    function getItemText(item) {
+      if (!item) return '';
+      const override = customQuestionsMap[item.id];
+      return (override && override.trim()) ? override.trim() : item.text;
     }
 
-    function printClinicalReport() {
-      if (state.activeTab !== 'REPORT') {
-        switchClinicianTab('REPORT');
+    function openQuestionEditorModal(preselectedProtocol, focusItemId) {
+      draftCustomQuestionsMap = { ...customQuestionsMap };
+      if (preselectedProtocol && ['ARSM', 'SP2', 'AVD'].includes(preselectedProtocol)) {
+        activeQuestionEditorTab = preselectedProtocol;
       }
-      setTimeout(() => window.print(), 120);
-    }
+      const searchEl = document.getElementById('qe-search-input');
+      const onlyEditedEl = document.getElementById('qe-only-edited');
+      if (searchEl) searchEl.value = '';
+      if (onlyEditedEl) onlyEditedEl.checked = false;
 
-    // =========================================================================
-    // 4. MOTORES DE PONTUAÇÃO DOS 3 INSTRUMENTOS
-    // =========================================================================
+      openModal('modal-question-editor');
+      switchQuestionEditorTab(activeQuestionEditorTab);
 
-    function computeARSMResults() {
-      let totalRaw = 0;
-      let totalMax = 0;
-      let answeredCount = 0;
-
-      const domains = ARSM_DATA.domains.map(dom => {
-        let raw = 0;
-        let answered = 0;
-        const max = dom.items.length * 4;
-        dom.items.forEach(item => {
-          const val = state.responses.ARSM[item.id];
-          if (val !== undefined && val !== null) {
-            raw += Number(val);
-            answered++;
-            answeredCount++;
+      if (focusItemId) {
+        setTimeout(() => {
+          const targetInput = document.getElementById(`qe-field-${focusItemId}`);
+          if (targetInput) {
+            targetInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            targetInput.focus();
+            targetInput.select();
           }
-        });
-        totalRaw += raw;
-        totalMax += max;
-        const pct = answered > 0 ? Math.round((raw / (answered * 4)) * 100) : 0;
-
-        let classification = 'Não avaliado';
-        let badgeClass = 'bg-slate-100 text-slate-600';
-        if (answered > 0) {
-          if (pct >= 80) {
-            classification = 'Desempenho Típico';
-            badgeClass = 'bg-emerald-100 text-emerald-800';
-          } else if (pct >= 60) {
-            classification = 'Dificuldade Leve';
-            badgeClass = 'bg-amber-100 text-amber-800';
-          } else if (pct >= 40) {
-            classification = 'Dificuldade Moderada';
-            badgeClass = 'bg-orange-100 text-orange-800';
-          } else {
-            classification = 'Disfunção Severa';
-            badgeClass = 'bg-rose-100 text-rose-800';
-          }
-        }
-
-        return {
-          ...dom,
-          raw,
-          max,
-          answered,
-          totalItems: dom.items.length,
-          pct,
-          classification,
-          badgeClass,
-          note: state.arsmNotes[dom.id] || ''
-        };
-      });
-
-      const overallPct = answeredCount > 0 ? Math.round((totalRaw / (answeredCount * 4)) * 100) : 0;
-      return { domains, totalRaw, totalMax, answeredCount, totalItems: 25, overallPct };
+        }, 80);
+      }
     }
 
-    function classifySP2Score(raw, cutoffs, answered) {
-      if (answered === 0) {
-        return { label: 'Não avaliado', short: '—', color: 'bg-slate-100 text-slate-600', level: 0 };
-      }
-      const [c1, c2, c3] = cutoffs;
-      if (raw <= Math.floor(c1 * 0.45)) {
-        return { label: 'Muito Menos que os Outros (-2 DP)', short: 'Muito Menos (-2 DP)', color: 'bg-sky-100 text-sky-800', level: 1 };
-      }
-      if (raw <= c1) {
-        return { label: 'Menos que os Outros (-1 DP)', short: 'Menos (-1 DP)', color: 'bg-cyan-100 text-cyan-800', level: 2 };
-      }
-      if (raw <= c2) {
-        return { label: 'Exatamente como a Maioria (Típico)', short: 'Típico (Maioria)', color: 'bg-emerald-100 text-emerald-800', level: 3 };
-      }
-      if (raw <= c3) {
-        return { label: 'Mais que os Outros (+1 DP)', short: 'Mais (+1 DP)', color: 'bg-amber-100 text-amber-800', level: 4 };
-      }
-      return { label: 'Muito Mais que os Outros (+2 DP)', short: 'Muito Mais (+2 DP)', color: 'bg-rose-100 text-rose-800', level: 5 };
+    function closeQuestionEditorModal() {
+      closeModal('modal-question-editor');
     }
 
-    function computeSP2Results() {
-      const quadTotals = { SK: 0, AV: 0, SN: 0, RG: 0 };
-      const quadMax = { SK: 0, AV: 0, SN: 0, RG: 0 };
-      const quadAnswered = { SK: 0, AV: 0, SN: 0, RG: 0 };
-      let totalAnswered = 0;
-
-      const sections = SP2_DATA.sections.map(sec => {
-        let raw = 0;
-        let answered = 0;
-        const max = sec.items.length * 5;
-
-        sec.items.forEach(item => {
-          quadMax[item.q] += 5;
-          const val = state.responses.SP2[item.id];
-          if (val !== undefined && val !== null) {
-            const num = Number(val);
-            raw += num;
-            answered++;
-            totalAnswered++;
-            quadTotals[item.q] += num;
-            quadAnswered[item.q]++;
-          }
-        });
-
-        const status = classifySP2Score(raw, sec.cutoffs, answered);
-        return {
-          ...sec,
-          raw,
-          max,
-          answered,
-          totalItems: sec.items.length,
-          status
-        };
-      });
-
-      const quadrants = Object.values(SP2_DATA.quadrants).map(q => {
-        const raw = quadTotals[q.code];
-        const max = quadMax[q.code];
-        const answered = quadAnswered[q.code];
-        const status = classifySP2Score(raw, q.cutoffs, answered);
-        return { ...q, raw, max, answered, status };
-      });
-
-      return { sections, quadrants, totalAnswered, totalItems: 86 };
-    }
-
-    function computeAVDResults() {
-      let totalRaw = 0;
-      let totalMax = 0;
-      let totalAnswered = 0;
-
-      const areas = AVD_DATA.areas.map(area => {
-        let raw = 0;
-        let answered = 0;
-        const max = area.items.length * 4;
-
-        area.items.forEach(item => {
-          const val = state.responses.AVD[item.id];
-          if (val !== undefined && val !== null) {
-            raw += Number(val);
-            answered++;
-            totalAnswered++;
-          }
-        });
-
-        totalRaw += raw;
-        totalMax += max;
-        const pct = answered > 0 ? Math.round((raw / (answered * 4)) * 100) : 0;
-
-        let classification = 'Não avaliado';
-        let badgeClass = 'bg-slate-100 text-slate-600';
-        if (answered > 0) {
-          if (pct >= 85) {
-            classification = 'Independência Funcional';
-            badgeClass = 'bg-emerald-100 text-emerald-800';
-          } else if (pct >= 65) {
-            classification = 'Assistência Mínima / Supervisão';
-            badgeClass = 'bg-teal-100 text-teal-800';
-          } else if (pct >= 40) {
-            classification = 'Assistência Moderada';
-            badgeClass = 'bg-amber-100 text-amber-800';
-          } else {
-            classification = 'Dependência / Assistência Máxima';
-            badgeClass = 'bg-rose-100 text-rose-800';
-          }
-        }
-
-        return {
-          ...area,
-          raw,
-          max,
-          answered,
-          totalItems: area.items.length,
-          pct,
-          classification,
-          badgeClass
-        };
-      });
-
-      const overallPct = totalAnswered > 0 ? Math.round((totalRaw / (totalAnswered * 4)) * 100) : 0;
-      return { areas, totalRaw, totalMax, totalAnswered, totalItems: 25, overallPct };
-    }
-
-    // =========================================================================
-    // 5. RENDERIZAÇÃO DO PAINEL DO TERAPEUTA (ABAS 1, 2, 3 E 4)
-    // =========================================================================
-
-    function updateNavigationBadges() {
-      const arsm = computeARSMResults();
-      const sp2 = computeSP2Results();
-      const avd = computeAVDResults();
-
-      document.getElementById('badge-progress-ARSM').textContent = `${arsm.answeredCount}/25`;
-      document.getElementById('badge-progress-SP2').textContent = `${sp2.totalAnswered}/86`;
-      document.getElementById('badge-progress-AVD').textContent = `${avd.totalAnswered}/25`;
-
-      ['ARSM', 'SP2', 'AVD', 'REPORT'].forEach(tab => {
-        const btn = document.getElementById(`nav-tab-${tab}`);
+    function switchQuestionEditorTab(tab) {
+      activeQuestionEditorTab = tab;
+      ['ARSM', 'SP2', 'AVD'].forEach(t => {
+        const btn = document.getElementById(`qe-tab-${t}`);
         if (!btn) return;
-        if (state.activeTab === tab) {
-          btn.className = 'p-3 rounded-xl border-2 border-brand-600 bg-brand-50/40 text-left transition flex items-start justify-between gap-2 shadow-2xs';
+        if (t === tab) {
+          btn.className = 'px-3.5 py-2 rounded-xl text-xs font-bold bg-brand-600 text-white shadow-2xs transition';
         } else {
-          btn.className = 'p-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-left transition flex items-start justify-between gap-2';
+          btn.className = 'px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
         }
       });
+      renderQuestionEditorList();
     }
 
-    function switchClinicianTab(tab) {
-      state.activeTab = tab;
-      updateNavigationBadges();
-      renderClinicianWorkspace();
-    }
-
-    function togglePendingFilter() {
-      state.filterPendingOnly = !state.filterPendingOnly;
-      renderClinicianWorkspace();
-    }
-
-    function setResponse(instrument, itemId, val) {
-      state.responses[instrument][itemId] = val;
-      state.synthesisManuallyEdited = false;
-      updateNavigationBadges();
-      renderClinicianWorkspace();
-    }
-
-    function setArsmNote(domainId, text) {
-      state.arsmNotes[domainId] = text;
-    }
-
-    function renderClinicianWorkspace() {
-      const ws = document.getElementById('clinician-workspace');
-      if (!ws) return;
-
-      if (state.activeTab === 'ARSM') {
-        ws.innerHTML = renderARSMTab();
-      } else if (state.activeTab === 'SP2') {
-        ws.innerHTML = renderSP2Tab();
-      } else if (state.activeTab === 'AVD') {
-        ws.innerHTML = renderAVDTab();
+    function updateDraftQuestionText(itemId, defaultText, newValue) {
+      const cleaned = newValue.trim();
+      if (!cleaned || cleaned === defaultText.trim()) {
+        delete draftCustomQuestionsMap[itemId];
       } else {
-        ws.innerHTML = renderIntegratedReportTab();
+        draftCustomQuestionsMap[itemId] = newValue;
       }
-      if (window.lucide) lucide.createIcons();
+      updateQuestionEditorCounterBadge();
     }
 
-    function renderARSMTab() {
-      const res = computeARSMResults();
-      return `
-        <div class="space-y-5">
-          <div class="bg-indigo-950 text-white rounded-2xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-xs">
-            <div class="space-y-1">
-              <div class="flex items-center gap-2">
-                <span class="px-2 py-0.5 rounded-md bg-indigo-500/30 border border-indigo-400/40 text-indigo-200 text-[11px] font-bold">AVALIAÇÃO DIRETA EM SESSÃO</span>
-                <span class="text-xs text-indigo-300">Restrito ao Terapeuta Ocupacional</span>
-              </div>
-              <h2 class="font-display font-bold text-lg">${ARSM_DATA.title}</h2>
-              <p class="text-xs text-indigo-200">${ARSM_DATA.subtitle}</p>
-            </div>
+    function restoreSingleQuestionDraft(itemId, defaultText) {
+      delete draftCustomQuestionsMap[itemId];
+      const field = document.getElementById(`qe-field-${itemId}`);
+      if (field) field.value = defaultText;
+      updateQuestionEditorCounterBadge();
+      renderQuestionEditorList();
+    }
 
-            <div class="flex items-center gap-3 shrink-0">
-              <div class="text-right">
-                <span class="text-[11px] text-indigo-300 block">Índice Geral ARSM</span>
-                <span class="font-display font-bold text-2xl">${res.overallPct}%</span>
-              </div>
-              <button onclick="togglePendingFilter()" class="px-3 py-2 rounded-xl text-xs font-semibold border transition ${
-                state.filterPendingOnly
-                  ? 'bg-amber-400 text-slate-950 border-amber-300'
-                  : 'bg-indigo-900 text-indigo-100 border-indigo-700 hover:bg-indigo-800'
-              }">
-                ${state.filterPendingOnly ? 'Mostrando Pendentes' : 'Filtrar Pendentes'}
-              </button>
+    function updateQuestionEditorCounterBadge() {
+      const badge = document.getElementById('qe-edited-badge');
+      if (!badge) return;
+      const count = Object.keys(draftCustomQuestionsMap).length;
+      badge.textContent = `${count} ${count === 1 ? 'editada' : 'editadas'}`;
+    }
+
+    function getProtocolSectionsForEditor(protocol) {
+      if (protocol === 'ARSM') {
+        return ARSM_DATA.domains.map(d => ({ groupName: `${d.code} — ${d.name}`, items: d.items }));
+      }
+      if (protocol === 'SP2') {
+        return SP2_DATA.sections.map(s => ({ groupName: s.name, items: s.items }));
+      }
+      return AVD_DATA.areas.map(a => ({ groupName: a.name, items: a.items }));
+    }
+
+    function renderQuestionEditorList() {
+      const container = document.getElementById('qe-items-list');
+      if (!container) return;
+
+      updateQuestionEditorCounterBadge();
+
+      const query = normalizeTextToken(document.getElementById('qe-search-input')?.value || '');
+      const onlyEdited = Boolean(document.getElementById('qe-only-edited')?.checked);
+      const groups = getProtocolSectionsForEditor(activeQuestionEditorTab);
+
+      let htmlParts = [];
+
+      groups.forEach(group => {
+        const filteredItems = group.items.filter(item => {
+          const currentText = draftCustomQuestionsMap[item.id] !== undefined ? draftCustomQuestionsMap[item.id] : item.text;
+          const isModified = draftCustomQuestionsMap[item.id] !== undefined && draftCustomQuestionsMap[item.id].trim() !== item.text.trim();
+
+          if (onlyEdited && !isModified) return false;
+          if (!query) return true;
+
+          const numMatch = String(item.num) === query || `#${item.num}` === query;
+          const textMatch = normalizeTextToken(currentText).includes(query) || normalizeTextToken(item.text).includes(query);
+          return numMatch || textMatch;
+        });
+
+        if (filteredItems.length === 0) return;
+
+        htmlParts.push(`
+          <div class="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-2xs">
+            <div class="px-4 py-2.5 bg-slate-100/80 border-b border-slate-200 flex items-center justify-between">
+              <span class="font-display font-bold text-xs text-slate-800">${group.groupName}</span>
+              <span class="text-[11px] text-slate-500">${filteredItems.length} itens</span>
+            </div>
+            <div class="divide-y divide-slate-100">
+              ${filteredItems.map(item => {
+                const currentText = draftCustomQuestionsMap[item.id] !== undefined ? draftCustomQuestionsMap[item.id] : item.text;
+                const isModified = draftCustomQuestionsMap[item.id] !== undefined && draftCustomQuestionsMap[item.id].trim() !== item.text.trim();
+                const safeDefault = item.text.replace(/'/g, "\\'").replace(/"/g, '&quot;');
+                const safeCurrent = currentText.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+                return `
+                  <div class="p-3.5 space-y-2 ${isModified ? 'bg-brand-50/30' : ''}">
+                    <div class="flex items-center justify-between gap-2">
+                      <div class="flex items-center gap-2">
+                        <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-bold text-xs">Item #${item.num}</span>
+                        ${isModified ? `<span class="px-2 py-0.5 rounded-full bg-brand-100 text-brand-800 text-[10px] font-bold">Personalizada</span>` : ''}
+                      </div>
+                      ${isModified ? `
+                        <button type="button" onclick="restoreSingleQuestionDraft('${item.id}', '${safeDefault}')" class="text-[11px] font-semibold text-slate-500 hover:text-rose-600 flex items-center gap-1 transition">
+                          <i data-lucide="rotate-ccw" class="w-3 h-3"></i> Restaurar original
+                        </button>
+                      ` : ''}
+                    </div>
+
+                    <textarea id="qe-field-${item.id}" rows="2" oninput="updateDraftQuestionText('${item.id}', '${safeDefault}', this.value)" class="w-full px-3 py-2 rounded-lg border ${isModified ? 'border-brand-400 bg-white' : 'border-slate-300 bg-white'} text-xs text-slate-900 focus:outline-none focus:border-brand-600">${safeCurrent}</textarea>
+
+                    ${isModified ? `
+                      <p class="text-[11px] text-slate-500"><strong class="text-slate-600">Texto original:</strong> ${item.text}</p>
+                    ` : ''}
+                  </div>
+                `;
+              }).join('')}
             </div>
           </div>
+        `);
+      });
 
-          ${res.domains.map(dom => {
-            const visibleItems = state.filterPendingOnly
-              ? dom.items.filter(it => state.responses.ARSM[it.id] === undefined)
-              : dom.items;
+      if (htmlParts.length === 0) {
+        container.innerHTML = `<div class="text-center py-10 text-xs text-slate-500">Nenhuma pergunta encontrada para o filtro selecionado.</div>`;
+      } else {
+        container.innerHTML = htmlParts.join('');
+      }
 
-            return `
-              <div class="bg-white rounded-2xl border border-slate-200 shadow-2xs overflow-hidden">
-                <div class="p-4 sm:p-5 bg-slate-50 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                  <div>
-                    <div class="flex items-center gap-2">
-                      <span class="px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-800 font-bold text-xs">${dom.code}</span>
-                      <h3 class="font-display font-bold text-base text-slate-900">${dom.name}</h3>
-                    </div>
-                    <p class="text-xs text-slate-500 mt-1">${dom.description}</p>
-                  </div>
-                  <div class="flex items-center gap-2 shrink-0">
-                    <span class="text-xs font-semibold text-slate-600">${dom.raw}/${dom.max} pts (${dom.pct}%)</span>
-                    <span class="px-2.5 py-1 rounded-full text-xs font-bold ${dom.badgeClass}">${dom.classification}</span>
-                  </div>
-                </div>
+      if (window.lucide) lucide.createIcons();
+    }
 
-                <div class="divide-y divide-slate-100">
-                  ${visibleItems.length === 0 ? `<div class="p-4 text-xs text-slate-500 italic">Todos os itens deste domínio já foram pontuados.</div>` : ''}
+    function saveQuestionEditorChanges() {
+      const cleanedMap = {};
+      Object.entries(draftCustomQuestionsMap).forEach(([k, v]) => {
+        if (v && v.trim()) {
+          cleanedMap[k] = v.trim();
+        }
+      });
+
+      customQuestionsMap = cleanedMap;
+      try {
+        localStorage.setItem(CUSTOM_QUESTIONS_KEY, JSON.stringify(customQuestionsMap));
+      } catch (e) {
+        showToast('Erro ao salvar perguntas no navegador.', 'error');
+        return;
+      }
+
+      closeQuestionEditorModal();
+      renderClinicianWorkspace();
+      if (state.familyMode.active) renderFamilyView();
+      showToast('Perguntas personalizadas salvas e aplicadas em todo o sistema!');
+    }
+
+    function restoreAllQuestionsToDefault() {
+      draftCustomQuestionsMap = {};
+      renderQuestionEditorList();
+      showToast('Todas as perguntas foram restauradas ao texto padrão. Clique em "Salvar Perguntas" para confirmar.', 'info');
+    }
+
+    function exportCustomQuestionsJson() {
+      const count = Object.keys(draftCustomQuestionsMap).length;
+      if (count === 0) {
+        showToast('Você ainda não personalizou nenhuma pergunta para exportar.', 'info');
+        return;
+      }
+      const payload = {
+        app: 'TO_INTEGRA_KIDS_CUSTOM_QUESTIONS',
+        exportedAt: new Date().toISOString(),
+        questions: draftCustomQuestionsMap
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `perguntas-personalizadas-to-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Arquivo de perguntas personalizadas exportado!');
+    }
+
+    function importCustomQuestionsJson(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          const questions = parsed?.questions || parsed;
+          if (!questions || typeof questions !== 'object') {
+            showToast('Arquivo de perguntas inválido.', 'error');
+            return;
+          }
+          draftCustomQuestionsMap = { ...draftCustomQuestionsMap, ...questions };
+          renderQuestionEditorList();
+          showToast('Perguntas importadas! Clique em "Salvar Perguntas" para aplicar.');
+        } catch (err) {
+          showToast('Erro ao ler o arquivo JSON.', 'error');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // =========================================================================
+    // 3. UTILITÁRIOS SEGUROS (UTF-8 BASE64, TOAST, CLIPBOARD, IDADE)
+// ... existing code ... -->
                   ${visibleItems.map(item => {
                     const currentVal = state.responses.ARSM[item.id];
+                    const itemText = getItemText(item);
+                    const isEdited = Boolean(customQuestionsMap[item.id]);
                     return `
                       <div class="p-4 sm:p-5 space-y-3">
-                        <p class="text-sm font-medium text-slate-800 leading-snug">
-                          <span class="inline-block px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 font-bold text-xs mr-2">#${item.num}</span>${item.text}
-                        </p>
+                        <div class="flex items-start justify-between gap-2">
+                          <p class="text-sm font-medium text-slate-800 leading-snug">
+                            <span class="inline-block px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 font-bold text-xs mr-2">#${item.num}</span>${itemText}
+                            ${isEdited ? `<span class="ml-1.5 px-1.5 py-0.5 rounded bg-brand-50 text-brand-700 border border-brand-200 text-[10px] font-semibold">Editada</span>` : ''}
+                          </p>
+                          <button type="button" onclick="openQuestionEditorModal('ARSM', '${item.id}')" title="Editar enunciado desta pergunta" class="p-1.5 rounded-lg text-slate-400 hover:text-brand-700 hover:bg-brand-50 transition shrink-0">
+                            <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                          </button>
+                        </div>
                         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
                           ${ARSM_DATA.scale.map(opt => {
                             const selected = currentVal === opt.value;
-                            return `
-                              <button type="button" onclick="setResponse('ARSM', '${item.id}', ${opt.value})" class="p-2.5 rounded-xl border text-left transition ${
-                                selected
-                                  ? 'bg-indigo-600 text-white border-indigo-600 shadow-2xs'
-                                  : 'bg-white text-slate-700 border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/40'
-                              }">
-                                <span class="block text-xs font-bold">${opt.short}</span>
-                                <span class="block text-[11px] ${selected ? 'text-indigo-100' : 'text-slate-500'}">${opt.desc}</span>
-                              </button>
-                            `;
-                          }).join('')}
-                        </div>
-                      </div>
-                    `;
-                  }).join('')}
-                </div>
-
-                <div class="p-4 bg-slate-50/70 border-t border-slate-100">
-                  <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Observações Clínicas Qualitativas (${dom.code})</label>
-                  <input type="text" value="${(dom.note || '').replace(/"/g, '&quot;')}" oninput="setArsmNote('${dom.id}', this.value)" placeholder="Registre estratégias utilizadas, respostas posturais ou mediadores sensoriais observados em sessão..." class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-xs text-slate-800 focus:outline-none focus:border-indigo-500" />
-                </div>
-              </div>
-            `;
-          }).join('')}
-        </div>
-      `;
-    }
-
-    function renderSP2Tab() {
-      const res = computeSP2Results();
-      return `
-        <div class="space-y-5">
-          <div class="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 shadow-2xs">
-            <div class="space-y-1">
-              <div class="flex items-center gap-2">
-                <span class="px-2 py-0.5 rounded-md bg-teal-100 text-teal-800 text-[11px] font-bold">AVALIAÇÃO INDIRETA • FAMÍLIA / ENTREVISTA</span>
-                <span class="text-xs text-slate-500">${res.totalAnswered} de 86 itens respondidos</span>
-              </div>
-              <h2 class="font-display font-bold text-lg text-slate-900">${SP2_DATA.title}</h2>
-              <p class="text-xs text-slate-500">Pontue em entrevista com os responsáveis ou envie o link direto para a família preencher pelo celular.</p>
-            </div>
-
+// ... existing code ... -->
             <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <button onclick="openQuestionEditorModal('SP2')" class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 flex items-center gap-1.5 transition">
+                <i data-lucide="file-edit" class="w-3.5 h-3.5 text-brand-600"></i> Editar Perguntas PS2
+              </button>
               <button onclick="openShareFamilyModal('SP2')" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-brand-600 hover:bg-brand-700 text-white flex items-center gap-1.5 transition">
                 <i data-lucide="qr-code" class="w-3.5 h-3.5"></i> Enviar PS2 para Família
               </button>
@@ -1857,55 +1752,30 @@
                 <div class="divide-y divide-slate-100">
                   ${visibleItems.map(item => {
                     const currentVal = state.responses.SP2[item.id];
+                    const itemText = getItemText(item);
+                    const isEdited = Boolean(customQuestionsMap[item.id]);
                     return `
                       <div class="p-4 sm:p-5 space-y-2.5">
                         <div class="flex items-start justify-between gap-3">
                           <p class="text-sm font-medium text-slate-800 leading-snug">
-                            <span class="inline-block px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 font-bold text-xs mr-2">Item ${item.num}</span>${item.text}
+                            <span class="inline-block px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 font-bold text-xs mr-2">Item ${item.num}</span>${itemText}
+                            ${isEdited ? `<span class="ml-1.5 px-1.5 py-0.5 rounded bg-brand-50 text-brand-700 border border-brand-200 text-[10px] font-semibold">Editada</span>` : ''}
                           </p>
-                          <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-500 font-mono text-[10px] font-bold shrink-0" title="Quadrante de Dunn">${item.q}</span>
+                          <div class="flex items-center gap-1.5 shrink-0">
+                            <button type="button" onclick="openQuestionEditorModal('SP2', '${item.id}')" title="Editar enunciado desta pergunta" class="p-1 rounded-lg text-slate-400 hover:text-brand-700 hover:bg-brand-50 transition">
+                              <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                            </button>
+                            <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-500 font-mono text-[10px] font-bold" title="Quadrante de Dunn">${item.q}</span>
+                          </div>
                         </div>
                         <div class="grid grid-cols-2 sm:grid-cols-6 gap-2">
                           ${SP2_DATA.scale.map(opt => {
                             const selected = currentVal === opt.value;
-                            return `
-                              <button type="button" onclick="setResponse('SP2', '${item.id}', ${opt.value})" class="px-2 py-2 rounded-xl border text-center transition flex flex-col items-center justify-center ${
-                                selected
-                                  ? 'bg-brand-600 text-white border-brand-600 font-semibold shadow-2xs'
-                                  : 'bg-white text-slate-700 border-slate-200 hover:border-brand-300 hover:bg-brand-50/40'
-                              }">
-                                <span class="text-sm font-bold">${opt.value}</span>
-                                <span class="text-[10px] leading-tight ${selected ? 'text-brand-100' : 'text-slate-500'}">${opt.label}</span>
-                              </button>
-                            `;
-                          }).join('')}
-                        </div>
-                      </div>
-                    `;
-                  }).join('')}
-                </div>
-              </div>
-            `;
-          }).join('')}
-        </div>
-      `;
-    }
-
-    function renderAVDTab() {
-      const res = computeAVDResults();
-      return `
-        <div class="space-y-5">
-          <div class="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 shadow-2xs">
-            <div class="space-y-1">
-              <div class="flex items-center gap-2">
-                <span class="px-2 py-0.5 rounded-md bg-teal-100 text-teal-800 text-[11px] font-bold">AVALIAÇÃO INDIRETA • AUTOCUIDADO</span>
-                <span class="text-xs text-slate-500">${res.totalAnswered} de 25 itens respondidos</span>
-              </div>
-              <h2 class="font-display font-bold text-lg text-slate-900">${AVD_DATA.title}</h2>
-              <p class="text-xs text-slate-500">Índice de Independência Funcional Geral: <strong class="text-slate-900">${res.overallPct}%</strong> (${res.totalRaw}/${res.totalMax} pontos).</p>
-            </div>
-
+// ... existing code ... -->
             <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <button onclick="openQuestionEditorModal('AVD')" class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 flex items-center gap-1.5 transition">
+                <i data-lucide="file-edit" class="w-3.5 h-3.5 text-brand-600"></i> Editar Perguntas AVDs
+              </button>
               <button onclick="openShareFamilyModal('AVD')" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-brand-600 hover:bg-brand-700 text-white flex items-center gap-1.5 transition">
                 <i data-lucide="qr-code" class="w-3.5 h-3.5"></i> Enviar AVDs para Família
               </button>
@@ -1942,381 +1812,23 @@
                 <div class="divide-y divide-slate-100">
                   ${visibleItems.map(item => {
                     const currentVal = state.responses.AVD[item.id];
+                    const itemText = getItemText(item);
+                    const isEdited = Boolean(customQuestionsMap[item.id]);
                     return `
                       <div class="p-4 sm:p-5 space-y-2.5">
-                        <p class="text-sm font-medium text-slate-800 leading-snug">
-                          <span class="inline-block px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 font-bold text-xs mr-2">#${item.num}</span>${item.text}
-                        </p>
+                        <div class="flex items-start justify-between gap-2">
+                          <p class="text-sm font-medium text-slate-800 leading-snug">
+                            <span class="inline-block px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 font-bold text-xs mr-2">#${item.num}</span>${itemText}
+                            ${isEdited ? `<span class="ml-1.5 px-1.5 py-0.5 rounded bg-brand-50 text-brand-700 border border-brand-200 text-[10px] font-semibold">Editada</span>` : ''}
+                          </p>
+                          <button type="button" onclick="openQuestionEditorModal('AVD', '${item.id}')" title="Editar enunciado desta pergunta" class="p-1.5 rounded-lg text-slate-400 hover:text-brand-700 hover:bg-brand-50 transition shrink-0">
+                            <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                          </button>
+                        </div>
                         <div class="grid grid-cols-1 sm:grid-cols-5 gap-2">
                           ${AVD_DATA.scale.map(opt => {
                             const selected = currentVal === opt.value;
-                            return `
-                              <button type="button" onclick="setResponse('AVD', '${item.id}', ${opt.value})" class="p-2.5 rounded-xl border text-left transition ${
-                                selected
-                                  ? 'bg-brand-600 text-white border-brand-600 shadow-2xs'
-                                  : 'bg-white text-slate-700 border-slate-200 hover:border-brand-300 hover:bg-brand-50/40'
-                              }">
-                                <span class="block text-xs font-bold">${opt.short}</span>
-                                <span class="block text-[10px] ${selected ? 'text-brand-100' : 'text-slate-500'}">${opt.desc}</span>
-                              </button>
-                            `;
-                          }).join('')}
-                        </div>
-                      </div>
-                    `;
-                  }).join('')}
-                </div>
-              </div>
-            `;
-          }).join('')}
-        </div>
-      `;
-    }
-
-    function generateAutomaticSynthesis() {
-      const arsm = computeARSMResults();
-      const sp2 = computeSP2Results();
-      const avd = computeAVDResults();
-
-      const child = state.patient.childName || 'A criança';
-      const ageTxt = state.patient.age ? ` (${state.patient.age})` : '';
-      const lines = [];
-
-      lines.push(`SÍNTESE CLÍNICA INTEGRADA DE TERAPIA OCUPACIONAL — ${child.toUpperCase()}${ageTxt}`);
-      lines.push('');
-
-      if (arsm.answeredCount > 0) {
-        const weakArsm = arsm.domains.filter(d => d.answered > 0 && d.pct < 80);
-        lines.push(`1. AVALIAÇÃO DIRETA EM SESSÃO (ARSM — Índice Geral: ${arsm.overallPct}%):`);
-        if (weakArsm.length > 0) {
-          lines.push(`Foram observadas demandas funcionais nos domínios de ${weakArsm.map(d => `${d.name} (${d.pct}% - ${d.classification})`).join('; ')}.`);
-        } else {
-          lines.push(`Desempenho regulatório e sensório-motor típico em todos os domínios avaliados em sessão.`);
-        }
-        const notesList = arsm.domains.filter(d => d.note && d.note.trim());
-        if (notesList.length > 0) {
-          lines.push(`Observações qualitativas: ${notesList.map(d => `[${d.code}] ${d.note.trim()}`).join(' | ')}.`);
-        }
-        lines.push('');
-      }
-
-      if (sp2.totalAnswered > 0) {
-        const alteredQuads = sp2.quadrants.filter(q => q.answered > 0 && q.status.level !== 3);
-        const alteredSecs = sp2.sections.filter(s => s.answered > 0 && s.status.level !== 3);
-        lines.push(`2. PROCESSAMENTO SENSORIAL NO COTIDIANO (Perfil Sensorial 2 — ${sp2.totalAnswered}/86 itens):`);
-        if (alteredQuads.length > 0) {
-          lines.push(`Nos Quadrantes de Dunn, destacam-se variações em: ${alteredQuads.map(q => `${q.name} (${q.raw} pts — ${q.status.short})`).join('; ')}.`);
-        } else {
-          lines.push(`Os quatro Quadrantes de Dunn encontram-se dentro da faixa esperada para a maioria das crianças.`);
-        }
-        if (alteredSecs.length > 0) {
-          lines.push(`Sistemas sensoriais/comportamentais fora da faixa típica: ${alteredSecs.map(s => `${s.name} (${s.raw} pts — ${s.status.short})`).join(', ')}.`);
-        }
-        lines.push('');
-      }
-
-      if (avd.totalAnswered > 0) {
-        const dependentAreas = avd.areas.filter(a => a.answered > 0 && a.pct < 85);
-        lines.push(`3. DESEMPENHO OCUPACIONAL E AUTOCUIDADO (Checklist de AVDs — Independência Geral: ${avd.overallPct}%):`);
-        if (dependentAreas.length > 0) {
-          lines.push(`Necessidade de suporte/mediação identificada em: ${dependentAreas.map(a => `${a.name} (${a.pct}% — ${a.classification})`).join('; ')}.`);
-        } else {
-          lines.push(`Independência funcional preservada nas áreas de autocuidado avaliadas.`);
-        }
-        lines.push('');
-      }
-
-      if (arsm.answeredCount === 0 && sp2.totalAnswered === 0 && avd.totalAnswered === 0) {
-        return 'Preencha ao menos um dos instrumentos (ARSM, Perfil Sensorial 2 ou Checklist de AVDs) para gerar automaticamente a síntese clínica integrada.';
-      }
-
-      lines.push(`4. RACIOCÍNIO CLÍNICO E DIRETRIZES TERAPÊUTICAS:`);
-      lines.push(`Sugere-se intervenção de Terapia Ocupacional com abordagem de Integração Sensorial de Ayres associada ao treino funcional de AVDs e orientação parental estruturada para generalização das estratégias autorregulatórias na rotina domiciliar.`);
-
-      return lines.join('\n');
-    }
-
-    function updateSynthesisManual(val) {
-      state.integratedSynthesis = val;
-      state.synthesisManuallyEdited = true;
-    }
-
-    function regenerateSynthesisNow() {
-      state.synthesisManuallyEdited = false;
-      state.integratedSynthesis = generateAutomaticSynthesis();
-      renderClinicianWorkspace();
-      showToast('Síntese clínica atualizada com os escores atuais.');
-    }
-
-    function copyFullReportToClipboard() {
-      const text = state.integratedSynthesis || generateAutomaticSynthesis();
-      copyTextSafe(text);
-      showToast('Relatório integrado copiado para o prontuário!');
-    }
-
-    function renderDunnQuadrantVisualChart(quadrants) {
-      return `
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-          ${quadrants.map(q => {
-            const pct = q.max > 0 ? Math.min(100, Math.round((q.raw / q.max) * 100)) : 0;
-            const c1Pct = Math.round((q.cutoffs[0] / q.max) * 100);
-            const c2Pct = Math.round((q.cutoffs[1] / q.max) * 100);
-            const barColor = q.status.level === 3 ? 'bg-emerald-500' : (q.status.level >= 4 ? 'bg-amber-500' : (q.status.level > 0 ? 'bg-sky-500' : 'bg-slate-300'));
-            return `
-              <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/60 space-y-2">
-                <div class="flex justify-between items-center gap-2">
-                  <div>
-                    <span class="font-display font-bold text-xs text-slate-900">${q.name}</span>
-                    <span class="block text-[10px] text-slate-500">Faixa típica: ${q.cutoffs[0] + 1} a ${q.cutoffs[1]} pts</span>
-                  </div>
-                  <div class="text-right">
-                    <span class="font-mono font-bold text-xs text-slate-800 block">${q.raw}/${q.max}</span>
-                    <span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold ${q.status.color}">${q.status.short}</span>
-                  </div>
-                </div>
-                <!-- Barra de distribuição com marcação da faixa típica -->
-                <div class="relative w-full h-3 bg-slate-200 rounded-full overflow-hidden">
-                  <div class="absolute top-0 bottom-0 bg-emerald-200/70 border-x border-emerald-400" style="left: ${c1Pct}%; width: ${Math.max(4, c2Pct - c1Pct)}%;" title="Faixa típica (Maioria)"></div>
-                  <div class="relative h-full ${barColor} rounded-full transition-all duration-300 opacity-90" style="width: ${pct}%;"></div>
-                </div>
-              </div>
-            `;
-          }).join('')}
-        </div>
-      `;
-    }
-
-    function renderIntegratedReportTab() {
-      const arsm = computeARSMResults();
-      const sp2 = computeSP2Results();
-      const avd = computeAVDResults();
-
-      if (!state.synthesisManuallyEdited) {
-        state.integratedSynthesis = generateAutomaticSynthesis();
-      }
-
-      const pClinic = document.getElementById('print-clinic-title');
-      const pTherapist = document.getElementById('print-therapist-info');
-      const pDate = document.getElementById('print-eval-date');
-      const clinicTitle = state.patient.clinic || brandingConfig.clinicName || 'Relatório Integrado de Terapia Ocupacional Pediátrica';
-      const therapistDisplay = state.patient.therapist || [brandingConfig.therapistName, brandingConfig.crefito].filter(Boolean).join(' • ');
-      if (pClinic) pClinic.textContent = clinicTitle;
-      if (pTherapist) pTherapist.textContent = therapistDisplay;
-      if (pDate) pDate.textContent = [state.patient.evalDate ? `Data: ${state.patient.evalDate}` : '', brandingConfig.contactInfo].filter(Boolean).join(' • ');
-
-      return `
-        <div class="space-y-6">
-          <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-2xs print-shadow-none flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div class="flex items-center gap-3.5">
-              ${brandingConfig.logoBase64
-                ? `<div class="w-14 h-14 rounded-xl border border-slate-200 bg-white p-1.5 flex items-center justify-center shrink-0"><img src="${brandingConfig.logoBase64}" alt="Logo" class="w-full h-full object-contain" /></div>`
-                : `<div class="w-12 h-12 rounded-xl bg-brand-600 text-white flex items-center justify-center shrink-0"><i data-lucide="activity" class="w-6 h-6"></i></div>`
-              }
-              <div>
-                <h2 class="font-display font-bold text-base sm:text-lg text-slate-900">${clinicTitle}</h2>
-                <p class="text-xs text-slate-500">${brandingConfig.subtitle || 'Terapia Ocupacional Pediátrica'}</p>
-                ${brandingConfig.contactInfo ? `<p class="text-[11px] text-slate-500 mt-0.5">${brandingConfig.contactInfo}</p>` : ''}
-              </div>
-            </div>
-            <div class="sm:text-right border-t sm:border-t-0 pt-2.5 sm:pt-0 border-slate-100">
-              <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-brand-50 text-brand-700 border border-brand-200 mb-1">
-                Relatório Clínico Oficial
-              </span>
-              <p class="text-xs font-semibold text-slate-800">${therapistDisplay || 'Terapeuta Ocupacional Responsável'}</p>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 print-break-inside">
-            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs print-shadow-none">
-              <span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 text-[10px] font-bold">DIRETA • EM SESSÃO</span>
-              <h3 class="font-display font-bold text-sm text-slate-900 mt-2">ARSM (Regulação Sensório-Motora)</h3>
-              <div class="mt-3 flex items-baseline justify-between">
-                <span class="font-display font-extrabold text-3xl text-indigo-700">${arsm.overallPct}%</span>
-                <span class="text-xs text-slate-500">${arsm.totalRaw}/${arsm.totalMax} pts (${arsm.answeredCount}/25)</span>
-              </div>
-              <div class="w-full h-2 bg-slate-100 rounded-full mt-2 overflow-hidden">
-                <div class="h-full bg-indigo-600 rounded-full" style="width: ${arsm.overallPct}%"></div>
-              </div>
-            </div>
-
-            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs print-shadow-none">
-              <span class="px-2 py-0.5 rounded bg-teal-100 text-teal-800 text-[10px] font-bold">INDIRETA • FAMÍLIA</span>
-              <h3 class="font-display font-bold text-sm text-slate-900 mt-2">Perfil Sensorial 2 (86 Itens)</h3>
-              <div class="mt-3 flex items-baseline justify-between">
-                <span class="font-display font-extrabold text-3xl text-brand-700">${sp2.totalAnswered}/86</span>
-                <span class="text-xs text-slate-500">Itens avaliados</span>
-              </div>
-              <div class="w-full h-2 bg-slate-100 rounded-full mt-2 overflow-hidden">
-                <div class="h-full bg-brand-600 rounded-full" style="width: ${Math.round((sp2.totalAnswered / 86) * 100)}%"></div>
-              </div>
-            </div>
-
-            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs print-shadow-none">
-              <span class="px-2 py-0.5 rounded bg-teal-100 text-teal-800 text-[10px] font-bold">INDIRETA • AUTOCUIDADO</span>
-              <h3 class="font-display font-bold text-sm text-slate-900 mt-2">Checklist de AVDs</h3>
-              <div class="mt-3 flex items-baseline justify-between">
-                <span class="font-display font-extrabold text-3xl text-emerald-700">${avd.overallPct}%</span>
-                <span class="text-xs text-slate-500">${avd.totalRaw}/${avd.totalMax} pts (${avd.totalAnswered}/25)</span>
-              </div>
-              <div class="w-full h-2 bg-slate-100 rounded-full mt-2 overflow-hidden">
-                <div class="h-full bg-emerald-600 rounded-full" style="width: ${avd.overallPct}%"></div>
-              </div>
-            </div>
-          </div>
-
-          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs print-shadow-none print-break-inside space-y-4">
-            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-              <div>
-                <h3 class="font-display font-bold text-base text-slate-900">1. Resultados ARSM — Avaliação Direta em Sessão</h3>
-                <p class="text-xs text-slate-500">Percentual de desempenho regulatório e sensório-motor observado pelo Terapeuta Ocupacional.</p>
-              </div>
-            </div>
-
-            <div class="space-y-3">
-              ${arsm.domains.map(d => `
-                <div>
-                  <div class="flex flex-wrap justify-between items-center text-xs mb-1 gap-2">
-                    <span class="font-semibold text-slate-800">${d.code} — ${d.name}</span>
-                    <div class="flex items-center gap-2">
-                      <span class="text-slate-500">${d.raw}/${d.max} pts (${d.pct}%)</span>
-                      <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${d.badgeClass}">${d.classification}</span>
-                    </div>
-                  </div>
-                  <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
-                    <div class="h-full bg-indigo-600 rounded-full" style="width: ${d.pct}%"></div>
-                  </div>
-                  ${d.note ? `<p class="text-[11px] text-slate-600 mt-1 bg-slate-50 px-2.5 py-1 rounded-lg border border-slate-100"><strong>Obs:</strong> ${d.note}</p>` : ''}
-                </div>
-              `).join('')}
-            </div>
-          </div>
-
-          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs print-shadow-none print-break-inside space-y-4">
-            <div class="border-b border-slate-100 pb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <div>
-                <h3 class="font-display font-bold text-base text-slate-900">2. Perfil Sensorial 2 — Quadrantes de Dunn e Sistemas Sensoriais</h3>
-                <p class="text-xs text-slate-500">Classificação normativa baseada na distribuição padrão (-2 DP a +2 DP). Faixa verde indica escore típico.</p>
-              </div>
-            </div>
-
-            ${renderDunnQuadrantVisualChart(sp2.quadrants)}
-
-            <div class="overflow-x-auto pt-2">
-              <table class="w-full text-left border-collapse text-xs">
-                <thead>
-                  <tr class="border-b border-slate-200 text-slate-500">
-                    <th class="py-2 font-bold">Seção Sensorial / Comportamental</th>
-                    <th class="py-2 font-bold text-center">Itens</th>
-                    <th class="py-2 font-bold text-center">Escore Bruto</th>
-                    <th class="py-2 font-bold text-right">Classificação Normativa</th>
-                  </tr>
-                </thead>
-                <tbody class="divide-y divide-slate-100">
-                  ${sp2.sections.map(s => `
-                    <tr>
-                      <td class="py-2.5 font-medium text-slate-800">${s.name}</td>
-                      <td class="py-2.5 text-center text-slate-500">${s.answered}/${s.totalItems}</td>
-                      <td class="py-2.5 text-center font-bold text-slate-900">${s.raw} / ${s.max}</td>
-                      <td class="py-2.5 text-right">
-                        <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold ${s.status.color}">${s.status.short}</span>
-                      </td>
-                    </tr>
-                  `).join('')}
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs print-shadow-none print-break-inside space-y-4">
-            <div class="border-b border-slate-100 pb-3">
-              <h3 class="font-display font-bold text-base text-slate-900">3. Checklist de AVDs — Índice de Independência Funcional</h3>
-              <p class="text-xs text-slate-500">Desempenho funcional por área de autocuidado e rotina diária.</p>
-            </div>
-
-            <div class="space-y-3">
-              ${avd.areas.map(a => `
-                <div>
-                  <div class="flex flex-wrap justify-between items-center text-xs mb-1 gap-2">
-                    <span class="font-semibold text-slate-800">${a.name}</span>
-                    <div class="flex items-center gap-2">
-                      <span class="text-slate-500">${a.raw}/${a.max} pts (${a.pct}%)</span>
-                      <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${a.badgeClass}">${a.classification}</span>
-                    </div>
-                  </div>
-                  <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
-                    <div class="h-full bg-emerald-600 rounded-full" style="width: ${a.pct}%"></div>
-                  </div>
-                </div>
-              `).join('')}
-            </div>
-          </div>
-
-          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs print-shadow-none space-y-3">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <div>
-                <h3 class="font-display font-bold text-base text-slate-900">4. Síntese Clínica Integrada e Parecer de Terapia Ocupacional</h3>
-                <p class="text-xs text-slate-500 no-print">Texto editável pronto para prontuário, devolutiva aos pais ou relatório escolar/médico.</p>
-              </div>
-              <div class="flex items-center gap-2 no-print">
-                <button onclick="regenerateSynthesisNow()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center gap-1 transition">
-                  <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Recalcular Texto
-                </button>
-                <button onclick="copyFullReportToClipboard()" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-brand-600 hover:bg-brand-700 text-white flex items-center gap-1.5 transition">
-                  <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copiar para Prontuário
-                </button>
-              </div>
-            </div>
-
-            <textarea rows="10" oninput="updateSynthesisManual(this.value)" class="w-full p-4 rounded-xl border border-slate-300 text-xs leading-relaxed text-slate-800 focus:outline-none focus:border-brand-600">${state.integratedSynthesis}</textarea>
-
-            <!-- Bloco Oficial de Assinatura e Carimbo para Impressão / PDF -->
-            <div class="pt-8 mt-6 border-t border-slate-200 print-break-inside flex flex-col sm:flex-row items-center justify-between gap-6">
-              <div class="text-xs text-slate-500">
-                <p>Documento emitido via <strong>${clinicTitle}</strong></p>
-                <p>Data de emissão: ${state.patient.evalDate || new Date().toLocaleDateString('pt-BR')}</p>
-              </div>
-              <div class="text-center w-72">
-                <div class="border-b border-slate-800 h-10 mb-1.5"></div>
-                <p class="text-xs font-bold text-slate-900">${therapistDisplay || 'Terapeuta Ocupacional'}</p>
-                <p class="text-[11px] text-slate-500">Assinatura e Carimbo Profissional</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      `;
-    }
-
-    // =========================================================================
-    // 6. FLUXO TERAPEUTA <-> FAMÍLIA (LINK, QR CODE, AUTOSAVE E IMPORTAÇÃO)
-    // =========================================================================
-
-    function openShareFamilyModal(preselectedScope) {
-      if (preselectedScope) {
-        const radio = document.querySelector(`input[name="family-scope"][value="${preselectedScope}"]`);
-        if (radio) radio.checked = true;
-      }
-      document.getElementById('share-child').value = state.patient.childName || '';
-      const clinicLabel = [state.patient.therapist, state.patient.clinic].filter(Boolean).join(' • ');
-      document.getElementById('share-clinic').value = clinicLabel;
-
-      const warnBox = document.getElementById('local-file-warning');
-      if (warnBox) {
-        if (window.location.protocol === 'file:') {
-          warnBox.classList.remove('hidden');
-        } else {
-          warnBox.classList.add('hidden');
-        }
-      }
-
-      openModal('modal-share-family');
-      updateShareLinkAndQr();
-    }
-
-    function getSelectedShareScope() {
-      const checked = document.querySelector('input[name="family-scope"]:checked');
-      return checked ? checked.value : 'BOTH';
-    }
-
+// ... existing code ... -->
     function buildFamilyShareUrl() {
       const scope = getSelectedShareScope();
       const defaultClinic = [
@@ -2325,6 +1837,17 @@
         brandingConfig.crefito
       ].filter(Boolean).join(' • ');
 
+      // Inclui apenas as perguntas personalizadas relevantes para o formulário escolhido
+      const relevantCustomTexts = {};
+      Object.entries(customQuestionsMap).forEach(([id, txt]) => {
+        if ((scope === 'SP2' || scope === 'BOTH') && id.startsWith('sp2_')) {
+          relevantCustomTexts[id] = txt;
+        }
+        if ((scope === 'AVD' || scope === 'BOTH') && id.startsWith('avd_')) {
+          relevantCustomTexts[id] = txt;
+        }
+      });
+
       const payload = {
         v: 1,
         scope,
@@ -2332,7 +1855,8 @@
         primaryColor: brandingConfig.primaryColor || DEFAULT_BRANDING.primaryColor,
         secondaryColor: brandingConfig.secondaryColor || DEFAULT_BRANDING.secondaryColor,
         childName: (document.getElementById('share-child')?.value || state.patient.childName || '').trim(),
-        clinicInfo: (document.getElementById('share-clinic')?.value || defaultClinic).trim()
+        clinicInfo: (document.getElementById('share-clinic')?.value || defaultClinic).trim(),
+        customTexts: Object.keys(relevantCustomTexts).length > 0 ? relevantCustomTexts : undefined
       };
       const encoded = utf8ToBase64Url(JSON.stringify(payload));
       const base = `${window.location.origin}${window.location.pathname}`;
@@ -2458,6 +1982,11 @@
         state.familyMode.scope = validScope;
         state.familyMode.currentFamilyTab = validScope === 'AVD' ? 'AVD' : 'SP2';
 
+        // Aplica textos personalizados enviados pelo terapeuta no link da família
+        if (decoded.customTexts && typeof decoded.customTexts === 'object') {
+          customQuestionsMap = { ...customQuestionsMap, ...decoded.customTexts };
+        }
+
         if (decoded.childName) state.patient.childName = decoded.childName;
         restoreFamilyDraftFromStorage();
 
@@ -2576,350 +2105,32 @@
             <div class="divide-y divide-slate-100">
               ${sec.items.map(item => {
                 const chosen = state.responses.SP2[item.id];
+                const itemText = getItemText(item);
                 return `
                   <div class="p-4 sm:p-5 space-y-2.5">
                     <p class="text-sm font-medium text-slate-800 leading-snug">
-                      <span class="inline-block px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 font-bold text-xs mr-2">${item.num}</span>${item.text}
+                      <span class="inline-block px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 font-bold text-xs mr-2">${item.num}</span>${itemText}
                     </p>
                     <div class="grid grid-cols-2 sm:grid-cols-6 gap-2">
                       ${SP2_DATA.scale.map(opt => {
                         const active = chosen === opt.value;
-                        return `
-                          <button type="button" onclick="setFamilyAnswer('SP2', '${item.id}', ${opt.value})" class="px-2 py-2.5 rounded-xl border text-center transition ${
-                            active
-                              ? 'bg-brand-600 text-white border-brand-600 font-semibold shadow-2xs'
-                              : 'bg-white text-slate-700 border-slate-200 hover:border-brand-300 hover:bg-brand-50/40'
-                          }">
-                            <span class="block text-xs font-bold">${opt.label}</span>
-                            <span class="block text-[10px] ${active ? 'text-brand-100' : 'text-slate-500'}">${opt.desc}</span>
-                          </button>
-                        `;
-                      }).join('')}
-                    </div>
-                  </div>
-                `;
-              }).join('')}
-            </div>
-          </div>
-        `).join('');
-      } else {
-        if (quickNav) {
-          quickNav.innerHTML = AVD_DATA.areas.map((area, idx) => {
-            const doneCount = area.items.filter(i => state.responses.AVD[i.id] !== undefined).length;
-            const complete = doneCount === area.items.length;
-            return `<button type="button" onclick="scrollToFamilySection('fam-sec-${area.id}')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold whitespace-nowrap border transition ${
-              complete ? 'bg-emerald-50 text-emerald-800 border-emerald-200' : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100'
-            }">${idx + 1}. ${area.name.split(' ')[0]} (${doneCount}/${area.items.length})</button>`;
-          }).join('');
-        }
-
-        container.innerHTML = AVD_DATA.areas.map((area, aIdx) => `
-          <div id="fam-sec-${area.id}" class="bg-white rounded-2xl border border-slate-200 shadow-2xs overflow-hidden scroll-mt-4">
-            <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
-              <h3 class="font-display font-bold text-sm text-slate-900">${aIdx + 1}. ${area.name}</h3>
-              <span class="text-xs font-semibold text-slate-500">${area.items.filter(i => state.responses.AVD[i.id] !== undefined).length}/${area.items.length}</span>
-            </div>
+// ... existing code ... -->
             <div class="divide-y divide-slate-100">
               ${area.items.map(item => {
                 const chosen = state.responses.AVD[item.id];
+                const itemText = getItemText(item);
                 return `
                   <div class="p-4 sm:p-5 space-y-2.5">
                     <p class="text-sm font-medium text-slate-800 leading-snug">
-                      <span class="inline-block px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 font-bold text-xs mr-2">${item.num}</span>${item.text}
+                      <span class="inline-block px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 font-bold text-xs mr-2">${item.num}</span>${itemText}
                     </p>
                     <div class="grid grid-cols-1 sm:grid-cols-5 gap-2">
                       ${AVD_DATA.scale.map(opt => {
                         const active = chosen === opt.value;
-                        const labelWithoutNum = opt.short.replace(/^\d+\s*•\s*/, '');
-                        return `
-                          <button type="button" onclick="setFamilyAnswer('AVD', '${item.id}', ${opt.value})" class="p-2.5 rounded-xl border text-left transition ${
-                            active
-                              ? 'bg-brand-600 text-white border-brand-600 shadow-2xs'
-                              : 'bg-white text-slate-700 border-slate-200 hover:border-brand-300 hover:bg-brand-50/40'
-                          }">
-                            <span class="block text-xs font-bold">${labelWithoutNum}</span>
-                            <span class="block text-[10px] ${active ? 'text-brand-100' : 'text-slate-500'}">${opt.desc}</span>
-                          </button>
-                        `;
-                      }).join('')}
-                    </div>
-                  </div>
-                `;
-              }).join('')}
-            </div>
-          </div>
-        `).join('');
-      }
-    }
-
-    function buildFamilyReturnBundle() {
-      const scope = state.familyMode.scope;
-      const bundle = {
-        type: 'TO_INTEGRA_KIDS_FAMILY_RETURN',
-        submittedAt: new Date().toISOString(),
-        scope,
-        childName: (document.getElementById('fam-input-child')?.value || state.patient.childName || '').trim(),
-        respondent: (document.getElementById('fam-input-respondent')?.value || state.patient.respondent || '').trim(),
-        sp2: (scope === 'SP2' || scope === 'BOTH') ? state.responses.SP2 : null,
-        avd: (scope === 'AVD' || scope === 'BOTH') ? state.responses.AVD : null
-      };
-      const code = 'TO-RESP:' + utf8ToBase64Url(JSON.stringify(bundle));
-      return { bundle, code };
-    }
-
-    function generateFamilyReturnCode() {
-      const { code } = buildFamilyReturnBundle();
-      const card = document.getElementById('family-done-card');
-      const box = document.getElementById('family-return-code-box');
-      box.value = code;
-      card.classList.remove('hidden');
-      card.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      showToast('Código gerado com sucesso! Envie ao seu terapeuta.');
-    }
-
-    function sendFamilyReturnViaWhatsApp() {
-      const { bundle, code } = buildFamilyReturnBundle();
-      const child = bundle.childName || 'Criança';
-      const resp = bundle.respondent ? ` (${bundle.respondent})` : '';
-      const text = `Olá! Seguem as respostas do questionário de Terapia Ocupacional de *${child}*${resp}.\n\n` +
-        `Copie a mensagem inteira abaixo e cole no sistema:\n\n${code}`;
-      const waUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`;
-      window.open(waUrl, '_blank');
-    }
-
-    function copyFamilyReturnCode() {
-      const box = document.getElementById('family-return-code-box');
-      if (!box.value) generateFamilyReturnCode();
-      copyTextSafe(box.value);
-      showToast('Código de respostas copiado!');
-    }
-
-    function downloadFamilyReturnJson() {
-      const { bundle } = buildFamilyReturnBundle();
-      const slug = (bundle.childName || 'crianca').toLowerCase().replace(/[^a-z0-9]+/g, '-');
-      const blob = new Blob([JSON.stringify(bundle, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `respostas-familia-${slug}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast('Arquivo .json baixado!');
-    }
-
-    function readFamilyResponseFile(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = e => {
-        document.getElementById('import-family-textarea').value = e.target.result;
-      };
-      reader.readAsText(file);
-    }
-
-    function processImportedFamilyPayload() {
-      const raw = (document.getElementById('import-family-textarea').value || '').trim();
-      if (!raw) {
-        showToast('Cole o código TO-RESP:... ou carregue o arquivo .json primeiro.', 'error');
-        return;
-      }
-
-      try {
-        // Permite colar mesmo que venha com texto introdutório do WhatsApp antes de TO-RESP:
-        const markerIdx = raw.indexOf('TO-RESP:');
-        const cleanPayload = markerIdx !== -1 ? raw.slice(markerIdx).trim().split(/\s+/)[0] : raw;
-
-        const parsed = cleanPayload.startsWith('TO-RESP:')
-          ? JSON.parse(base64UrlToUtf8(cleanPayload.slice('TO-RESP:'.length)))
-          : JSON.parse(cleanPayload);
-
-        if (!parsed || parsed.type !== 'TO_INTEGRA_KIDS_FAMILY_RETURN') {
-          showToast('Código não reconhecido. Verifique se copiou por completo.', 'error');
-          return;
-        }
-
-        if (parsed.childName) state.patient.childName = parsed.childName;
-        if (parsed.respondent) state.patient.respondent = parsed.respondent;
-
-        let count = 0;
-        if (parsed.sp2 && typeof parsed.sp2 === 'object') {
-          Object.entries(parsed.sp2).forEach(([k, v]) => {
-            state.responses.SP2[k] = Number(v);
-            count++;
-          });
-        }
-        if (parsed.avd && typeof parsed.avd === 'object') {
-          Object.entries(parsed.avd).forEach(([k, v]) => {
-            state.responses.AVD[k] = Number(v);
-            count++;
-          });
-        }
-
-        state.synthesisManuallyEdited = false;
-        populatePatientInputs();
-        closeModal('modal-import-family');
-        switchClinicianTab('REPORT');
-        showToast(`${count} respostas importadas e integradas ao relatório!`);
-      } catch (err) {
-        showToast('Falha ao ler o código da família. Verifique o texto colado.', 'error');
-      }
-    }
-
-    // =========================================================================
-    // 6.5 INTEGRAÇÃO COM GOOGLE FORMS / PLANILHAS GOOGLE SHEETS
-    // =========================================================================
-
-    function switchImportSourceTab(tab) {
-      const tabCode = document.getElementById('imp-tab-code');
-      const tabForms = document.getElementById('imp-tab-forms');
-      const panelCode = document.getElementById('imp-panel-code');
-      const panelForms = document.getElementById('imp-panel-forms');
-      if (!tabCode || !tabForms) return;
-
-      if (tab === 'FORMS') {
-        tabForms.className = 'px-3.5 py-2 rounded-t-xl text-xs font-bold border-b-2 border-brand-600 text-brand-700 bg-brand-50/50 transition flex items-center gap-1.5';
-        tabCode.className = 'px-3.5 py-2 rounded-t-xl text-xs font-bold border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition';
-        panelForms.classList.remove('hidden');
-        panelCode.classList.add('hidden');
-      } else {
-        tabCode.className = 'px-3.5 py-2 rounded-t-xl text-xs font-bold border-b-2 border-brand-600 text-brand-700 bg-brand-50/50 transition';
-        tabForms.className = 'px-3.5 py-2 rounded-t-xl text-xs font-bold border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition flex items-center gap-1.5';
-        panelCode.classList.remove('hidden');
-        panelForms.classList.add('hidden');
-      }
-      if (window.lucide) lucide.createIcons();
-    }
-
-    function normalizeTextToken(str) {
-      return (str || '')
-        .toString()
-        .trim()
-        .toLowerCase()
-        .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '');
-    }
-
-    function parseSP2CellValue(cell) {
-      const norm = normalizeTextToken(cell);
-      if (!norm) return null;
-      if (/^[0-5]$/.test(norm)) return Number(norm);
-      const leadingNum = norm.match(/^([0-5])\s*[-•.)]/);
-      if (leadingNum) return Number(leadingNum[1]);
-      if (norm.includes('quase sempre') || norm.includes('90%')) return 5;
-      if (norm.includes('frequentemente') || norm.includes('75%')) return 4;
-      if (norm.includes('metade') || norm.includes('50%')) return 3;
-      if (norm.includes('ocasionalmente') || norm.includes('25%')) return 2;
-      if (norm.includes('quase nunca') || norm.includes('10%')) return 1;
-      if (norm.includes('nao se aplica') || norm.includes('sem oportunidade')) return 0;
-      return null;
-    }
-
-    function parseAVDCellValue(cell) {
-      const norm = normalizeTextToken(cell);
-      if (!norm) return null;
-      if (/^[0-4]$/.test(norm)) return Number(norm);
-      const leadingNum = norm.match(/^([0-4])\s*[-•.)]/);
-      if (leadingNum) return Number(leadingNum[1]);
-      if (norm.includes('independente') || norm.includes('autonomia')) return 4;
-      if (norm.includes('supervisao') || norm.includes('pistas')) return 3;
-      if (norm.includes('ajuda moderada') || norm.includes('parcialmente')) return 2;
-      if (norm.includes('ajuda maxima') || norm.includes('total')) return 1;
-      if (norm.includes('nao realiza') || norm.includes('recusa')) return 0;
-      return null;
-    }
-
-    function processGoogleFormsRowImport() {
-      const raw = (document.getElementById('forms-row-textarea')?.value || '').trim();
-      const target = document.getElementById('forms-import-target')?.value || 'SP2';
-
-      if (!raw) {
-        showToast('Cole a linha copiada da planilha do Google Forms primeiro.', 'error');
-        return;
-      }
-
-      const cells = raw.includes('\t')
-        ? raw.split('\t').map(c => c.trim())
-        : raw.split(';').map(c => c.trim());
-
-      const textMetaCells = [];
-      const answerCells = [];
-
-      cells.forEach(c => {
-        const isAnswer = parseSP2CellValue(c) !== null || parseAVDCellValue(c) !== null;
-        if (!isAnswer && answerCells.length === 0) {
-          if (c) textMetaCells.push(c);
-        } else {
-          answerCells.push(c);
-        }
-      });
-
-      const nonDateMeta = textMetaCells.filter(m => !/^\d{1,2}\/\d{1,2}\/\d{2,4}/.test(m) && !/^\d{4}-\d{2}-\d{2}/.test(m));
-      if (nonDateMeta[0] && !state.patient.childName) {
-        state.patient.childName = nonDateMeta[0];
-      }
-      if (nonDateMeta[1] && !state.patient.respondent) {
-        state.patient.respondent = nonDateMeta[1];
-      }
-
-      let importedCount = 0;
-
-      if (target === 'SP2') {
-        for (let i = 0; i < Math.min(86, answerCells.length); i++) {
-          const val = parseSP2CellValue(answerCells[i]);
-          if (val !== null) {
-            state.responses.SP2[`sp2_${i + 1}`] = val;
-            importedCount++;
-          }
-        }
-      } else if (target === 'AVD') {
-        for (let i = 0; i < Math.min(25, answerCells.length); i++) {
-          const val = parseAVDCellValue(answerCells[i]);
-          if (val !== null) {
-            state.responses.AVD[`avd_${i + 1}`] = val;
-            importedCount++;
-          }
-        }
-      } else if (target === 'BOTH') {
-        for (let i = 0; i < Math.min(86, answerCells.length); i++) {
-          const val = parseSP2CellValue(answerCells[i]);
-          if (val !== null) {
-            state.responses.SP2[`sp2_${i + 1}`] = val;
-            importedCount++;
-          }
-        }
-        for (let j = 0; j < Math.min(25, Math.max(0, answerCells.length - 86)); j++) {
-          const val = parseAVDCellValue(answerCells[86 + j]);
-          if (val !== null) {
-            state.responses.AVD[`avd_${j + 1}`] = val;
-            importedCount++;
-          }
-        }
-      }
-
-      if (importedCount === 0) {
-        showToast('Nenhuma resposta válida reconhecida na linha colada. Verifique se copiou a linha completa da planilha.', 'error');
-        return;
-      }
-
-      state.synthesisManuallyEdited = false;
-      populatePatientInputs();
-      closeModal('modal-import-family');
-      switchClinicianTab('REPORT');
-      showToast(`${importedCount} respostas do Google Forms calculadas e integradas ao relatório!`);
-    }
-
-    function copyGoogleFormsTemplateGuide() {
-      const lines = [];
-      lines.push('=== GUIA DE MONTAGEM NO GOOGLE FORMS ===');
-      lines.push('Pergunta inicial 1 (Resposta curta): Nome da Criança');
-      lines.push('Pergunta inicial 2 (Resposta curta): Quem está respondendo (Mãe, Pai, Responsável)');
-      lines.push('');
-      lines.push('--- PARTE 1: PERFIL SENSORIAL 2 (86 ITENS) ---');
-      lines.push('Opções de múltipla escolha / grade: Quase Sempre | Frequentemente | Metade do Tempo | Ocasionalmente | Quase Nunca | Não se Aplica');
-      lines.push('');
+// ... existing code ... -->
       SP2_DATA.sections.forEach(sec => {
         lines.push(`[${sec.name}]`);
-        sec.items.forEach(it => lines.push(`${it.num}. ${it.text}`));
+        sec.items.forEach(it => lines.push(`${it.num}. ${getItemText(it)}`));
         lines.push('');
       });
       lines.push('--- PARTE 2: CHECKLIST DE AVDs (25 ITENS) ---');
@@ -2927,7 +2138,7 @@
       lines.push('');
       AVD_DATA.areas.forEach(area => {
         lines.push(`[${area.name}]`);
-        area.items.forEach(it => lines.push(`${it.num}. ${it.text}`));
+        area.items.forEach(it => lines.push(`${it.num}. ${getItemText(it)}`));
         lines.push('');
       });
 
@@ -3132,6 +2343,7 @@
 
     window.addEventListener('DOMContentLoaded', () => {
       loadBrandingFromStorage();
+      loadCustomQuestionsFromStorage();
       populatePatientInputs();
       updateSavedCounterBadge();
       updateNavigationBadges();
