@@ -1,0 +1,3148 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TO Integra Kids — Avaliação Sensorial, Motora e Funcional (ARSM, Perfil Sensorial 2 & AVDs)</title>
+
+  <!-- Fontes Inter e Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    window.tailwind = window.tailwind || {};
+    window.tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif']
+          },
+          colors: {
+            brand: {
+              50: 'var(--brand-50)',
+              100: 'var(--brand-100)',
+              200: 'var(--brand-200)',
+              500: 'var(--brand-500)',
+              600: 'var(--brand-600)',
+              700: 'var(--brand-700)',
+              800: 'var(--brand-800)',
+              900: 'var(--brand-900)'
+            },
+            accent: {
+              50: 'var(--accent-50)',
+              100: 'var(--accent-100)',
+              200: 'var(--accent-200)',
+              600: 'var(--accent-600)',
+              700: 'var(--accent-700)',
+              800: 'var(--accent-800)'
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Lucide Icons & QR Code Generator -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+
+  <style>
+    :root {
+      --brand-50: #f0fdfa;
+      --brand-100: #ccfbf1;
+      --brand-200: #99f6e4;
+      --brand-500: #14b8a6;
+      --brand-600: #0d9488;
+      --brand-700: #0f766e;
+      --brand-800: #115e59;
+      --brand-900: #134e4a;
+      --accent-50: #f0f9ff;
+      --accent-100: #e0f2fe;
+      --accent-200: #bae6fd;
+      --accent-600: #0284c7;
+      --accent-700: #0369a1;
+      --accent-800: #075985;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    body.is-family-mode .clinician-view {
+      display: none !important;
+    }
+    body.is-family-mode #family-view {
+      display: block !important;
+    }
+
+    /* Barra de rolagem discreta para navegação rápida no mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    @media print {
+      body {
+        background-color: #ffffff !important;
+        color: #0f172a !important;
+        font-size: 10.5pt !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-only {
+        display: block !important;
+      }
+      .print-break-inside {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .print-shadow-none {
+        box-shadow: none !important;
+        border-color: #cbd5e1 !important;
+      }
+      textarea {
+        border: none !important;
+        padding: 0 !important;
+        resize: none !important;
+      }
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+
+  <!-- Container de Notificações Toast -->
+  <div id="toast-container" class="fixed bottom-20 sm:bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none no-print"></div>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL 1: PERSONALIZAR IDENTIDADE VISUAL                                 -->
+  <!-- ======================================================================= -->
+  <div id="modal-branding" onclick="if(event.target===this) closeBrandingModal()" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-2xl w-full max-h-[92vh] overflow-y-auto">
+      <div class="p-5 border-b border-slate-100 flex items-center justify-between bg-slate-50 rounded-t-2xl sticky top-0 z-10">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-brand-100 text-brand-700 flex items-center justify-center">
+            <i data-lucide="palette" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h2 class="font-display font-bold text-slate-900 text-base">Personalizar Identidade Visual</h2>
+            <p class="text-xs text-slate-500">Configure a marca da sua clínica, cabeçalho do relatório e assinatura.</p>
+          </div>
+        </div>
+        <button onclick="closeBrandingModal()" class="p-2 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200/70 transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="p-5 space-y-5">
+        <!-- Upload de Logotipo -->
+        <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4 p-4 rounded-xl bg-slate-50 border border-slate-200">
+          <div id="brand-logo-preview-box" class="w-16 h-16 rounded-xl bg-white border border-slate-200 flex items-center justify-center shrink-0 overflow-hidden shadow-2xs">
+            <i data-lucide="image" class="w-6 h-6 text-slate-300"></i>
+          </div>
+          <div class="flex-1 space-y-1.5">
+            <p class="text-xs font-bold text-slate-800">Logotipo da Clínica / Consultório</p>
+            <p class="text-[11px] text-slate-500">Aparece no topo do sistema, no formulário dos pais e no laudo em PDF (PNG/JPG até 1,5 MB).</p>
+            <div class="flex flex-wrap items-center gap-2 pt-1">
+              <label class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 text-xs font-semibold text-slate-700 cursor-pointer inline-flex items-center gap-1.5 transition">
+                <i data-lucide="upload" class="w-3.5 h-3.5 text-brand-600"></i> Escolher Imagem
+                <input id="brand-logo-file" type="file" accept="image/*" onchange="handleBrandLogoUpload(event)" class="hidden" />
+              </label>
+              <button id="brand-remove-logo-btn" type="button" onclick="removeBrandLogo()" class="hidden px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold transition">
+                Remover Logo
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dados da Clínica e Terapeuta -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Nome da Clínica ou Marca</label>
+            <input type="text" id="brand-input-name" oninput="previewBrandingLive()" placeholder="Ex: Clínica Integrar Kids" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs text-slate-900 focus:outline-none focus:border-brand-600" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Subtítulo / Especialidade</label>
+            <input type="text" id="brand-input-subtitle" oninput="previewBrandingLive()" placeholder="Terapia Ocupacional & Integração Sensorial" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs text-slate-900 focus:outline-none focus:border-brand-600" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Nome do(a) Terapeuta Ocupacional</label>
+            <input type="text" id="brand-input-therapist" placeholder="Ex: Dra. Mariana Silva" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs text-slate-900 focus:outline-none focus:border-brand-600" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Registro Profissional (CREFITO)</label>
+            <input type="text" id="brand-input-crefito" placeholder="Ex: CREFITO-3/00000-TO" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs text-slate-900 focus:outline-none focus:border-brand-600" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Endereço, Telefone ou Instagram (Rodapé do Laudo)</label>
+            <input type="text" id="brand-input-contact" placeholder="Ex: Rua das Acácias, 120 • (11) 99999-0000 • @clinicaintegrarkids" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs text-slate-900 focus:outline-none focus:border-brand-600" />
+          </div>
+        </div>
+
+        <!-- Cores e Paletas Prontas -->
+        <div class="space-y-3 pt-2 border-t border-slate-100">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <label class="text-xs font-bold text-slate-800">Paleta de Cores do Sistema</label>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" onclick="applyPresetTheme('#0d9488', '#0284c7')" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-teal-50 text-teal-800 border border-teal-200 hover:bg-teal-100 transition">Verde Água</button>
+              <button type="button" onclick="applyPresetTheme('#4f46e5', '#7c3aed')" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-indigo-50 text-indigo-800 border border-indigo-200 hover:bg-indigo-100 transition">Índigo</button>
+              <button type="button" onclick="applyPresetTheme('#c2410c', '#d97706')" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-orange-50 text-orange-800 border border-orange-200 hover:bg-orange-100 transition">Terracota</button>
+              <button type="button" onclick="applyPresetTheme('#059669', '#0d9488')" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100 transition">Esmeralda</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div class="flex items-center gap-3 p-2.5 rounded-xl border border-slate-200">
+              <input type="color" id="brand-input-primary" oninput="previewBrandingLive()" value="#0d9488" class="w-9 h-9 rounded-lg border-0 cursor-pointer bg-transparent" />
+              <div>
+                <span class="block text-xs font-semibold text-slate-800">Cor Primária</span>
+                <span class="block text-[10px] text-slate-500">Botões e destaques</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-3 p-2.5 rounded-xl border border-slate-200">
+              <input type="color" id="brand-input-secondary" oninput="previewBrandingLive()" value="#0284c7" class="w-9 h-9 rounded-lg border-0 cursor-pointer bg-transparent" />
+              <div>
+                <span class="block text-xs font-semibold text-slate-800">Cor Secundária</span>
+                <span class="block text-[10px] text-slate-500">Detalhes e gráficos</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-4 border-t border-slate-100 bg-slate-50 rounded-b-2xl flex flex-wrap items-center justify-between gap-2">
+        <button type="button" onclick="resetBrandingDefaults()" class="px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-rose-700 hover:bg-rose-50 transition">
+          Restaurar Padrão
+        </button>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="closeBrandingModal()" class="px-4 py-2 rounded-lg text-xs font-semibold text-slate-600 bg-white border border-slate-200 hover:bg-slate-100 transition">Cancelar</button>
+          <button type="button" onclick="saveBrandingConfig()" class="px-4 py-2 rounded-lg text-xs font-semibold text-white bg-brand-600 hover:bg-brand-700 flex items-center gap-1.5 transition shadow-xs">
+            <i data-lucide="check" class="w-4 h-4"></i> Salvar Identidade
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL 1.5: COMPARTILHAR LINK / QR CODE COM A FAMÍLIA                    -->
+  <!-- ======================================================================= -->
+  <div id="modal-share-family" onclick="if(event.target===this) closeModal('modal-share-family')" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-2xl w-full max-h-[92vh] overflow-y-auto">
+      <div class="p-5 border-b border-slate-100 flex items-center justify-between bg-slate-50 rounded-t-2xl sticky top-0 z-10">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-brand-100 text-brand-700 flex items-center justify-center">
+            <i data-lucide="qr-code" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h2 class="font-display font-bold text-slate-900 text-base">Enviar Questionário para a Família</h2>
+            <p class="text-xs text-slate-500">Gere um link exclusivo ou QR Code para os pais responderem no celular sem ver os escores.</p>
+          </div>
+        </div>
+        <button onclick="closeModal('modal-share-family')" class="p-2 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200/70 transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="p-5 space-y-4">
+        <!-- Aviso importante sobre hospedagem local vs online -->
+        <div id="local-file-warning" class="hidden p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-950 space-y-1">
+          <p class="font-bold flex items-center gap-1.5">
+            <i data-lucide="alert-triangle" class="w-4 h-4 text-amber-600"></i> Atenção: Você abriu este arquivo direto do computador (file://)
+          </p>
+          <p class="text-amber-900 leading-relaxed">
+            Para que os pais abram o link no celular deles pela internet, hospede este arquivo gratuitamente (ex: <strong>Netlify Drop</strong>, <strong>GitHub Pages</strong> ou <strong>Vercel</strong>) ou use-o diretamente em um tablet/celular do consultório.
+          </p>
+        </div>
+
+        <!-- Escolha do que enviar -->
+        <div>
+          <label class="block text-xs font-bold text-slate-800 mb-2">1. Quais formulários a família deve preencher?</label>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <label class="cursor-pointer">
+              <input type="radio" name="family-scope" value="BOTH" checked onchange="updateShareLinkAndQr()" class="peer sr-only" />
+              <div class="p-3 rounded-xl border-2 border-slate-200 peer-checked:border-brand-600 peer-checked:bg-brand-50/50 transition">
+                <p class="font-display font-bold text-xs text-slate-900">Completo (Ambos)</p>
+                <p class="text-[11px] text-slate-500 mt-0.5">Perfil Sensorial 2 + AVDs (111 itens)</p>
+              </div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="family-scope" value="SP2" onchange="updateShareLinkAndQr()" class="peer sr-only" />
+              <div class="p-3 rounded-xl border-2 border-slate-200 peer-checked:border-brand-600 peer-checked:bg-brand-50/50 transition">
+                <p class="font-display font-bold text-xs text-slate-900">Perfil Sensorial 2</p>
+                <p class="text-[11px] text-slate-500 mt-0.5">Apenas 86 itens sensoriais</p>
+              </div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="family-scope" value="AVD" onchange="updateShareLinkAndQr()" class="peer sr-only" />
+              <div class="p-3 rounded-xl border-2 border-slate-200 peer-checked:border-brand-600 peer-checked:bg-brand-50/50 transition">
+                <p class="font-display font-bold text-xs text-slate-900">Checklist de AVDs</p>
+                <p class="text-[11px] text-slate-500 mt-0.5">Apenas 25 itens de autocuidado</p>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Pré-preenchimento -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Nome da Criança (aparece pré-preenchido)</label>
+            <input type="text" id="share-child" oninput="updateShareLinkAndQr()" placeholder="Ex: Lucas M." class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs text-slate-900 focus:outline-none focus:border-brand-600" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Identificação do Terapeuta / Clínica</label>
+            <input type="text" id="share-clinic" oninput="updateShareLinkAndQr()" placeholder="Ex: Dra. Ana • Clínica Integrar" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs text-slate-900 focus:outline-none focus:border-brand-600" />
+          </div>
+        </div>
+
+        <!-- QR Code + Ações de Envio -->
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row items-center gap-5">
+          <div class="flex flex-col items-center shrink-0">
+            <div id="qr-render-area" class="w-40 h-40 bg-white rounded-xl border border-slate-200 p-2 flex items-center justify-center shadow-2xs"></div>
+            <span class="text-[10px] font-semibold text-slate-500 mt-1.5">Aponte a câmera do celular</span>
+          </div>
+
+          <div class="flex-1 w-full space-y-3">
+            <div>
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Link Direto da Família</label>
+              <div class="flex gap-2">
+                <input type="text" id="share-url-output" readonly class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-[11px] font-mono text-slate-700" />
+                <button type="button" onclick="copyShareUrl()" class="px-3 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold shrink-0 flex items-center gap-1 transition">
+                  <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copiar
+                </button>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="copyWhatsAppInvite()" class="flex-1 px-3.5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition shadow-2xs">
+                <i data-lucide="message-circle" class="w-4 h-4"></i> Copiar Convite WhatsApp
+              </button>
+              <button type="button" onclick="previewFamilyInterface()" class="px-3.5 py-2.5 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-800 border border-brand-200 text-xs font-semibold flex items-center justify-center gap-1.5 transition">
+                <i data-lucide="smartphone" class="w-4 h-4"></i> Abrir Tela da Família Agora
+              </button>
+            </div>
+            <p class="text-[11px] text-slate-500 leading-relaxed">
+              Dica: Você também pode clicar em <strong>"Abrir Tela da Família Agora"</strong> para entregar o seu tablet ou celular aos pais na sala de espera!
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL 2: IMPORTAR RESPOSTAS DA FAMÍLIA (CÓDIGO TO-RESP OU GOOGLE FORMS) -->
+  <!-- ======================================================================= -->
+  <div id="modal-import-family" onclick="if(event.target===this) closeModal('modal-import-family')" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-2xl w-full max-h-[92vh] overflow-y-auto">
+      <div class="p-5 border-b border-slate-100 flex items-center justify-between bg-slate-50 rounded-t-2xl sticky top-0 z-10">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
+            <i data-lucide="file-down" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h2 class="font-display font-bold text-slate-900 text-base">Receber Respostas da Família</h2>
+            <p class="text-xs text-slate-500">Importe pelo código do site (TO-RESP) ou cole direto da Planilha do Google Forms.</p>
+          </div>
+        </div>
+        <button onclick="closeModal('modal-import-family')" class="p-2 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200/70 transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Abas de Origem da Importação -->
+      <div class="px-5 pt-4 border-b border-slate-100 flex gap-2">
+        <button type="button" id="imp-tab-code" onclick="switchImportSourceTab('CODE')" class="px-3.5 py-2 rounded-t-xl text-xs font-bold border-b-2 border-brand-600 text-brand-700 bg-brand-50/50 transition">
+          1. Código do Site / JSON
+        </button>
+        <button type="button" id="imp-tab-forms" onclick="switchImportSourceTab('FORMS')" class="px-3.5 py-2 rounded-t-xl text-xs font-bold border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition flex items-center gap-1.5">
+          <i data-lucide="table" class="w-3.5 h-3.5 text-emerald-600"></i> 2. Planilha Google Forms (Sheets)
+        </button>
+      </div>
+
+      <!-- Painel A: Código TO-RESP ou JSON -->
+      <div id="imp-panel-code" class="p-5 space-y-4">
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <label class="text-xs font-semibold text-slate-700">Código ou Arquivo JSON de Respostas</label>
+            <label class="text-xs font-semibold text-brand-600 hover:text-brand-700 cursor-pointer flex items-center gap-1">
+              <i data-lucide="upload" class="w-3.5 h-3.5"></i> Selecionar arquivo .json
+              <input type="file" accept=".json,text/plain" onchange="readFamilyResponseFile(event)" class="hidden" />
+            </label>
+          </div>
+          <textarea id="import-family-textarea" rows="5" placeholder="Cole aqui o código começando com TO-RESP:... ou o conteúdo do arquivo JSON enviado pelos pais..." class="w-full p-3 rounded-xl border border-slate-300 text-xs font-mono text-slate-800 focus:outline-none focus:border-brand-600"></textarea>
+        </div>
+
+        <div class="flex justify-end gap-2">
+          <button onclick="closeModal('modal-import-family')" class="px-4 py-2 rounded-lg text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 transition">Cancelar</button>
+          <button onclick="processImportedFamilyPayload()" class="px-4 py-2 rounded-lg text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-700 flex items-center gap-1.5 transition">
+            <i data-lucide="check" class="w-4 h-4"></i> Importar e Calcular Escores
+          </button>
+        </div>
+      </div>
+
+      <!-- Painel B: Colar Linha da Planilha do Google Forms -->
+      <div id="imp-panel-forms" class="hidden p-5 space-y-4">
+        <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-950 space-y-1.5">
+          <p class="font-bold flex items-center gap-1.5">
+            <i data-lucide="info" class="w-4 h-4 text-emerald-700"></i> Como importar do Google Forms em 10 segundos:
+          </p>
+          <ol class="list-decimal list-inside space-y-1 text-emerald-900">
+            <li>Abra a planilha de respostas do seu Google Forms (<strong>Ver respostas nas Planilhas</strong>).</li>
+            <li>Clique no número da linha da criança (para selecionar a linha inteira) e pressione <strong>Ctrl+C</strong> (ou <strong>Cmd+C</strong>).</li>
+            <li>Cole abaixo no campo de texto — o sistema reconhece automaticamente os textos (<em>Quase Sempre</em>, <em>Frequentemente</em>, etc.) ou números (0 a 5).</li>
+          </ol>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Qual formulário é esta planilha?</label>
+            <select id="forms-import-target" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-slate-800 focus:outline-none focus:border-brand-600">
+              <option value="SP2">Perfil Sensorial 2 (86 itens)</option>
+              <option value="AVD">Checklist de AVDs (25 itens)</option>
+              <option value="BOTH">Formulário Único (86 itens PS2 + 25 itens AVD)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Precisa montar o Google Forms?</label>
+            <button type="button" onclick="copyGoogleFormsTemplateGuide()" class="w-full px-3 py-2 rounded-lg border border-brand-200 bg-brand-50 hover:bg-brand-100 text-brand-800 text-xs font-semibold flex items-center justify-center gap-1.5 transition">
+              <i data-lucide="clipboard-list" class="w-3.5 h-3.5"></i> Copiar Lista de Perguntas p/ Forms
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Cole aqui a linha copiada do Google Sheets (ou CSV/TSV):</label>
+          <textarea id="forms-row-textarea" rows="4" placeholder="Ex: 09/12/2026 14:30:00	Gabriel S.	Mãe	Frequentemente	Quase Nunca	Metade do Tempo..." class="w-full p-3 rounded-xl border border-slate-300 text-xs font-mono text-slate-800 focus:outline-none focus:border-brand-600"></textarea>
+        </div>
+
+        <div class="flex justify-end gap-2">
+          <button onclick="closeModal('modal-import-family')" class="px-4 py-2 rounded-lg text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 transition">Cancelar</button>
+          <button onclick="processGoogleFormsRowImport()" class="px-4 py-2 rounded-lg text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-700 flex items-center gap-1.5 transition">
+            <i data-lucide="calculator" class="w-4 h-4"></i> Converter Linha e Calcular
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL 3: PRONTUÁRIOS SALVOS NO NAVEGADOR + BACKUP                       -->
+  <!-- ======================================================================= -->
+  <div id="modal-saved-patients" onclick="if(event.target===this) closeModal('modal-saved-patients')" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-2xl w-full max-h-[85vh] flex flex-col">
+      <div class="p-5 border-b border-slate-100 flex items-center justify-between bg-slate-50 rounded-t-2xl">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-slate-900 text-white flex items-center justify-center">
+            <i data-lucide="folder-open" class="w-4 h-4 text-brand-400"></i>
+          </div>
+          <div>
+            <h2 class="font-display font-bold text-slate-900 text-base">Avaliações Salvas Localmente</h2>
+            <p class="text-xs text-slate-500">Armazenadas com segurança neste navegador. Exporte backup regularmente.</p>
+          </div>
+        </div>
+        <button onclick="closeModal('modal-saved-patients')" class="p-2 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200/70 transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="saved-patients-list" class="p-5 overflow-y-auto space-y-2.5 flex-1"></div>
+      <div class="p-4 border-t border-slate-100 bg-slate-50 rounded-b-2xl flex flex-wrap items-center justify-between gap-2">
+        <button type="button" onclick="exportAllRecordsBackup()" class="px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-700 bg-white border border-slate-300 hover:bg-slate-100 flex items-center gap-1.5 transition">
+          <i data-lucide="download" class="w-3.5 h-3.5"></i> Exportar Backup (.json)
+        </button>
+        <label class="px-3.5 py-2 rounded-lg text-xs font-semibold text-brand-800 bg-brand-50 border border-brand-200 hover:bg-brand-100 flex items-center gap-1.5 cursor-pointer transition">
+          <i data-lucide="upload" class="w-3.5 h-3.5"></i> Restaurar Backup
+          <input type="file" accept=".json" onchange="importAllRecordsBackup(event)" class="hidden" />
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- VISÃO DA FAMÍLIA (ATIVADA AUTOMATICAMENTE QUANDO #familia=... EXISTE)   -->
+  <!-- ======================================================================= -->
+  <section id="family-view" class="hidden flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-6 pb-24 space-y-5">
+    <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-100">
+        <div class="flex items-center gap-3">
+          <div id="family-brand-logo-wrap" class="w-11 h-11 rounded-xl bg-brand-100 text-brand-700 flex items-center justify-center shrink-0 overflow-hidden">
+            <i data-lucide="heart-handshake" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <span id="family-brand-tag" class="text-[11px] font-bold uppercase tracking-wider text-brand-700">Questionário da Família • Terapia Ocupacional</span>
+            <h1 class="font-display font-bold text-lg sm:text-xl text-slate-900">Rotina e Comportamentos da Criança</h1>
+            <p id="family-header-subtitle" class="text-xs text-slate-500 mt-0.5">Responda considerando o comportamento habitual da criança no dia a dia.</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 self-start sm:self-center">
+          <button onclick="clearFamilyDraft()" title="Apagar respostas salvas neste aparelho" class="px-3 py-1.5 rounded-lg text-[11px] font-medium text-slate-500 hover:text-rose-700 bg-slate-100 hover:bg-rose-50 transition">
+            Limpar Rascunho
+          </button>
+          <button onclick="returnToClinicianMode()" class="px-3 py-1.5 rounded-lg text-[11px] font-medium text-slate-500 hover:text-slate-800 bg-slate-100 hover:bg-slate-200 transition">
+            Painel Terapeuta
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mt-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Nome da Criança</label>
+          <input type="text" id="fam-input-child" oninput="state.patient.childName = this.value; saveFamilyDraftToStorage()" placeholder="Digite o nome da criança" class="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm text-slate-900 focus:outline-none focus:border-brand-600" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Quem está respondendo</label>
+          <input type="text" id="fam-input-respondent" oninput="state.patient.respondent = this.value; saveFamilyDraftToStorage()" placeholder="Ex: Mãe, Pai, Responsável" class="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm text-slate-900 focus:outline-none focus:border-brand-600" />
+        </div>
+      </div>
+
+      <div id="family-scope-tabs" class="mt-4 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap gap-2" id="family-tab-buttons"></div>
+        <button onclick="generateFamilyReturnCode()" class="px-4 py-2.5 rounded-xl text-xs font-bold text-white bg-brand-600 hover:bg-brand-700 transition flex items-center gap-1.5 shadow-xs">
+          <i data-lucide="send" class="w-3.5 h-3.5"></i> Concluir e Gerar Código para TO
+        </button>
+      </div>
+
+      <!-- Barra de progresso + indicador de salvamento automático -->
+      <div class="mt-4">
+        <div class="flex justify-between items-center text-xs font-semibold text-slate-600 mb-1">
+          <span id="family-progress-label">0 de 0 itens respondidos (0%)</span>
+          <span class="text-[11px] font-normal text-emerald-700 flex items-center gap-1">
+            <i data-lucide="cloud-check" class="w-3.5 h-3.5"></i> Progresso salvo automaticamente no aparelho
+          </span>
+        </div>
+        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+          <div id="family-progress-fill" class="h-full bg-brand-600 transition-all duration-300 rounded-full" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Navegação rápida por seção -->
+      <div id="family-quick-nav" class="mt-3 pt-3 border-t border-slate-100 flex items-center gap-1.5 overflow-x-auto no-scrollbar"></div>
+    </div>
+
+    <div id="family-items-container" class="space-y-4"></div>
+
+    <!-- Card Final de Devolução para o Terapeuta -->
+    <div id="family-done-card" class="hidden bg-white rounded-2xl border-2 border-brand-500 p-6 shadow-md space-y-4">
+      <div class="flex items-start gap-3">
+        <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+          <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h3 class="font-display font-bold text-base text-slate-900">Questionário Concluído com Sucesso!</h3>
+          <p class="text-xs text-slate-600 mt-0.5">Envie o código abaixo diretamente pelo WhatsApp para o seu Terapeuta Ocupacional ou baixe o arquivo. Os cálculos técnicos serão realizados em consultório.</p>
+        </div>
+      </div>
+
+      <textarea id="family-return-code-box" rows="4" readonly class="w-full p-3 rounded-xl border border-slate-300 bg-slate-50 text-xs font-mono text-slate-800"></textarea>
+
+      <div class="flex flex-wrap gap-2.5">
+        <button onclick="sendFamilyReturnViaWhatsApp()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1.5 transition shadow-xs">
+          <i data-lucide="message-circle" class="w-4 h-4"></i> Enviar Direto pelo WhatsApp
+        </button>
+        <button onclick="copyFamilyReturnCode()" class="px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold flex items-center gap-1.5 transition">
+          <i data-lucide="copy" class="w-4 h-4"></i> Copiar Código de Respostas
+        </button>
+        <button onclick="downloadFamilyReturnJson()" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold flex items-center gap-1.5 transition">
+          <i data-lucide="download" class="w-4 h-4"></i> Baixar Arquivo (.json)
+        </button>
+      </div>
+    </div>
+
+    <!-- Barra Fixa Inferior no Mobile para Conclusão Rápida -->
+    <div class="fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur-xs border-t border-slate-200 p-3 sm:hidden z-30 flex items-center justify-between gap-3">
+      <span id="family-mobile-progress" class="text-xs font-bold text-slate-700">0% concluído</span>
+      <button onclick="generateFamilyReturnCode()" class="px-4 py-2 rounded-xl bg-brand-600 text-white text-xs font-bold flex items-center gap-1.5 shadow-xs">
+        <i data-lucide="send" class="w-3.5 h-3.5"></i> Concluir e Enviar
+      </button>
+    </div>
+  </section>
+
+  <!-- ======================================================================= -->
+  <!-- CABEÇALHO DO PAINEL DO TERAPEUTA (CLÍNICO)                              -->
+  <!-- ======================================================================= -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 no-print clinician-view">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div id="header-brand-logo-wrap" class="w-9 h-9 rounded-xl bg-brand-600 text-white flex items-center justify-center shadow-xs shrink-0 overflow-hidden">
+          <i data-lucide="activity" class="w-5 h-5"></i>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span id="header-brand-name" class="font-display font-bold text-slate-900 text-base sm:text-lg leading-tight truncate">TO Integra Kids</span>
+            <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-brand-50 text-brand-700 border border-brand-200 shrink-0">
+              ARSM + Perfil Sensorial 2 + AVDs
+            </span>
+          </div>
+          <p id="header-brand-subtitle" class="text-[11px] text-slate-500 hidden sm:block truncate">Avaliação Direta em Sessão e Avaliação Indireta Familiar</p>
+        </div>
+      </div>
+
+      <!-- Barra de Ações Clínicas -->
+      <div class="flex items-center gap-2 flex-wrap justify-end shrink-0">
+        <button onclick="openBrandingModal()" title="Personalizar nome, logo, assinatura e cores" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-200 transition">
+          <i data-lucide="palette" class="w-3.5 h-3.5 text-brand-600"></i>
+          <span class="hidden md:inline">Personalizar</span>
+        </button>
+
+        <button onclick="openShareFamilyModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-brand-800 bg-brand-50 hover:bg-brand-100 border border-brand-200 transition">
+          <i data-lucide="qr-code" class="w-3.5 h-3.5 text-brand-700"></i>
+          <span>Link / QR Família</span>
+        </button>
+
+        <button onclick="openModal('modal-import-family')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 transition">
+          <i data-lucide="file-down" class="w-3.5 h-3.5 text-emerald-700"></i>
+          <span class="hidden sm:inline">Receber Família</span>
+        </button>
+
+        <button onclick="loadDemoPatientCase()" class="hidden xl:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 transition">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-500"></i>
+          Caso Exemplo
+        </button>
+
+        <button onclick="saveCurrentPatientToStorage()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-700 bg-white hover:bg-slate-50 border border-slate-200 transition">
+          <i data-lucide="save" class="w-3.5 h-3.5 text-slate-500"></i>
+          <span class="hidden md:inline">Salvar</span>
+        </button>
+
+        <button onclick="openSavedPatientsModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-700 bg-white hover:bg-slate-50 border border-slate-200 transition" title="Abrir prontuários salvos">
+          <i data-lucide="folder-open" class="w-3.5 h-3.5 text-slate-500"></i>
+          <span id="saved-count-badge" class="text-[11px] font-bold text-brand-700">0</span>
+        </button>
+
+        <button onclick="printClinicalReport()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold text-white bg-slate-900 hover:bg-slate-800 transition shadow-xs">
+          <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+          <span class="hidden sm:inline">Imprimir / PDF</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================================= -->
+  <!-- CONTEÚDO PRINCIPAL DO TERAPEUTA                                         -->
+  <!-- ======================================================================= -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6 clinician-view">
+
+    <!-- Cabeçalho Oficial de Impressão -->
+    <div class="hidden print-only border-b-2 border-slate-900 pb-4 mb-4">
+      <div class="flex justify-between items-start">
+        <div>
+          <h1 class="font-display font-bold text-xl text-slate-900" id="print-clinic-title">Relatório Integrado de Terapia Ocupacional Pediátrica</h1>
+          <p class="text-xs text-slate-600">ARSM (Avaliação Direta) • Perfil Sensorial 2 • Checklist de AVDs</p>
+        </div>
+        <div class="text-right text-xs text-slate-700">
+          <p id="print-therapist-info" class="font-semibold"></p>
+          <p id="print-eval-date"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ficha Clínica da Criança & Cabeçalho Profissional -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs print-shadow-none">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3.5 mb-4 border-b border-slate-100">
+        <div class="flex items-center gap-2">
+          <i data-lucide="user-check" class="w-4 h-4 text-brand-600"></i>
+          <h2 class="font-display font-bold text-sm text-slate-900">Identificação do Paciente e do Terapeuta</h2>
+        </div>
+        <div class="flex items-center gap-3 no-print">
+          <button onclick="loadDemoPatientCase()" class="xl:hidden text-xs font-medium text-amber-700 hover:text-amber-800 flex items-center gap-1 transition">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Caso Exemplo
+          </button>
+          <button onclick="resetAllClinicalData()" class="text-xs font-medium text-slate-500 hover:text-rose-600 flex items-center gap-1 transition">
+            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Limpar Formulário
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+        <div>
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Nome da Criança</label>
+          <input type="text" id="pt-child-name" oninput="syncPatientField('childName', this.value)" placeholder="Nome completo ou iniciais" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs text-slate-900 focus:outline-none focus:border-brand-600" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Data de Nascimento / Idade</label>
+          <div class="flex gap-2">
+            <input type="date" id="pt-birth-date" onchange="handleBirthDateChange(this.value)" class="w-1/2 px-2.5 py-2 rounded-lg border border-slate-300 text-xs text-slate-900 focus:outline-none focus:border-brand-600" />
+            <input type="text" id="pt-age" oninput="syncPatientField('age', this.value)" placeholder="Ex: 6a 4m" class="w-1/2 px-2.5 py-2 rounded-lg border border-slate-300 text-xs text-slate-900 focus:outline-none focus:border-brand-600" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Terapeuta Ocupacional &amp; CREFITO</label>
+          <input type="text" id="pt-therapist" oninput="syncPatientField('therapist', this.value)" placeholder="Ex: Dra. Ana Paula • CREFITO-3/00000" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs text-slate-900 focus:outline-none focus:border-brand-600" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Clínica &amp; Data da Avaliação</label>
+          <div class="flex gap-2">
+            <input type="text" id="pt-clinic" oninput="syncPatientField('clinic', this.value)" placeholder="Nome da Clínica" class="w-1/2 px-2.5 py-2 rounded-lg border border-slate-300 text-xs text-slate-900 focus:outline-none focus:border-brand-600" />
+            <input type="date" id="pt-eval-date" onchange="syncPatientField('evalDate', this.value)" class="w-1/2 px-2.5 py-2 rounded-lg border border-slate-300 text-xs text-slate-900 focus:outline-none focus:border-brand-600" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Navegação Principal entre os 3 Instrumentos e o Relatório Integrado -->
+    <nav class="bg-white rounded-2xl border border-slate-200 p-2 shadow-2xs no-print">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
+        <button id="nav-tab-ARSM" onclick="switchClinicianTab('ARSM')" class="p-3 rounded-xl border text-left transition flex items-start justify-between gap-2">
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-indigo-100 text-indigo-800">DIRETA • SESSÃO</span>
+            </div>
+            <p class="font-display font-bold text-sm text-slate-900 mt-1">1. ARSM</p>
+            <p class="text-[11px] text-slate-500">Regulação Sensório-Motora (25 itens)</p>
+          </div>
+          <span id="badge-progress-ARSM" class="text-xs font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700">0/25</span>
+        </button>
+
+        <button id="nav-tab-SP2" onclick="switchClinicianTab('SP2')" class="p-3 rounded-xl border text-left transition flex items-start justify-between gap-2">
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-teal-100 text-teal-800">INDIRETA • FAMÍLIA</span>
+            </div>
+            <p class="font-display font-bold text-sm text-slate-900 mt-1">2. Perfil Sensorial 2</p>
+            <p class="text-[11px] text-slate-500">Winnie Dunn Completo (86 itens)</p>
+          </div>
+          <span id="badge-progress-SP2" class="text-xs font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700">0/86</span>
+        </button>
+
+        <button id="nav-tab-AVD" onclick="switchClinicianTab('AVD')" class="p-3 rounded-xl border text-left transition flex items-start justify-between gap-2">
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-teal-100 text-teal-800">INDIRETA • FAMÍLIA</span>
+            </div>
+            <p class="font-display font-bold text-sm text-slate-900 mt-1">3. Checklist de AVDs</p>
+            <p class="text-[11px] text-slate-500">Autocuidado Infantil (25 itens)</p>
+          </div>
+          <span id="badge-progress-AVD" class="text-xs font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700">0/25</span>
+        </button>
+
+        <button id="nav-tab-REPORT" onclick="switchClinicianTab('REPORT')" class="p-3 rounded-xl border text-left transition flex items-start justify-between gap-2">
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-slate-900 text-white">SÍNTESE &amp; LAUDO</span>
+            </div>
+            <p class="font-display font-bold text-sm text-slate-900 mt-1">4. Relatório Integrado</p>
+            <p class="text-[11px] text-slate-500">Gráficos, Quadrantes e Evolução</p>
+          </div>
+          <i data-lucide="bar-chart-3" class="w-4 h-4 text-brand-600 mt-0.5"></i>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Área Dinâmica do Instrumento Ativo ou Relatório -->
+    <div id="clinician-workspace"></div>
+  </main>
+
+  <script>
+    // =========================================================================
+    // 1. BANCO DE PROTOCOLOS CLÍNICOS (ARSM, PERFIL SENSORIAL 2 - 86 ITENS, AVDs)
+    // =========================================================================
+
+    const ARSM_DATA = {
+      title: 'ARSM — Avaliação de Regulação Sensório-Motora',
+      subtitle: 'Instrumento estruturado de observação direta em sessão terapêutica ocupacional (exclusivo clínico).',
+      scale: [
+        { value: 1, short: '1 • Disfunção Severa', desc: 'Desorganização intensa; requer suporte total' },
+        { value: 2, short: '2 • Dificuldade Moderada', desc: 'Necessita mediação frequente do terapeuta' },
+        { value: 3, short: '3 • Dificuldade Leve', desc: 'Adapta-se com pequenas pistas ou ajustes' },
+        { value: 4, short: '4 • Desempenho Típico', desc: 'Regulação espontânea, funcional e adequada' }
+      ],
+      domains: [
+        {
+          id: 'arsm_d1',
+          code: 'MOD',
+          name: 'Modulação e Reatividade Sensorial',
+          description: 'Respostas de alerta, defensividade ou hiporresponsividade diante de estímulos táteis, vestibulares, proprioceptivos, auditivos e visuais.',
+          items: [
+            { id: 'arsm_1', num: 1, text: 'Mantém nível de alerta adequado à demanda da atividade lúdica ou motora em sessão.' },
+            { id: 'arsm_2', num: 2, text: 'Tolera diferentes texturas (massinha, espuma, tecidos, grãos) sem defensividade ou esquiva.' },
+            { id: 'arsm_3', num: 3, text: 'Responde de forma organizada a movimentos lineares e rotatórios (balanço, rede, bola).' },
+            { id: 'arsm_4', num: 4, text: 'Regula respostas diante de estímulos auditivos e visuais do ambiente terapêutico.' },
+            { id: 'arsm_5', num: 5, text: 'Utiliza estímulos proprioceptivos (pressão profunda, tração, empurrar) para se autorregular.' }
+          ]
+        },
+        {
+          id: 'arsm_d2',
+          code: 'POS',
+          name: 'Controle Postural, Tônus e Equilíbrio',
+          description: 'Estabilidade proximal, reações de endireitamento, equilíbrio estático/dinâmico e integração bilateral.',
+          items: [
+            { id: 'arsm_6', num: 6, text: 'Sustenta tônus postural funcional contra a gravidade sem fadiga precoce ou apoio excessivo.' },
+            { id: 'arsm_7', num: 7, text: 'Apresenta reações eficientes de equilíbrio e proteção em superfícies instáveis.' },
+            { id: 'arsm_8', num: 8, text: 'Mantém estabilidade de cintura escapular e pélvica durante atividades de alcance.' },
+            { id: 'arsm_9', num: 9, text: 'Realiza dissociação de cinturas e rotação de tronco de forma fluida.' },
+            { id: 'arsm_10', num: 10, text: 'Cruza a linha média corporal espontaneamente e coordena ambos os lados do corpo.' }
+          ]
+        },
+        {
+          id: 'arsm_d3',
+          code: 'PRX',
+          name: 'Práxis e Planejamento Motor',
+          description: 'Ideação, sequenciamento de ações motoras novas, ajuste antecipatório e somatodispraxia.',
+          items: [
+            { id: 'arsm_11', num: 11, text: 'Demonstra iniciativa e ideação criativa diante de materiais e equipamentos novos.' },
+            { id: 'arsm_12', num: 12, text: 'Planeja e executa sequências motoras de múltiplos passos (circuitos/obstáculos).' },
+            { id: 'arsm_13', num: 13, text: 'Realiza ajustes motores antecipatórios (timing e força) ao lançar, receber ou saltar.' },
+            { id: 'arsm_14', num: 14, text: 'Imita posturas corporais e gestos motores sem necessidade de guia físico contínuo.' },
+            { id: 'arsm_15', num: 15, text: 'Corrige erros motores durante a execução da tarefa com base no feedback sensorial.' }
+          ]
+        },
+        {
+          id: 'arsm_d4',
+          code: 'REG',
+          name: 'Autorregulação e Organização Comportamental',
+          description: 'Transições entre atividades, tolerância à frustração, atenção compartilhada e corregulação.',
+          items: [
+            { id: 'arsm_16', num: 16, text: 'Aceita transições entre atividades de alta e baixa demanda sensorial sem desorganização.' },
+            { id: 'arsm_17', num: 17, text: 'Tolera frustração diante de desafios motores graduados, aceitando ajuda do terapeuta.' },
+            { id: 'arsm_18', num: 18, text: 'Mantém atenção sustentada e engajamento recíproco durante a proposta.' },
+            { id: 'arsm_19', num: 19, text: 'Controla impulsividade motora e respeita limites espaciais e combinados da sessão.' },
+            { id: 'arsm_20', num: 20, text: 'Retorna ao estado de calma após experiências sensoriais intensas.' }
+          ]
+        },
+        {
+          id: 'arsm_d5',
+          code: 'MOT',
+          name: 'Motricidade Fina e Coordenação Visuomotora',
+          description: 'Preensão, destreza manual, manipulação intra-mão e coordenação olho-mão.',
+          items: [
+            { id: 'arsm_21', num: 21, text: 'Apresenta preensão funcional e dissociação de dedos em pinças e instrumentos gráficos.' },
+            { id: 'arsm_22', num: 22, text: 'Gradua adequadamente a força manual ao manipular objetos frágeis ou resistentes.' },
+            { id: 'arsm_23', num: 23, text: 'Realiza manipulação intra-mão (rotação, translação e ajuste de pequenos objetos).' },
+            { id: 'arsm_24', num: 24, text: 'Coordena função bimanual assimétrica (uma mão estabiliza enquanto a outra manipula).' },
+            { id: 'arsm_25', num: 25, text: 'Demonstra precisão visuomotora em encaixes, recortes, traçados ou construções.' }
+          ]
+        }
+      ]
+    };
+
+    const SP2_DATA = {
+      title: 'Perfil Sensorial 2 — Questionário do Cuidador (86 Itens)',
+      scale: [
+        { value: 5, label: 'Quase Sempre', desc: '90% ou mais' },
+        { value: 4, label: 'Frequentemente', desc: '75% do tempo' },
+        { value: 3, label: 'Metade do Tempo', desc: '50% do tempo' },
+        { value: 2, label: 'Ocasionalmente', desc: '25% do tempo' },
+        { value: 1, label: 'Quase Nunca', desc: '10% ou menos' },
+        { value: 0, label: 'Não se Aplica', desc: 'Sem oportunidade' }
+      ],
+      quadrants: {
+        SK: { code: 'SK', name: 'Exploração (Buscador)', desc: 'Grau em que a criança busca estímulos sensoriais intensos no ambiente.', cutoffs: [19, 47, 60] },
+        AV: { code: 'AV', name: 'Esquiva (Evitador)', desc: 'Grau em que a criança se incomoda e evita estímulos sensoriais.', cutoffs: [20, 46, 59] },
+        SN: { code: 'SN', name: 'Sensibilidade (Sensível)', desc: 'Grau em que a criança detecta estímulos sensoriais mais rápido que os outros.', cutoffs: [17, 42, 53] },
+        RG: { code: 'RG', name: 'Observação (Observador)', desc: 'Grau em que a criança deixa passar estímulos sensoriais disponíveis.', cutoffs: [18, 43, 55] }
+      },
+      sections: [
+        {
+          id: 'sp2_aud',
+          name: 'Processamento Auditivo',
+          cutoffs: [9, 24, 31],
+          items: [
+            { id: 'sp2_1', num: 1, q: 'AV', text: 'Reage intensamente a sons inesperados ou barulhentos (por exemplo, sirenes, cachorro latindo, secador de cabelo).' },
+            { id: 'sp2_2', num: 2, q: 'AV', text: 'Coloca as mãos sobre os ouvidos para protegê-los do som.' },
+            { id: 'sp2_3', num: 3, q: 'SN', text: 'Tem dificuldade em concluir tarefas quando há música tocando ou TV ligada.' },
+            { id: 'sp2_4', num: 4, q: 'SN', text: 'Distrai-se quando há muito barulho ao redor.' },
+            { id: 'sp2_5', num: 5, q: 'AV', text: 'Torna-se improdutivo(a) com ruídos de fundo (por exemplo, ventilador, geladeira).' },
+            { id: 'sp2_6', num: 6, q: 'SN', text: 'Para de prestar atenção em mim ou parece que me ignora.' },
+            { id: 'sp2_7', num: 7, q: 'SN', text: 'Parece não ouvir quando eu o(a) chamo pelo nome (mesmo com audição normal).' },
+            { id: 'sp2_8', num: 8, q: 'RG', text: 'Gosta de barulhos estranhos ou faz barulho(s) por diversão.' }
+          ]
+        },
+        {
+          id: 'sp2_vis',
+          name: 'Processamento Visual',
+          cutoffs: [8, 21, 27],
+          items: [
+            { id: 'sp2_9', num: 9, q: 'SN', text: 'Prefere brincar ou trabalhar em condições de pouca luz.' },
+            { id: 'sp2_10', num: 10, q: 'AV', text: 'Prefere roupas com cores brilhantes ou estampadas.' },
+            { id: 'sp2_11', num: 11, q: 'SK', text: 'Diverte-se ao olhar para detalhes visuais em objetos.' },
+            { id: 'sp2_12', num: 12, q: 'RG', text: 'Precisa de ajuda para encontrar objetos que estão óbvios para outros.' },
+            { id: 'sp2_13', num: 13, q: 'SN', text: 'Incomoda-se mais com luzes brilhantes do que outras crianças da mesma idade.' },
+            { id: 'sp2_14', num: 14, q: 'SK', text: 'Observa as pessoas conforme elas se movem ao redor da sala.' },
+            { id: 'sp2_15', num: 15, q: 'SN', text: 'Incomoda-se com luzes brilhantes (como luz do sol que entra pela janela ou farol de carro).' }
+          ]
+        },
+        {
+          id: 'sp2_tat',
+          name: 'Processamento do Tato',
+          cutoffs: [11, 28, 36],
+          items: [
+            { id: 'sp2_16', num: 16, q: 'SN', text: 'Mostra angústia durante cuidados de higiene (por exemplo, briga ou chora durante corte de cabelo, lavagem do rosto, corte das unhas).' },
+            { id: 'sp2_17', num: 17, q: 'AV', text: 'Incomoda-se ao usar sapatos ou meias.' },
+            { id: 'sp2_18', num: 18, q: 'AV', text: 'Mostra uma resposta emocional ou agressiva ao ser tocado(a).' },
+            { id: 'sp2_19', num: 19, q: 'SN', text: 'Fica ansioso(a) quando fica em pé próximo a outros (por exemplo, em uma fila).' },
+            { id: 'sp2_20', num: 20, q: 'SN', text: 'Esfrega ou coça uma parte do corpo que foi tocada.' },
+            { id: 'sp2_21', num: 21, q: 'SK', text: 'Toca as pessoas ou objetos ao ponto de incomodar os outros.' },
+            { id: 'sp2_22', num: 22, q: 'SK', text: 'Demonstra necessidade de tocar em brinquedos, superfícies ou texturas.' },
+            { id: 'sp2_23', num: 23, q: 'RG', text: 'Parece não perceber dor.' },
+            { id: 'sp2_24', num: 24, q: 'RG', text: 'Parece não perceber mudanças de temperatura.' },
+            { id: 'sp2_25', num: 25, q: 'SK', text: 'Toca pessoas e objetos mais do que crianças da mesma idade.' },
+            { id: 'sp2_26', num: 26, q: 'RG', text: 'Parece alheio(a) ao fato de suas mãos ou rosto estarem sujos.' }
+          ]
+        },
+        {
+          id: 'sp2_mov',
+          name: 'Processamento de Movimentos',
+          cutoffs: [7, 19, 25],
+          items: [
+            { id: 'sp2_27', num: 27, q: 'SK', text: 'Busca movimento ao ponto de interferir nas rotinas diárias (por exemplo, não consegue ficar quieto).' },
+            { id: 'sp2_28', num: 28, q: 'SK', text: 'Balança na cadeira, no chão ou enquanto está em pé.' },
+            { id: 'sp2_29', num: 29, q: 'AV', text: 'Hesita em subir ou descer calçadas ou degraus.' },
+            { id: 'sp2_30', num: 30, q: 'SK', text: 'Fica excitado(a) durante tarefas que envolvem movimento.' },
+            { id: 'sp2_31', num: 31, q: 'SK', text: 'Assume riscos de movimento ou escalada que são inseguros.' },
+            { id: 'sp2_32', num: 32, q: 'SK', text: 'Procura oportunidades para cair sem se importar com a própria segurança.' },
+            { id: 'sp2_33', num: 33, q: 'RG', text: 'Perde o equilíbrio inesperadamente ao caminhar sobre uma superfície irregular.' },
+            { id: 'sp2_34', num: 34, q: 'RG', text: 'Esbarra em coisas, falhando em notar objetos ou pessoas no caminho.' }
+          ]
+        },
+        {
+          id: 'sp2_pos',
+          name: 'Processamento da Posição do Corpo',
+          cutoffs: [6, 17, 23],
+          items: [
+            { id: 'sp2_35', num: 35, q: 'RG', text: 'Move-se de maneira rígida.' },
+            { id: 'sp2_36', num: 36, q: 'RG', text: 'Fica cansado(a) facilmente, principalmente quando está em pé ou mantendo uma posição.' },
+            { id: 'sp2_37', num: 37, q: 'RG', text: 'Parece ter músculos fracos.' },
+            { id: 'sp2_38', num: 38, q: 'RG', text: 'Apoia-se para se sustentar (mesmo durante atividades em que deveria manter a postura).' },
+            { id: 'sp2_39', num: 39, q: 'RG', text: 'Segura-se em objetos, paredes ou corrimãos mais do que outras crianças.' },
+            { id: 'sp2_40', num: 40, q: 'RG', text: 'Ao andar, faz barulho como se os pés fossem pesados.' },
+            { id: 'sp2_41', num: 41, q: 'SK', text: 'Inclina-se sobre móveis ou pessoas.' },
+            { id: 'sp2_42', num: 42, q: 'SK', text: 'Precisa de cobertores pesados para dormir.' }
+          ]
+        },
+        {
+          id: 'sp2_ora',
+          name: 'Processamento Sensorial Oral',
+          cutoffs: [8, 24, 32],
+          items: [
+            { id: 'sp2_43', num: 43, q: 'SN', text: 'Tem ânsia de vômito facilmente com certas texturas de alimentos ou utensílios na boca.' },
+            { id: 'sp2_44', num: 44, q: 'SN', text: 'Rejeita certos gostos ou cheiros de comida que são normalmente parte de dietas infantis.' },
+            { id: 'sp2_45', num: 45, q: 'SN', text: 'Come apenas certos sabores.' },
+            { id: 'sp2_46', num: 46, q: 'SN', text: 'Limita-se a certas texturas de alimentos.' },
+            { id: 'sp2_47', num: 47, q: 'SN', text: 'É exigente para comer, principalmente com relação às texturas de alimentos.' },
+            { id: 'sp2_48', num: 48, q: 'SK', text: 'Cheira objetos não comestíveis.' },
+            { id: 'sp2_49', num: 49, q: 'SK', text: 'Mostra uma forte preferência por certos sabores.' },
+            { id: 'sp2_50', num: 50, q: 'SK', text: 'Deseja intensamente certos alimentos, gostos ou cheiros.' },
+            { id: 'sp2_51', num: 51, q: 'SK', text: 'Coloca objetos na boca (por exemplo, lápis, mãos).' },
+            { id: 'sp2_52', num: 52, q: 'SN', text: 'Morde a língua ou os lábios mais do que outras crianças da mesma idade.' }
+          ]
+        },
+        {
+          id: 'sp2_con',
+          name: 'Conduta Associada ao Processamento Sensorial',
+          cutoffs: [8, 22, 29],
+          items: [
+            { id: 'sp2_53', num: 53, q: 'RG', text: 'Parece propenso(a) a acidentes.' },
+            { id: 'sp2_54', num: 54, q: 'RG', text: 'Apressa-se durante atividades de colorir, escrever ou desenhar.' },
+            { id: 'sp2_55', num: 55, q: 'SK', text: 'Assume riscos excessivos (por exemplo, sobe alto em árvores) que comprometem sua segurança.' },
+            { id: 'sp2_56', num: 56, q: 'SK', text: 'Parece mais ativo(a) do que crianças da mesma idade.' },
+            { id: 'sp2_57', num: 57, q: 'RG', text: 'Faz as coisas de uma maneira mais difícil do que o necessário.' },
+            { id: 'sp2_58', num: 58, q: 'AV', text: 'Pode ser teimoso(a) e pouco cooperativo(a).' },
+            { id: 'sp2_59', num: 59, q: 'AV', text: 'Faz birras.' },
+            { id: 'sp2_60', num: 60, q: 'SK', text: 'Parece se divertir quando cai.' },
+            { id: 'sp2_61', num: 61, q: 'AV', text: 'Resiste ao contato visual comigo ou com outros.' }
+          ]
+        },
+        {
+          id: 'sp2_soc',
+          name: 'Respostas Socioemocionais Associadas ao Processamento Sensorial',
+          cutoffs: [12, 32, 42],
+          items: [
+            { id: 'sp2_62', num: 62, q: 'RG', text: 'Parece ter baixa autoestima.' },
+            { id: 'sp2_63', num: 63, q: 'AV', text: 'Precisa de apoio positivo para enfrentar situações desafiadoras.' },
+            { id: 'sp2_64', num: 64, q: 'SN', text: 'É sensível às críticas.' },
+            { id: 'sp2_65', num: 65, q: 'AV', text: 'Tem medos definidos e previsíveis.' },
+            { id: 'sp2_66', num: 66, q: 'AV', text: 'Expressa sentir-se como um fracasso.' },
+            { id: 'sp2_67', num: 67, q: 'AV', text: 'É demasiado sério(a).' },
+            { id: 'sp2_68', num: 68, q: 'AV', text: 'Tem explosões emocionais fortes quando não consegue concluir uma tarefa.' },
+            { id: 'sp2_69', num: 69, q: 'SN', text: 'Tem dificuldade em interpretar linguagem corporal ou expressões faciais.' },
+            { id: 'sp2_70', num: 70, q: 'AV', text: 'Fica frustrado(a) facilmente.' },
+            { id: 'sp2_71', num: 71, q: 'AV', text: 'Tem medos que interferem nas rotinas diárias.' },
+            { id: 'sp2_72', num: 72, q: 'AV', text: 'Fica angustiado(a) com mudanças nos planos, rotinas ou expectativas.' },
+            { id: 'sp2_73', num: 73, q: 'SN', text: 'Precisa de mais proteção contra a vida do que crianças da mesma idade.' },
+            { id: 'sp2_74', num: 74, q: 'AV', text: 'Interage ou participa em grupos menos que crianças da mesma idade.' },
+            { id: 'sp2_75', num: 75, q: 'AV', text: 'Tem dificuldade com amizades (por exemplo, fazer ou manter amigos).' }
+          ]
+        },
+        {
+          id: 'sp2_ate',
+          name: 'Respostas de Atenção Associadas ao Processamento Sensorial',
+          cutoffs: [9, 25, 33],
+          items: [
+            { id: 'sp2_76', num: 76, q: 'RG', text: 'Perde o contato visual comigo durante interações cotidianas.' },
+            { id: 'sp2_77', num: 77, q: 'SN', text: 'Tem dificuldade em prestar atenção.' },
+            { id: 'sp2_78', num: 78, q: 'SN', text: 'Desvia o olhar das tarefas para observar todas as ações na sala.' },
+            { id: 'sp2_79', num: 79, q: 'RG', text: 'Parece alheio(a) dentro de um ambiente ativo (por exemplo, não percebe a atividade).' },
+            { id: 'sp2_80', num: 80, q: 'RG', text: 'Olha fixamente, de maneira intensa, para objetos.' },
+            { id: 'sp2_81', num: 81, q: 'RG', text: 'Olha fixamente, de maneira intensa, para as pessoas.' },
+            { id: 'sp2_82', num: 82, q: 'SK', text: 'Observa todos conforme eles se movem ao redor da sala.' },
+            { id: 'sp2_83', num: 83, q: 'SK', text: 'Salta de uma coisa para outra ao ponto de interferir nas atividades.' },
+            { id: 'sp2_84', num: 84, q: 'SN', text: 'Perde-se facilmente.' },
+            { id: 'sp2_85', num: 85, q: 'RG', text: 'Tem dificuldade para encontrar objetos em fundos visuais cheios.' },
+            { id: 'sp2_86', num: 86, q: 'RG', text: 'Parece não notar quando pessoas entram na sala.' }
+          ]
+        }
+      ]
+    };
+
+    const AVD_DATA = {
+      title: 'Checklist Pediátrico de Atividades de Vida Diária (AVDs)',
+      subtitle: 'Avaliação funcional da autonomia, autocuidado e participação nas rotinas diárias.',
+      scale: [
+        { value: 0, short: '0 • Não Realiza', desc: 'Não executa ou apresenta recusa severa' },
+        { value: 1, short: '1 • Ajuda Máxima', desc: 'Depende de assistência física total' },
+        { value: 2, short: '2 • Ajuda Moderada', desc: 'Realiza parcialmente com apoio físico/verbal' },
+        { value: 3, short: '3 • Supervisão / Pistas', desc: 'Executa com orientação verbal ou preparo' },
+        { value: 4, short: '4 • Independente', desc: 'Realiza com autonomia e segurança' }
+      ],
+      areas: [
+        {
+          id: 'avd_ali',
+          name: 'Alimentação e Hidratação',
+          items: [
+            { id: 'avd_1', num: 1, text: 'Utiliza colher e/ou garfo com coordenação e mínimo derramamento.' },
+            { id: 'avd_2', num: 2, text: 'Bebe líquidos em copo aberto ou canudo sem engasgos ou derramar.' },
+            { id: 'avd_3', num: 3, text: 'Aceita variedade de texturas e temperaturas alimentares compatíveis com a idade.' },
+            { id: 'avd_4', num: 4, text: 'Permanece sentado(a) à mesa durante a refeição com postura organizada.' },
+            { id: 'avd_5', num: 5, text: 'Abre embalagens simples ou utiliza faca sem ponta para espalhar/cortar.' }
+          ]
+        },
+        {
+          id: 'avd_ves',
+          name: 'Vestuário e Calçados',
+          items: [
+            { id: 'avd_6', num: 6, text: 'Veste e retira camisetas, blusas ou casacos identificando frente e costas.' },
+            { id: 'avd_7', num: 7, text: 'Veste e retira calças, shorts e roupas íntimas mantendo o equilíbrio.' },
+            { id: 'avd_8', num: 8, text: 'Calça e retira meias e sapatos (velcro, zíper ou cadarço conforme idade).' },
+            { id: 'avd_9', num: 9, text: 'Manipula fechos (botões grandes, zíperes ou colchetes) sem irritabilidade.' },
+            { id: 'avd_10', num: 10, text: 'Tolera diferentes tecidos, costuras e etiquetas sem desconforto que impeça o uso.' }
+          ]
+        },
+        {
+          id: 'avd_hig',
+          name: 'Higiene Pessoal e Cuidados Corporais',
+          items: [
+            { id: 'avd_11', num: 11, text: 'Lava e seca as mãos adequadamente antes das refeições e após usar o banheiro.' },
+            { id: 'avd_12', num: 12, text: 'Escova os dentes tolerando a escova e o creme dental na cavidade oral.' },
+            { id: 'avd_13', num: 13, text: 'Participa ativamente do banho (ensaboar-se, enxaguar-se e secar-se com toalha).' },
+            { id: 'avd_14', num: 14, text: 'Tolera lavagem e penteado dos cabelos, limpeza nasal e corte de unhas.' },
+            { id: 'avd_15', num: 15, text: 'Lava e seca o rosto espontaneamente ao perceber sujeira.' }
+          ]
+        },
+        {
+          id: 'avd_ban',
+          name: 'Uso do Banheiro e Controle Esfincteriano',
+          items: [
+            { id: 'avd_16', num: 16, text: 'Reconhece e comunica a necessidade fisiológica de urinar ou evacuar em tempo hábil.' },
+            { id: 'avd_17', num: 17, text: 'Senta-se e permanece no vaso sanitário com segurança e postura estável.' },
+            { id: 'avd_18', num: 18, text: 'Realiza ou colabora na higiene íntima após o uso do sanitário.' },
+            { id: 'avd_19', num: 19, text: 'Aciona a descarga e reorganiza as vestimentas ao sair do banheiro.' },
+            { id: 'avd_20', num: 20, text: 'Mantém continência diurna consistente em casa e no ambiente escolar.' }
+          ]
+        },
+        {
+          id: 'avd_rot',
+          name: 'Sono, Organização e Rotina Diária',
+          items: [
+            { id: 'avd_21', num: 21, text: 'Inicia e mantém o sono noturno com rotina previsível e sem despertares frequentes.' },
+            { id: 'avd_22', num: 22, text: 'Guarda brinquedos e materiais pessoais após o uso com orientação.' },
+            { id: 'avd_23', num: 23, text: 'Organiza mochila e pertences escolares básicos para a rotina.' },
+            { id: 'avd_24', num: 24, text: 'Realiza transições de rotina diária (acordar, banho, dormir) com regulação emocional.' },
+            { id: 'avd_25', num: 25, text: 'Demonstra noção básica de segurança doméstica (tomadas, escadas, objetos quentes).' }
+          ]
+        }
+      ]
+    };
+
+    // =========================================================================
+    // 2. ESTADO GLOBAL DA APLICAÇÃO
+    // =========================================================================
+
+    const STORAGE_KEY = 'to_integra_kids_records_v1';
+    const FAMILY_DRAFT_KEY = 'to_integra_kids_family_draft_v1';
+
+    const state = {
+      activeTab: 'ARSM',
+      filterPendingOnly: false,
+      patient: {
+        childName: '',
+        birthDate: '',
+        age: '',
+        therapist: '',
+        clinic: '',
+        evalDate: new Date().toISOString().slice(0, 10),
+        respondent: ''
+      },
+      responses: {
+        ARSM: {},
+        SP2: {},
+        AVD: {}
+      },
+      arsmNotes: {
+        arsm_d1: '',
+        arsm_d2: '',
+        arsm_d3: '',
+        arsm_d4: '',
+        arsm_d5: ''
+      },
+      integratedSynthesis: '',
+      synthesisManuallyEdited: false,
+      familyMode: {
+        active: false,
+        scope: 'BOTH',
+        currentFamilyTab: 'SP2'
+      }
+    };
+
+    // =========================================================================
+    // 2.5 PERSONALIZAÇÃO & IDENTIDADE VISUAL (SEM EDITAR CÓDIGO)
+    // =========================================================================
+
+    const BRANDING_STORAGE_KEY = 'to_integra_kids_branding_v1';
+    const DEFAULT_BRANDING = {
+      clinicName: 'TO Integra Kids',
+      subtitle: 'Avaliação Direta em Sessão e Avaliação Indireta Familiar',
+      logoBase64: '',
+      therapistName: '',
+      crefito: '',
+      contactInfo: '',
+      primaryColor: '#0d9488',
+      secondaryColor: '#0284c7'
+    };
+
+    let brandingConfig = { ...DEFAULT_BRANDING };
+    let tempLogoBase64 = '';
+
+    function hexToRgb(hex) {
+      const clean = (hex || '#0d9488').replace('#', '');
+      const full = clean.length === 3 ? clean.split('').map(c => c + c).join('') : clean;
+      const num = parseInt(full, 16);
+      return { r: (num >> 16) & 255, g: (num >> 8) & 255, b: num & 255 };
+    }
+
+    function mixWithWhite(hex, whiteRatio) {
+      const { r, g, b } = hexToRgb(hex);
+      return `rgb(${Math.round(r + (255 - r) * whiteRatio)}, ${Math.round(g + (255 - g) * whiteRatio)}, ${Math.round(b + (255 - b) * whiteRatio)})`;
+    }
+
+    function darkenColor(hex, factor) {
+      const { r, g, b } = hexToRgb(hex);
+      return `rgb(${Math.round(r * factor)}, ${Math.round(g * factor)}, ${Math.round(b * factor)})`;
+    }
+
+    function applyPaletteVariables(primaryHex, secondaryHex) {
+      const root = document.documentElement.style;
+      const p = primaryHex || '#0d9488';
+      const s = secondaryHex || '#0284c7';
+
+      root.setProperty('--brand-50', mixWithWhite(p, 0.93));
+      root.setProperty('--brand-100', mixWithWhite(p, 0.84));
+      root.setProperty('--brand-200', mixWithWhite(p, 0.68));
+      root.setProperty('--brand-500', mixWithWhite(p, 0.12));
+      root.setProperty('--brand-600', p);
+      root.setProperty('--brand-700', darkenColor(p, 0.84));
+      root.setProperty('--brand-800', darkenColor(p, 0.68));
+      root.setProperty('--brand-900', darkenColor(p, 0.52));
+
+      root.setProperty('--accent-50', mixWithWhite(s, 0.93));
+      root.setProperty('--accent-100', mixWithWhite(s, 0.84));
+      root.setProperty('--accent-200', mixWithWhite(s, 0.68));
+      root.setProperty('--accent-600', s);
+      root.setProperty('--accent-700', darkenColor(s, 0.84));
+      root.setProperty('--accent-800', darkenColor(s, 0.68));
+    }
+
+    function loadBrandingFromStorage() {
+      try {
+        const raw = localStorage.getItem(BRANDING_STORAGE_KEY);
+        if (raw) {
+          brandingConfig = { ...DEFAULT_BRANDING, ...JSON.parse(raw) };
+        }
+      } catch (e) {
+        brandingConfig = { ...DEFAULT_BRANDING };
+      }
+      applyBrandingToUI(brandingConfig);
+    }
+
+    function applyBrandingToUI(cfg) {
+      applyPaletteVariables(cfg.primaryColor, cfg.secondaryColor);
+
+      const clinicTitle = cfg.clinicName || DEFAULT_BRANDING.clinicName;
+      const clinicSub = cfg.subtitle || DEFAULT_BRANDING.subtitle;
+
+      document.title = `${clinicTitle} — Avaliação Terapia Ocupacional`;
+      const nameEl = document.getElementById('header-brand-name');
+      const subEl = document.getElementById('header-brand-subtitle');
+      const logoWrap = document.getElementById('header-brand-logo-wrap');
+
+      if (nameEl) nameEl.textContent = clinicTitle;
+      if (subEl) subEl.textContent = clinicSub;
+
+      if (logoWrap) {
+        if (cfg.logoBase64) {
+          logoWrap.className = 'w-10 h-10 rounded-xl bg-white border border-slate-200 flex items-center justify-center shadow-2xs shrink-0 overflow-hidden p-1';
+          logoWrap.innerHTML = `<img src="${cfg.logoBase64}" alt="Logo" class="w-full h-full object-contain" />`;
+        } else {
+          logoWrap.className = 'w-9 h-9 rounded-xl bg-brand-600 text-white flex items-center justify-center shadow-xs shrink-0 overflow-hidden';
+          logoWrap.innerHTML = `<i data-lucide="activity" class="w-5 h-5"></i>`;
+        }
+      }
+
+      const familyTag = document.getElementById('family-brand-tag');
+      if (familyTag) familyTag.textContent = `Questionário da Família • ${clinicTitle}`;
+
+      const familyLogoWrap = document.getElementById('family-brand-logo-wrap');
+      if (familyLogoWrap) {
+        if (cfg.logoBase64) {
+          familyLogoWrap.className = 'w-11 h-11 rounded-xl bg-white border border-slate-200 flex items-center justify-center shrink-0 overflow-hidden p-1';
+          familyLogoWrap.innerHTML = `<img src="${cfg.logoBase64}" alt="Logo" class="w-full h-full object-contain" />`;
+        } else {
+          familyLogoWrap.className = 'w-11 h-11 rounded-xl bg-brand-100 text-brand-700 flex items-center justify-center shrink-0 overflow-hidden';
+          familyLogoWrap.innerHTML = `<i data-lucide="heart-handshake" class="w-6 h-6"></i>`;
+        }
+      }
+
+      const formattedProf = [cfg.therapistName, cfg.crefito].filter(Boolean).join(' • ');
+      if (formattedProf && !state.patient.therapist) {
+        state.patient.therapist = formattedProf;
+      }
+      if (cfg.clinicName && cfg.clinicName !== DEFAULT_BRANDING.clinicName && !state.patient.clinic) {
+        state.patient.clinic = cfg.clinicName;
+      }
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function openBrandingModal() {
+      tempLogoBase64 = brandingConfig.logoBase64 || '';
+      document.getElementById('brand-input-name').value = brandingConfig.clinicName || '';
+      document.getElementById('brand-input-subtitle').value = brandingConfig.subtitle || '';
+      document.getElementById('brand-input-therapist').value = brandingConfig.therapistName || '';
+      document.getElementById('brand-input-crefito').value = brandingConfig.crefito || '';
+      document.getElementById('brand-input-contact').value = brandingConfig.contactInfo || '';
+      document.getElementById('brand-input-primary').value = brandingConfig.primaryColor || '#0d9488';
+      document.getElementById('brand-input-secondary').value = brandingConfig.secondaryColor || '#0284c7';
+      updateLogoPreviewBox(tempLogoBase64);
+      openModal('modal-branding');
+    }
+
+    function closeBrandingModal() {
+      applyBrandingToUI(brandingConfig);
+      closeModal('modal-branding');
+    }
+
+    function updateLogoPreviewBox(base64) {
+      const box = document.getElementById('brand-logo-preview-box');
+      const removeBtn = document.getElementById('brand-remove-logo-btn');
+      if (!box) return;
+      if (base64) {
+        box.innerHTML = `<img src="${base64}" alt="Preview Logo" class="w-full h-full object-contain p-1" />`;
+        if (removeBtn) removeBtn.classList.remove('hidden');
+      } else {
+        box.innerHTML = `<i data-lucide="image" class="w-6 h-6 text-slate-300"></i>`;
+        if (removeBtn) removeBtn.classList.add('hidden');
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function handleBrandLogoUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      if (file.size > 1500000) {
+        showToast('A imagem da logo deve ter no máximo 1,5 MB.', 'error');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = e => {
+        tempLogoBase64 = e.target.result;
+        updateLogoPreviewBox(tempLogoBase64);
+        previewBrandingLive();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function removeBrandLogo() {
+      tempLogoBase64 = '';
+      const fileInput = document.getElementById('brand-logo-file');
+      if (fileInput) fileInput.value = '';
+      updateLogoPreviewBox('');
+      previewBrandingLive();
+    }
+
+    function applyPresetTheme(primary, secondary) {
+      document.getElementById('brand-input-primary').value = primary;
+      document.getElementById('brand-input-secondary').value = secondary;
+      previewBrandingLive();
+    }
+
+    function readBrandingFormDraft() {
+      return {
+        clinicName: document.getElementById('brand-input-name').value.trim() || DEFAULT_BRANDING.clinicName,
+        subtitle: document.getElementById('brand-input-subtitle').value.trim() || DEFAULT_BRANDING.subtitle,
+        logoBase64: tempLogoBase64,
+        therapistName: document.getElementById('brand-input-therapist').value.trim(),
+        crefito: document.getElementById('brand-input-crefito').value.trim(),
+        contactInfo: document.getElementById('brand-input-contact').value.trim(),
+        primaryColor: document.getElementById('brand-input-primary').value || '#0d9488',
+        secondaryColor: document.getElementById('brand-input-secondary').value || '#0284c7'
+      };
+    }
+
+    function previewBrandingLive() {
+      applyBrandingToUI(readBrandingFormDraft());
+    }
+
+    function saveBrandingConfig() {
+      brandingConfig = readBrandingFormDraft();
+      try {
+        localStorage.setItem(BRANDING_STORAGE_KEY, JSON.stringify(brandingConfig));
+      } catch (e) {
+        showToast('Não foi possível salvar no navegador. Tente uma logo menor.', 'error');
+        return;
+      }
+
+      const formattedProf = [brandingConfig.therapistName, brandingConfig.crefito].filter(Boolean).join(' • ');
+      if (formattedProf) state.patient.therapist = formattedProf;
+      if (brandingConfig.clinicName && brandingConfig.clinicName !== DEFAULT_BRANDING.clinicName) {
+        state.patient.clinic = brandingConfig.clinicName;
+      }
+
+      populatePatientInputs();
+      applyBrandingToUI(brandingConfig);
+      if (state.activeTab === 'REPORT') renderClinicianWorkspace();
+      closeModal('modal-branding');
+      showToast('Identidade visual salva com sucesso!');
+    }
+
+    function resetBrandingDefaults() {
+      brandingConfig = { ...DEFAULT_BRANDING };
+      tempLogoBase64 = '';
+      localStorage.removeItem(BRANDING_STORAGE_KEY);
+      openBrandingModal();
+      applyBrandingToUI(brandingConfig);
+      showToast('Identidade visual restaurada para o padrão.', 'info');
+    }
+
+    // =========================================================================
+    // 3. UTILITÁRIOS SEGUROS (UTF-8 BASE64, TOAST, CLIPBOARD, IDADE)
+    // =========================================================================
+
+    function utf8ToBase64Url(str) {
+      const bytes = new TextEncoder().encode(str);
+      let binary = '';
+      for (let i = 0; i < bytes.length; i++) {
+        binary += String.fromCharCode(bytes[i]);
+      }
+      return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+
+    function base64UrlToUtf8(b64Url) {
+      const base64 = b64Url.replace(/-/g, '+').replace(/_/g, '/');
+      const padLength = (4 - (base64.length % 4)) % 4;
+      const padded = base64 + '='.repeat(padLength);
+      const binary = atob(padded);
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) {
+        bytes[i] = binary.charCodeAt(i);
+      }
+      return new TextDecoder().decode(bytes);
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+      const el = document.createElement('div');
+      const colors = {
+        success: 'bg-slate-900 text-white border-slate-700',
+        info: 'bg-brand-700 text-white border-brand-600',
+        error: 'bg-rose-700 text-white border-rose-600'
+      };
+      el.className = `px-4 py-3 rounded-xl border shadow-lg text-xs font-medium flex items-center gap-2 transition-all duration-300 ${colors[type] || colors.success}`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        setTimeout(() => el.remove(), 300);
+      }, 3400);
+    }
+
+    function copyTextSafe(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+      } catch (e) {
+        // Fallback silencioso
+      }
+      document.body.removeChild(ta);
+    }
+
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+    }
+
+    function syncPatientField(field, value) {
+      state.patient[field] = value;
+    }
+
+    function handleBirthDateChange(birthStr) {
+      state.patient.birthDate = birthStr;
+      if (!birthStr) return;
+      const dob = new Date(birthStr + 'T00:00:00');
+      const ref = state.patient.evalDate ? new Date(state.patient.evalDate + 'T00:00:00') : new Date();
+      let years = ref.getFullYear() - dob.getFullYear();
+      let months = ref.getMonth() - dob.getMonth();
+      if (ref.getDate() < dob.getDate()) months--;
+      if (months < 0) {
+        years--;
+        months += 12;
+      }
+      if (years >= 0) {
+        const formattedAge = `${years}a ${months}m`;
+        state.patient.age = formattedAge;
+        const ageInput = document.getElementById('pt-age');
+        if (ageInput) ageInput.value = formattedAge;
+      }
+    }
+
+    function populatePatientInputs() {
+      const map = {
+        'pt-child-name': state.patient.childName,
+        'pt-birth-date': state.patient.birthDate,
+        'pt-age': state.patient.age,
+        'pt-therapist': state.patient.therapist,
+        'pt-clinic': state.patient.clinic,
+        'pt-eval-date': state.patient.evalDate
+      };
+      Object.entries(map).forEach(([id, val]) => {
+        const el = document.getElementById(id);
+        if (el) el.value = val || '';
+      });
+    }
+
+    function printClinicalReport() {
+      if (state.activeTab !== 'REPORT') {
+        switchClinicianTab('REPORT');
+      }
+      setTimeout(() => window.print(), 120);
+    }
+
+    // =========================================================================
+    // 4. MOTORES DE PONTUAÇÃO DOS 3 INSTRUMENTOS
+    // =========================================================================
+
+    function computeARSMResults() {
+      let totalRaw = 0;
+      let totalMax = 0;
+      let answeredCount = 0;
+
+      const domains = ARSM_DATA.domains.map(dom => {
+        let raw = 0;
+        let answered = 0;
+        const max = dom.items.length * 4;
+        dom.items.forEach(item => {
+          const val = state.responses.ARSM[item.id];
+          if (val !== undefined && val !== null) {
+            raw += Number(val);
+            answered++;
+            answeredCount++;
+          }
+        });
+        totalRaw += raw;
+        totalMax += max;
+        const pct = answered > 0 ? Math.round((raw / (answered * 4)) * 100) : 0;
+
+        let classification = 'Não avaliado';
+        let badgeClass = 'bg-slate-100 text-slate-600';
+        if (answered > 0) {
+          if (pct >= 80) {
+            classification = 'Desempenho Típico';
+            badgeClass = 'bg-emerald-100 text-emerald-800';
+          } else if (pct >= 60) {
+            classification = 'Dificuldade Leve';
+            badgeClass = 'bg-amber-100 text-amber-800';
+          } else if (pct >= 40) {
+            classification = 'Dificuldade Moderada';
+            badgeClass = 'bg-orange-100 text-orange-800';
+          } else {
+            classification = 'Disfunção Severa';
+            badgeClass = 'bg-rose-100 text-rose-800';
+          }
+        }
+
+        return {
+          ...dom,
+          raw,
+          max,
+          answered,
+          totalItems: dom.items.length,
+          pct,
+          classification,
+          badgeClass,
+          note: state.arsmNotes[dom.id] || ''
+        };
+      });
+
+      const overallPct = answeredCount > 0 ? Math.round((totalRaw / (answeredCount * 4)) * 100) : 0;
+      return { domains, totalRaw, totalMax, answeredCount, totalItems: 25, overallPct };
+    }
+
+    function classifySP2Score(raw, cutoffs, answered) {
+      if (answered === 0) {
+        return { label: 'Não avaliado', short: '—', color: 'bg-slate-100 text-slate-600', level: 0 };
+      }
+      const [c1, c2, c3] = cutoffs;
+      if (raw <= Math.floor(c1 * 0.45)) {
+        return { label: 'Muito Menos que os Outros (-2 DP)', short: 'Muito Menos (-2 DP)', color: 'bg-sky-100 text-sky-800', level: 1 };
+      }
+      if (raw <= c1) {
+        return { label: 'Menos que os Outros (-1 DP)', short: 'Menos (-1 DP)', color: 'bg-cyan-100 text-cyan-800', level: 2 };
+      }
+      if (raw <= c2) {
+        return { label: 'Exatamente como a Maioria (Típico)', short: 'Típico (Maioria)', color: 'bg-emerald-100 text-emerald-800', level: 3 };
+      }
+      if (raw <= c3) {
+        return { label: 'Mais que os Outros (+1 DP)', short: 'Mais (+1 DP)', color: 'bg-amber-100 text-amber-800', level: 4 };
+      }
+      return { label: 'Muito Mais que os Outros (+2 DP)', short: 'Muito Mais (+2 DP)', color: 'bg-rose-100 text-rose-800', level: 5 };
+    }
+
+    function computeSP2Results() {
+      const quadTotals = { SK: 0, AV: 0, SN: 0, RG: 0 };
+      const quadMax = { SK: 0, AV: 0, SN: 0, RG: 0 };
+      const quadAnswered = { SK: 0, AV: 0, SN: 0, RG: 0 };
+      let totalAnswered = 0;
+
+      const sections = SP2_DATA.sections.map(sec => {
+        let raw = 0;
+        let answered = 0;
+        const max = sec.items.length * 5;
+
+        sec.items.forEach(item => {
+          quadMax[item.q] += 5;
+          const val = state.responses.SP2[item.id];
+          if (val !== undefined && val !== null) {
+            const num = Number(val);
+            raw += num;
+            answered++;
+            totalAnswered++;
+            quadTotals[item.q] += num;
+            quadAnswered[item.q]++;
+          }
+        });
+
+        const status = classifySP2Score(raw, sec.cutoffs, answered);
+        return {
+          ...sec,
+          raw,
+          max,
+          answered,
+          totalItems: sec.items.length,
+          status
+        };
+      });
+
+      const quadrants = Object.values(SP2_DATA.quadrants).map(q => {
+        const raw = quadTotals[q.code];
+        const max = quadMax[q.code];
+        const answered = quadAnswered[q.code];
+        const status = classifySP2Score(raw, q.cutoffs, answered);
+        return { ...q, raw, max, answered, status };
+      });
+
+      return { sections, quadrants, totalAnswered, totalItems: 86 };
+    }
+
+    function computeAVDResults() {
+      let totalRaw = 0;
+      let totalMax = 0;
+      let totalAnswered = 0;
+
+      const areas = AVD_DATA.areas.map(area => {
+        let raw = 0;
+        let answered = 0;
+        const max = area.items.length * 4;
+
+        area.items.forEach(item => {
+          const val = state.responses.AVD[item.id];
+          if (val !== undefined && val !== null) {
+            raw += Number(val);
+            answered++;
+            totalAnswered++;
+          }
+        });
+
+        totalRaw += raw;
+        totalMax += max;
+        const pct = answered > 0 ? Math.round((raw / (answered * 4)) * 100) : 0;
+
+        let classification = 'Não avaliado';
+        let badgeClass = 'bg-slate-100 text-slate-600';
+        if (answered > 0) {
+          if (pct >= 85) {
+            classification = 'Independência Funcional';
+            badgeClass = 'bg-emerald-100 text-emerald-800';
+          } else if (pct >= 65) {
+            classification = 'Assistência Mínima / Supervisão';
+            badgeClass = 'bg-teal-100 text-teal-800';
+          } else if (pct >= 40) {
+            classification = 'Assistência Moderada';
+            badgeClass = 'bg-amber-100 text-amber-800';
+          } else {
+            classification = 'Dependência / Assistência Máxima';
+            badgeClass = 'bg-rose-100 text-rose-800';
+          }
+        }
+
+        return {
+          ...area,
+          raw,
+          max,
+          answered,
+          totalItems: area.items.length,
+          pct,
+          classification,
+          badgeClass
+        };
+      });
+
+      const overallPct = totalAnswered > 0 ? Math.round((totalRaw / (totalAnswered * 4)) * 100) : 0;
+      return { areas, totalRaw, totalMax, totalAnswered, totalItems: 25, overallPct };
+    }
+
+    // =========================================================================
+    // 5. RENDERIZAÇÃO DO PAINEL DO TERAPEUTA (ABAS 1, 2, 3 E 4)
+    // =========================================================================
+
+    function updateNavigationBadges() {
+      const arsm = computeARSMResults();
+      const sp2 = computeSP2Results();
+      const avd = computeAVDResults();
+
+      document.getElementById('badge-progress-ARSM').textContent = `${arsm.answeredCount}/25`;
+      document.getElementById('badge-progress-SP2').textContent = `${sp2.totalAnswered}/86`;
+      document.getElementById('badge-progress-AVD').textContent = `${avd.totalAnswered}/25`;
+
+      ['ARSM', 'SP2', 'AVD', 'REPORT'].forEach(tab => {
+        const btn = document.getElementById(`nav-tab-${tab}`);
+        if (!btn) return;
+        if (state.activeTab === tab) {
+          btn.className = 'p-3 rounded-xl border-2 border-brand-600 bg-brand-50/40 text-left transition flex items-start justify-between gap-2 shadow-2xs';
+        } else {
+          btn.className = 'p-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-left transition flex items-start justify-between gap-2';
+        }
+      });
+    }
+
+    function switchClinicianTab(tab) {
+      state.activeTab = tab;
+      updateNavigationBadges();
+      renderClinicianWorkspace();
+    }
+
+    function togglePendingFilter() {
+      state.filterPendingOnly = !state.filterPendingOnly;
+      renderClinicianWorkspace();
+    }
+
+    function setResponse(instrument, itemId, val) {
+      state.responses[instrument][itemId] = val;
+      state.synthesisManuallyEdited = false;
+      updateNavigationBadges();
+      renderClinicianWorkspace();
+    }
+
+    function setArsmNote(domainId, text) {
+      state.arsmNotes[domainId] = text;
+    }
+
+    function renderClinicianWorkspace() {
+      const ws = document.getElementById('clinician-workspace');
+      if (!ws) return;
+
+      if (state.activeTab === 'ARSM') {
+        ws.innerHTML = renderARSMTab();
+      } else if (state.activeTab === 'SP2') {
+        ws.innerHTML = renderSP2Tab();
+      } else if (state.activeTab === 'AVD') {
+        ws.innerHTML = renderAVDTab();
+      } else {
+        ws.innerHTML = renderIntegratedReportTab();
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderARSMTab() {
+      const res = computeARSMResults();
+      return `
+        <div class="space-y-5">
+          <div class="bg-indigo-950 text-white rounded-2xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-xs">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded-md bg-indigo-500/30 border border-indigo-400/40 text-indigo-200 text-[11px] font-bold">AVALIAÇÃO DIRETA EM SESSÃO</span>
+                <span class="text-xs text-indigo-300">Restrito ao Terapeuta Ocupacional</span>
+              </div>
+              <h2 class="font-display font-bold text-lg">${ARSM_DATA.title}</h2>
+              <p class="text-xs text-indigo-200">${ARSM_DATA.subtitle}</p>
+            </div>
+
+            <div class="flex items-center gap-3 shrink-0">
+              <div class="text-right">
+                <span class="text-[11px] text-indigo-300 block">Índice Geral ARSM</span>
+                <span class="font-display font-bold text-2xl">${res.overallPct}%</span>
+              </div>
+              <button onclick="togglePendingFilter()" class="px-3 py-2 rounded-xl text-xs font-semibold border transition ${
+                state.filterPendingOnly
+                  ? 'bg-amber-400 text-slate-950 border-amber-300'
+                  : 'bg-indigo-900 text-indigo-100 border-indigo-700 hover:bg-indigo-800'
+              }">
+                ${state.filterPendingOnly ? 'Mostrando Pendentes' : 'Filtrar Pendentes'}
+              </button>
+            </div>
+          </div>
+
+          ${res.domains.map(dom => {
+            const visibleItems = state.filterPendingOnly
+              ? dom.items.filter(it => state.responses.ARSM[it.id] === undefined)
+              : dom.items;
+
+            return `
+              <div class="bg-white rounded-2xl border border-slate-200 shadow-2xs overflow-hidden">
+                <div class="p-4 sm:p-5 bg-slate-50 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <div>
+                    <div class="flex items-center gap-2">
+                      <span class="px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-800 font-bold text-xs">${dom.code}</span>
+                      <h3 class="font-display font-bold text-base text-slate-900">${dom.name}</h3>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-1">${dom.description}</p>
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <span class="text-xs font-semibold text-slate-600">${dom.raw}/${dom.max} pts (${dom.pct}%)</span>
+                    <span class="px-2.5 py-1 rounded-full text-xs font-bold ${dom.badgeClass}">${dom.classification}</span>
+                  </div>
+                </div>
+
+                <div class="divide-y divide-slate-100">
+                  ${visibleItems.length === 0 ? `<div class="p-4 text-xs text-slate-500 italic">Todos os itens deste domínio já foram pontuados.</div>` : ''}
+                  ${visibleItems.map(item => {
+                    const currentVal = state.responses.ARSM[item.id];
+                    return `
+                      <div class="p-4 sm:p-5 space-y-3">
+                        <p class="text-sm font-medium text-slate-800 leading-snug">
+                          <span class="inline-block px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 font-bold text-xs mr-2">#${item.num}</span>${item.text}
+                        </p>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                          ${ARSM_DATA.scale.map(opt => {
+                            const selected = currentVal === opt.value;
+                            return `
+                              <button type="button" onclick="setResponse('ARSM', '${item.id}', ${opt.value})" class="p-2.5 rounded-xl border text-left transition ${
+                                selected
+                                  ? 'bg-indigo-600 text-white border-indigo-600 shadow-2xs'
+                                  : 'bg-white text-slate-700 border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/40'
+                              }">
+                                <span class="block text-xs font-bold">${opt.short}</span>
+                                <span class="block text-[11px] ${selected ? 'text-indigo-100' : 'text-slate-500'}">${opt.desc}</span>
+                              </button>
+                            `;
+                          }).join('')}
+                        </div>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+
+                <div class="p-4 bg-slate-50/70 border-t border-slate-100">
+                  <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Observações Clínicas Qualitativas (${dom.code})</label>
+                  <input type="text" value="${(dom.note || '').replace(/"/g, '&quot;')}" oninput="setArsmNote('${dom.id}', this.value)" placeholder="Registre estratégias utilizadas, respostas posturais ou mediadores sensoriais observados em sessão..." class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-xs text-slate-800 focus:outline-none focus:border-indigo-500" />
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function renderSP2Tab() {
+      const res = computeSP2Results();
+      return `
+        <div class="space-y-5">
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 shadow-2xs">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded-md bg-teal-100 text-teal-800 text-[11px] font-bold">AVALIAÇÃO INDIRETA • FAMÍLIA / ENTREVISTA</span>
+                <span class="text-xs text-slate-500">${res.totalAnswered} de 86 itens respondidos</span>
+              </div>
+              <h2 class="font-display font-bold text-lg text-slate-900">${SP2_DATA.title}</h2>
+              <p class="text-xs text-slate-500">Pontue em entrevista com os responsáveis ou envie o link direto para a família preencher pelo celular.</p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <button onclick="openShareFamilyModal('SP2')" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-brand-600 hover:bg-brand-700 text-white flex items-center gap-1.5 transition">
+                <i data-lucide="qr-code" class="w-3.5 h-3.5"></i> Enviar PS2 para Família
+              </button>
+              <button onclick="togglePendingFilter()" class="px-3 py-2 rounded-xl text-xs font-semibold border transition ${
+                state.filterPendingOnly
+                  ? 'bg-amber-100 text-amber-900 border-amber-300'
+                  : 'bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200'
+              }">
+                ${state.filterPendingOnly ? 'Mostrando Pendentes' : 'Filtrar Pendentes'}
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            ${res.quadrants.map(q => `
+              <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-2xs">
+                <div class="flex items-center justify-between">
+                  <span class="font-display font-bold text-xs text-slate-900">${q.name}</span>
+                  <span class="text-xs font-bold text-slate-700">${q.raw}/${q.max}</span>
+                </div>
+                <p class="text-[11px] text-slate-500 mt-1 line-clamp-1">${q.desc}</p>
+                <span class="inline-block mt-2 px-2 py-0.5 rounded-full text-[11px] font-semibold ${q.status.color}">${q.status.short}</span>
+              </div>
+            `).join('')}
+          </div>
+
+          ${res.sections.map((sec, idx) => {
+            const visibleItems = state.filterPendingOnly
+              ? sec.items.filter(it => state.responses.SP2[it.id] === undefined)
+              : sec.items;
+
+            if (state.filterPendingOnly && visibleItems.length === 0) return '';
+
+            return `
+              <div class="bg-white rounded-2xl border border-slate-200 shadow-2xs overflow-hidden">
+                <div class="p-4 sm:p-5 bg-slate-50 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <div>
+                    <h3 class="font-display font-bold text-base text-slate-900">${idx + 1}. ${sec.name}</h3>
+                    <span class="text-xs text-slate-500">${sec.answered}/${sec.totalItems} itens preenchidos</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <span class="text-xs font-bold text-slate-700">Escore Bruto: ${sec.raw}/${sec.max}</span>
+                    <span class="px-2.5 py-1 rounded-full text-xs font-bold ${sec.status.color}">${sec.status.short}</span>
+                  </div>
+                </div>
+
+                <div class="divide-y divide-slate-100">
+                  ${visibleItems.map(item => {
+                    const currentVal = state.responses.SP2[item.id];
+                    return `
+                      <div class="p-4 sm:p-5 space-y-2.5">
+                        <div class="flex items-start justify-between gap-3">
+                          <p class="text-sm font-medium text-slate-800 leading-snug">
+                            <span class="inline-block px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 font-bold text-xs mr-2">Item ${item.num}</span>${item.text}
+                          </p>
+                          <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-500 font-mono text-[10px] font-bold shrink-0" title="Quadrante de Dunn">${item.q}</span>
+                        </div>
+                        <div class="grid grid-cols-2 sm:grid-cols-6 gap-2">
+                          ${SP2_DATA.scale.map(opt => {
+                            const selected = currentVal === opt.value;
+                            return `
+                              <button type="button" onclick="setResponse('SP2', '${item.id}', ${opt.value})" class="px-2 py-2 rounded-xl border text-center transition flex flex-col items-center justify-center ${
+                                selected
+                                  ? 'bg-brand-600 text-white border-brand-600 font-semibold shadow-2xs'
+                                  : 'bg-white text-slate-700 border-slate-200 hover:border-brand-300 hover:bg-brand-50/40'
+                              }">
+                                <span class="text-sm font-bold">${opt.value}</span>
+                                <span class="text-[10px] leading-tight ${selected ? 'text-brand-100' : 'text-slate-500'}">${opt.label}</span>
+                              </button>
+                            `;
+                          }).join('')}
+                        </div>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function renderAVDTab() {
+      const res = computeAVDResults();
+      return `
+        <div class="space-y-5">
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 shadow-2xs">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded-md bg-teal-100 text-teal-800 text-[11px] font-bold">AVALIAÇÃO INDIRETA • AUTOCUIDADO</span>
+                <span class="text-xs text-slate-500">${res.totalAnswered} de 25 itens respondidos</span>
+              </div>
+              <h2 class="font-display font-bold text-lg text-slate-900">${AVD_DATA.title}</h2>
+              <p class="text-xs text-slate-500">Índice de Independência Funcional Geral: <strong class="text-slate-900">${res.overallPct}%</strong> (${res.totalRaw}/${res.totalMax} pontos).</p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <button onclick="openShareFamilyModal('AVD')" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-brand-600 hover:bg-brand-700 text-white flex items-center gap-1.5 transition">
+                <i data-lucide="qr-code" class="w-3.5 h-3.5"></i> Enviar AVDs para Família
+              </button>
+              <button onclick="togglePendingFilter()" class="px-3 py-2 rounded-xl text-xs font-semibold border transition ${
+                state.filterPendingOnly
+                  ? 'bg-amber-100 text-amber-900 border-amber-300'
+                  : 'bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200'
+              }">
+                ${state.filterPendingOnly ? 'Mostrando Pendentes' : 'Filtrar Pendentes'}
+              </button>
+            </div>
+          </div>
+
+          ${res.areas.map((area, idx) => {
+            const visibleItems = state.filterPendingOnly
+              ? area.items.filter(it => state.responses.AVD[it.id] === undefined)
+              : area.items;
+
+            if (state.filterPendingOnly && visibleItems.length === 0) return '';
+
+            return `
+              <div class="bg-white rounded-2xl border border-slate-200 shadow-2xs overflow-hidden">
+                <div class="p-4 sm:p-5 bg-slate-50 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <div>
+                    <h3 class="font-display font-bold text-base text-slate-900">${idx + 1}. ${area.name}</h3>
+                    <span class="text-xs text-slate-500">${area.answered}/${area.totalItems} itens respondidos</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <span class="text-xs font-bold text-slate-700">${area.raw}/${area.max} pts (${area.pct}%)</span>
+                    <span class="px-2.5 py-1 rounded-full text-xs font-bold ${area.badgeClass}">${area.classification}</span>
+                  </div>
+                </div>
+
+                <div class="divide-y divide-slate-100">
+                  ${visibleItems.map(item => {
+                    const currentVal = state.responses.AVD[item.id];
+                    return `
+                      <div class="p-4 sm:p-5 space-y-2.5">
+                        <p class="text-sm font-medium text-slate-800 leading-snug">
+                          <span class="inline-block px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 font-bold text-xs mr-2">#${item.num}</span>${item.text}
+                        </p>
+                        <div class="grid grid-cols-1 sm:grid-cols-5 gap-2">
+                          ${AVD_DATA.scale.map(opt => {
+                            const selected = currentVal === opt.value;
+                            return `
+                              <button type="button" onclick="setResponse('AVD', '${item.id}', ${opt.value})" class="p-2.5 rounded-xl border text-left transition ${
+                                selected
+                                  ? 'bg-brand-600 text-white border-brand-600 shadow-2xs'
+                                  : 'bg-white text-slate-700 border-slate-200 hover:border-brand-300 hover:bg-brand-50/40'
+                              }">
+                                <span class="block text-xs font-bold">${opt.short}</span>
+                                <span class="block text-[10px] ${selected ? 'text-brand-100' : 'text-slate-500'}">${opt.desc}</span>
+                              </button>
+                            `;
+                          }).join('')}
+                        </div>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function generateAutomaticSynthesis() {
+      const arsm = computeARSMResults();
+      const sp2 = computeSP2Results();
+      const avd = computeAVDResults();
+
+      const child = state.patient.childName || 'A criança';
+      const ageTxt = state.patient.age ? ` (${state.patient.age})` : '';
+      const lines = [];
+
+      lines.push(`SÍNTESE CLÍNICA INTEGRADA DE TERAPIA OCUPACIONAL — ${child.toUpperCase()}${ageTxt}`);
+      lines.push('');
+
+      if (arsm.answeredCount > 0) {
+        const weakArsm = arsm.domains.filter(d => d.answered > 0 && d.pct < 80);
+        lines.push(`1. AVALIAÇÃO DIRETA EM SESSÃO (ARSM — Índice Geral: ${arsm.overallPct}%):`);
+        if (weakArsm.length > 0) {
+          lines.push(`Foram observadas demandas funcionais nos domínios de ${weakArsm.map(d => `${d.name} (${d.pct}% - ${d.classification})`).join('; ')}.`);
+        } else {
+          lines.push(`Desempenho regulatório e sensório-motor típico em todos os domínios avaliados em sessão.`);
+        }
+        const notesList = arsm.domains.filter(d => d.note && d.note.trim());
+        if (notesList.length > 0) {
+          lines.push(`Observações qualitativas: ${notesList.map(d => `[${d.code}] ${d.note.trim()}`).join(' | ')}.`);
+        }
+        lines.push('');
+      }
+
+      if (sp2.totalAnswered > 0) {
+        const alteredQuads = sp2.quadrants.filter(q => q.answered > 0 && q.status.level !== 3);
+        const alteredSecs = sp2.sections.filter(s => s.answered > 0 && s.status.level !== 3);
+        lines.push(`2. PROCESSAMENTO SENSORIAL NO COTIDIANO (Perfil Sensorial 2 — ${sp2.totalAnswered}/86 itens):`);
+        if (alteredQuads.length > 0) {
+          lines.push(`Nos Quadrantes de Dunn, destacam-se variações em: ${alteredQuads.map(q => `${q.name} (${q.raw} pts — ${q.status.short})`).join('; ')}.`);
+        } else {
+          lines.push(`Os quatro Quadrantes de Dunn encontram-se dentro da faixa esperada para a maioria das crianças.`);
+        }
+        if (alteredSecs.length > 0) {
+          lines.push(`Sistemas sensoriais/comportamentais fora da faixa típica: ${alteredSecs.map(s => `${s.name} (${s.raw} pts — ${s.status.short})`).join(', ')}.`);
+        }
+        lines.push('');
+      }
+
+      if (avd.totalAnswered > 0) {
+        const dependentAreas = avd.areas.filter(a => a.answered > 0 && a.pct < 85);
+        lines.push(`3. DESEMPENHO OCUPACIONAL E AUTOCUIDADO (Checklist de AVDs — Independência Geral: ${avd.overallPct}%):`);
+        if (dependentAreas.length > 0) {
+          lines.push(`Necessidade de suporte/mediação identificada em: ${dependentAreas.map(a => `${a.name} (${a.pct}% — ${a.classification})`).join('; ')}.`);
+        } else {
+          lines.push(`Independência funcional preservada nas áreas de autocuidado avaliadas.`);
+        }
+        lines.push('');
+      }
+
+      if (arsm.answeredCount === 0 && sp2.totalAnswered === 0 && avd.totalAnswered === 0) {
+        return 'Preencha ao menos um dos instrumentos (ARSM, Perfil Sensorial 2 ou Checklist de AVDs) para gerar automaticamente a síntese clínica integrada.';
+      }
+
+      lines.push(`4. RACIOCÍNIO CLÍNICO E DIRETRIZES TERAPÊUTICAS:`);
+      lines.push(`Sugere-se intervenção de Terapia Ocupacional com abordagem de Integração Sensorial de Ayres associada ao treino funcional de AVDs e orientação parental estruturada para generalização das estratégias autorregulatórias na rotina domiciliar.`);
+
+      return lines.join('\n');
+    }
+
+    function updateSynthesisManual(val) {
+      state.integratedSynthesis = val;
+      state.synthesisManuallyEdited = true;
+    }
+
+    function regenerateSynthesisNow() {
+      state.synthesisManuallyEdited = false;
+      state.integratedSynthesis = generateAutomaticSynthesis();
+      renderClinicianWorkspace();
+      showToast('Síntese clínica atualizada com os escores atuais.');
+    }
+
+    function copyFullReportToClipboard() {
+      const text = state.integratedSynthesis || generateAutomaticSynthesis();
+      copyTextSafe(text);
+      showToast('Relatório integrado copiado para o prontuário!');
+    }
+
+    function renderDunnQuadrantVisualChart(quadrants) {
+      return `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          ${quadrants.map(q => {
+            const pct = q.max > 0 ? Math.min(100, Math.round((q.raw / q.max) * 100)) : 0;
+            const c1Pct = Math.round((q.cutoffs[0] / q.max) * 100);
+            const c2Pct = Math.round((q.cutoffs[1] / q.max) * 100);
+            const barColor = q.status.level === 3 ? 'bg-emerald-500' : (q.status.level >= 4 ? 'bg-amber-500' : (q.status.level > 0 ? 'bg-sky-500' : 'bg-slate-300'));
+            return `
+              <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/60 space-y-2">
+                <div class="flex justify-between items-center gap-2">
+                  <div>
+                    <span class="font-display font-bold text-xs text-slate-900">${q.name}</span>
+                    <span class="block text-[10px] text-slate-500">Faixa típica: ${q.cutoffs[0] + 1} a ${q.cutoffs[1]} pts</span>
+                  </div>
+                  <div class="text-right">
+                    <span class="font-mono font-bold text-xs text-slate-800 block">${q.raw}/${q.max}</span>
+                    <span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold ${q.status.color}">${q.status.short}</span>
+                  </div>
+                </div>
+                <!-- Barra de distribuição com marcação da faixa típica -->
+                <div class="relative w-full h-3 bg-slate-200 rounded-full overflow-hidden">
+                  <div class="absolute top-0 bottom-0 bg-emerald-200/70 border-x border-emerald-400" style="left: ${c1Pct}%; width: ${Math.max(4, c2Pct - c1Pct)}%;" title="Faixa típica (Maioria)"></div>
+                  <div class="relative h-full ${barColor} rounded-full transition-all duration-300 opacity-90" style="width: ${pct}%;"></div>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function renderIntegratedReportTab() {
+      const arsm = computeARSMResults();
+      const sp2 = computeSP2Results();
+      const avd = computeAVDResults();
+
+      if (!state.synthesisManuallyEdited) {
+        state.integratedSynthesis = generateAutomaticSynthesis();
+      }
+
+      const pClinic = document.getElementById('print-clinic-title');
+      const pTherapist = document.getElementById('print-therapist-info');
+      const pDate = document.getElementById('print-eval-date');
+      const clinicTitle = state.patient.clinic || brandingConfig.clinicName || 'Relatório Integrado de Terapia Ocupacional Pediátrica';
+      const therapistDisplay = state.patient.therapist || [brandingConfig.therapistName, brandingConfig.crefito].filter(Boolean).join(' • ');
+      if (pClinic) pClinic.textContent = clinicTitle;
+      if (pTherapist) pTherapist.textContent = therapistDisplay;
+      if (pDate) pDate.textContent = [state.patient.evalDate ? `Data: ${state.patient.evalDate}` : '', brandingConfig.contactInfo].filter(Boolean).join(' • ');
+
+      return `
+        <div class="space-y-6">
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-2xs print-shadow-none flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-center gap-3.5">
+              ${brandingConfig.logoBase64
+                ? `<div class="w-14 h-14 rounded-xl border border-slate-200 bg-white p-1.5 flex items-center justify-center shrink-0"><img src="${brandingConfig.logoBase64}" alt="Logo" class="w-full h-full object-contain" /></div>`
+                : `<div class="w-12 h-12 rounded-xl bg-brand-600 text-white flex items-center justify-center shrink-0"><i data-lucide="activity" class="w-6 h-6"></i></div>`
+              }
+              <div>
+                <h2 class="font-display font-bold text-base sm:text-lg text-slate-900">${clinicTitle}</h2>
+                <p class="text-xs text-slate-500">${brandingConfig.subtitle || 'Terapia Ocupacional Pediátrica'}</p>
+                ${brandingConfig.contactInfo ? `<p class="text-[11px] text-slate-500 mt-0.5">${brandingConfig.contactInfo}</p>` : ''}
+              </div>
+            </div>
+            <div class="sm:text-right border-t sm:border-t-0 pt-2.5 sm:pt-0 border-slate-100">
+              <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-brand-50 text-brand-700 border border-brand-200 mb-1">
+                Relatório Clínico Oficial
+              </span>
+              <p class="text-xs font-semibold text-slate-800">${therapistDisplay || 'Terapeuta Ocupacional Responsável'}</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 print-break-inside">
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs print-shadow-none">
+              <span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 text-[10px] font-bold">DIRETA • EM SESSÃO</span>
+              <h3 class="font-display font-bold text-sm text-slate-900 mt-2">ARSM (Regulação Sensório-Motora)</h3>
+              <div class="mt-3 flex items-baseline justify-between">
+                <span class="font-display font-extrabold text-3xl text-indigo-700">${arsm.overallPct}%</span>
+                <span class="text-xs text-slate-500">${arsm.totalRaw}/${arsm.totalMax} pts (${arsm.answeredCount}/25)</span>
+              </div>
+              <div class="w-full h-2 bg-slate-100 rounded-full mt-2 overflow-hidden">
+                <div class="h-full bg-indigo-600 rounded-full" style="width: ${arsm.overallPct}%"></div>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs print-shadow-none">
+              <span class="px-2 py-0.5 rounded bg-teal-100 text-teal-800 text-[10px] font-bold">INDIRETA • FAMÍLIA</span>
+              <h3 class="font-display font-bold text-sm text-slate-900 mt-2">Perfil Sensorial 2 (86 Itens)</h3>
+              <div class="mt-3 flex items-baseline justify-between">
+                <span class="font-display font-extrabold text-3xl text-brand-700">${sp2.totalAnswered}/86</span>
+                <span class="text-xs text-slate-500">Itens avaliados</span>
+              </div>
+              <div class="w-full h-2 bg-slate-100 rounded-full mt-2 overflow-hidden">
+                <div class="h-full bg-brand-600 rounded-full" style="width: ${Math.round((sp2.totalAnswered / 86) * 100)}%"></div>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs print-shadow-none">
+              <span class="px-2 py-0.5 rounded bg-teal-100 text-teal-800 text-[10px] font-bold">INDIRETA • AUTOCUIDADO</span>
+              <h3 class="font-display font-bold text-sm text-slate-900 mt-2">Checklist de AVDs</h3>
+              <div class="mt-3 flex items-baseline justify-between">
+                <span class="font-display font-extrabold text-3xl text-emerald-700">${avd.overallPct}%</span>
+                <span class="text-xs text-slate-500">${avd.totalRaw}/${avd.totalMax} pts (${avd.totalAnswered}/25)</span>
+              </div>
+              <div class="w-full h-2 bg-slate-100 rounded-full mt-2 overflow-hidden">
+                <div class="h-full bg-emerald-600 rounded-full" style="width: ${avd.overallPct}%"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs print-shadow-none print-break-inside space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+              <div>
+                <h3 class="font-display font-bold text-base text-slate-900">1. Resultados ARSM — Avaliação Direta em Sessão</h3>
+                <p class="text-xs text-slate-500">Percentual de desempenho regulatório e sensório-motor observado pelo Terapeuta Ocupacional.</p>
+              </div>
+            </div>
+
+            <div class="space-y-3">
+              ${arsm.domains.map(d => `
+                <div>
+                  <div class="flex flex-wrap justify-between items-center text-xs mb-1 gap-2">
+                    <span class="font-semibold text-slate-800">${d.code} — ${d.name}</span>
+                    <div class="flex items-center gap-2">
+                      <span class="text-slate-500">${d.raw}/${d.max} pts (${d.pct}%)</span>
+                      <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${d.badgeClass}">${d.classification}</span>
+                    </div>
+                  </div>
+                  <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                    <div class="h-full bg-indigo-600 rounded-full" style="width: ${d.pct}%"></div>
+                  </div>
+                  ${d.note ? `<p class="text-[11px] text-slate-600 mt-1 bg-slate-50 px-2.5 py-1 rounded-lg border border-slate-100"><strong>Obs:</strong> ${d.note}</p>` : ''}
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs print-shadow-none print-break-inside space-y-4">
+            <div class="border-b border-slate-100 pb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <h3 class="font-display font-bold text-base text-slate-900">2. Perfil Sensorial 2 — Quadrantes de Dunn e Sistemas Sensoriais</h3>
+                <p class="text-xs text-slate-500">Classificação normativa baseada na distribuição padrão (-2 DP a +2 DP). Faixa verde indica escore típico.</p>
+              </div>
+            </div>
+
+            ${renderDunnQuadrantVisualChart(sp2.quadrants)}
+
+            <div class="overflow-x-auto pt-2">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="border-b border-slate-200 text-slate-500">
+                    <th class="py-2 font-bold">Seção Sensorial / Comportamental</th>
+                    <th class="py-2 font-bold text-center">Itens</th>
+                    <th class="py-2 font-bold text-center">Escore Bruto</th>
+                    <th class="py-2 font-bold text-right">Classificação Normativa</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                  ${sp2.sections.map(s => `
+                    <tr>
+                      <td class="py-2.5 font-medium text-slate-800">${s.name}</td>
+                      <td class="py-2.5 text-center text-slate-500">${s.answered}/${s.totalItems}</td>
+                      <td class="py-2.5 text-center font-bold text-slate-900">${s.raw} / ${s.max}</td>
+                      <td class="py-2.5 text-right">
+                        <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold ${s.status.color}">${s.status.short}</span>
+                      </td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs print-shadow-none print-break-inside space-y-4">
+            <div class="border-b border-slate-100 pb-3">
+              <h3 class="font-display font-bold text-base text-slate-900">3. Checklist de AVDs — Índice de Independência Funcional</h3>
+              <p class="text-xs text-slate-500">Desempenho funcional por área de autocuidado e rotina diária.</p>
+            </div>
+
+            <div class="space-y-3">
+              ${avd.areas.map(a => `
+                <div>
+                  <div class="flex flex-wrap justify-between items-center text-xs mb-1 gap-2">
+                    <span class="font-semibold text-slate-800">${a.name}</span>
+                    <div class="flex items-center gap-2">
+                      <span class="text-slate-500">${a.raw}/${a.max} pts (${a.pct}%)</span>
+                      <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${a.badgeClass}">${a.classification}</span>
+                    </div>
+                  </div>
+                  <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                    <div class="h-full bg-emerald-600 rounded-full" style="width: ${a.pct}%"></div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs print-shadow-none space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <h3 class="font-display font-bold text-base text-slate-900">4. Síntese Clínica Integrada e Parecer de Terapia Ocupacional</h3>
+                <p class="text-xs text-slate-500 no-print">Texto editável pronto para prontuário, devolutiva aos pais ou relatório escolar/médico.</p>
+              </div>
+              <div class="flex items-center gap-2 no-print">
+                <button onclick="regenerateSynthesisNow()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center gap-1 transition">
+                  <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Recalcular Texto
+                </button>
+                <button onclick="copyFullReportToClipboard()" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-brand-600 hover:bg-brand-700 text-white flex items-center gap-1.5 transition">
+                  <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copiar para Prontuário
+                </button>
+              </div>
+            </div>
+
+            <textarea rows="10" oninput="updateSynthesisManual(this.value)" class="w-full p-4 rounded-xl border border-slate-300 text-xs leading-relaxed text-slate-800 focus:outline-none focus:border-brand-600">${state.integratedSynthesis}</textarea>
+
+            <!-- Bloco Oficial de Assinatura e Carimbo para Impressão / PDF -->
+            <div class="pt-8 mt-6 border-t border-slate-200 print-break-inside flex flex-col sm:flex-row items-center justify-between gap-6">
+              <div class="text-xs text-slate-500">
+                <p>Documento emitido via <strong>${clinicTitle}</strong></p>
+                <p>Data de emissão: ${state.patient.evalDate || new Date().toLocaleDateString('pt-BR')}</p>
+              </div>
+              <div class="text-center w-72">
+                <div class="border-b border-slate-800 h-10 mb-1.5"></div>
+                <p class="text-xs font-bold text-slate-900">${therapistDisplay || 'Terapeuta Ocupacional'}</p>
+                <p class="text-[11px] text-slate-500">Assinatura e Carimbo Profissional</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 6. FLUXO TERAPEUTA <-> FAMÍLIA (LINK, QR CODE, AUTOSAVE E IMPORTAÇÃO)
+    // =========================================================================
+
+    function openShareFamilyModal(preselectedScope) {
+      if (preselectedScope) {
+        const radio = document.querySelector(`input[name="family-scope"][value="${preselectedScope}"]`);
+        if (radio) radio.checked = true;
+      }
+      document.getElementById('share-child').value = state.patient.childName || '';
+      const clinicLabel = [state.patient.therapist, state.patient.clinic].filter(Boolean).join(' • ');
+      document.getElementById('share-clinic').value = clinicLabel;
+
+      const warnBox = document.getElementById('local-file-warning');
+      if (warnBox) {
+        if (window.location.protocol === 'file:') {
+          warnBox.classList.remove('hidden');
+        } else {
+          warnBox.classList.add('hidden');
+        }
+      }
+
+      openModal('modal-share-family');
+      updateShareLinkAndQr();
+    }
+
+    function getSelectedShareScope() {
+      const checked = document.querySelector('input[name="family-scope"]:checked');
+      return checked ? checked.value : 'BOTH';
+    }
+
+    function buildFamilyShareUrl() {
+      const scope = getSelectedShareScope();
+      const defaultClinic = [
+        brandingConfig.clinicName !== DEFAULT_BRANDING.clinicName ? brandingConfig.clinicName : '',
+        brandingConfig.therapistName,
+        brandingConfig.crefito
+      ].filter(Boolean).join(' • ');
+
+      const payload = {
+        v: 1,
+        scope,
+        clinicName: brandingConfig.clinicName || DEFAULT_BRANDING.clinicName,
+        primaryColor: brandingConfig.primaryColor || DEFAULT_BRANDING.primaryColor,
+        secondaryColor: brandingConfig.secondaryColor || DEFAULT_BRANDING.secondaryColor,
+        childName: (document.getElementById('share-child')?.value || state.patient.childName || '').trim(),
+        clinicInfo: (document.getElementById('share-clinic')?.value || defaultClinic).trim()
+      };
+      const encoded = utf8ToBase64Url(JSON.stringify(payload));
+      const base = `${window.location.origin}${window.location.pathname}`;
+      return `${base}#familia=${encoded}`;
+    }
+
+    function updateShareLinkAndQr() {
+      const url = buildFamilyShareUrl();
+      const input = document.getElementById('share-url-output');
+      if (input) input.value = url;
+
+      const qrBox = document.getElementById('qr-render-area');
+      if (!qrBox) return;
+      qrBox.innerHTML = '';
+
+      if (typeof qrcode === 'function') {
+        try {
+          const qr = qrcode(0, 'M');
+          qr.addData(url);
+          qr.make();
+          qrBox.innerHTML = qr.createSvgTag({ cellSize: 4, margin: 2, scalable: true });
+          const svg = qrBox.querySelector('svg');
+          if (svg) {
+            svg.style.width = '144px';
+            svg.style.height = '144px';
+          }
+        } catch (err) {
+          qrBox.innerHTML = '<span class="text-[11px] text-slate-500 text-center">Use o botão Copiar Link ao lado.</span>';
+        }
+      }
+    }
+
+    function copyShareUrl() {
+      const url = document.getElementById('share-url-output').value;
+      copyTextSafe(url);
+      showToast('Link da família copiado!');
+    }
+
+    function copyWhatsAppInvite() {
+      const url = document.getElementById('share-url-output').value;
+      const child = document.getElementById('share-child').value || 'seu(sua) filho(a)';
+      const scope = getSelectedShareScope();
+      const formLabel = scope === 'SP2'
+        ? 'o questionário Perfil Sensorial 2'
+        : scope === 'AVD'
+          ? 'o Checklist de Atividades de Vida Diária (AVDs)'
+          : 'os formulários de Perfil Sensorial 2 e Checklist de AVDs';
+
+      const msg = `Olá! Segue o link seguro da Terapia Ocupacional para preencher ${formLabel} referente a ${child}.\n\n` +
+        `Acesse pelo celular ou computador:\n${url}\n\n` +
+        `Ao finalizar, basta clicar em "Concluir e Gerar Código para TO" e me enviar o código gerado por aqui. Muito obrigado(a)!`;
+
+      copyTextSafe(msg);
+      showToast('Mensagem pronta para WhatsApp copiada!');
+    }
+
+    function previewFamilyInterface() {
+      const url = buildFamilyShareUrl();
+      closeModal('modal-share-family');
+      window.location.hash = url.split('#')[1];
+      activateFamilyModeFromHash();
+    }
+
+    function saveFamilyDraftToStorage() {
+      if (!state.familyMode.active) return;
+      try {
+        const draft = {
+          childName: state.patient.childName,
+          respondent: state.patient.respondent,
+          sp2: state.responses.SP2,
+          avd: state.responses.AVD,
+          updatedAt: new Date().toISOString()
+        };
+        localStorage.setItem(FAMILY_DRAFT_KEY, JSON.stringify(draft));
+      } catch (e) {
+        // Ignora erro de quota
+      }
+    }
+
+    function restoreFamilyDraftFromStorage() {
+      try {
+        const raw = localStorage.getItem(FAMILY_DRAFT_KEY);
+        if (!raw) return;
+        const draft = JSON.parse(raw);
+        if (draft.childName && !state.patient.childName) state.patient.childName = draft.childName;
+        if (draft.respondent && !state.patient.respondent) state.patient.respondent = draft.respondent;
+        if (draft.sp2 && typeof draft.sp2 === 'object') {
+          state.responses.SP2 = { ...draft.sp2, ...state.responses.SP2 };
+        }
+        if (draft.avd && typeof draft.avd === 'object') {
+          state.responses.AVD = { ...draft.avd, ...state.responses.AVD };
+        }
+      } catch (e) {
+        // Ignora falha
+      }
+    }
+
+    function clearFamilyDraft() {
+      localStorage.removeItem(FAMILY_DRAFT_KEY);
+      state.responses.SP2 = {};
+      state.responses.AVD = {};
+      state.patient.respondent = '';
+      document.getElementById('fam-input-respondent').value = '';
+      document.getElementById('family-done-card').classList.add('hidden');
+      renderFamilyView();
+      showToast('Rascunho limpo.', 'info');
+    }
+
+    function activateFamilyModeFromHash() {
+      const hash = window.location.hash || '';
+      if (!hash.startsWith('#familia=')) {
+        state.familyMode.active = false;
+        document.body.classList.remove('is-family-mode');
+        return false;
+      }
+
+      try {
+        const rawB64 = hash.slice('#familia='.length);
+        const decoded = JSON.parse(base64UrlToUtf8(rawB64));
+        const validScope = ['SP2', 'AVD', 'BOTH'].includes(decoded.scope) ? decoded.scope : 'BOTH';
+
+        state.familyMode.active = true;
+        state.familyMode.scope = validScope;
+        state.familyMode.currentFamilyTab = validScope === 'AVD' ? 'AVD' : 'SP2';
+
+        if (decoded.childName) state.patient.childName = decoded.childName;
+        restoreFamilyDraftFromStorage();
+
+        if (decoded.primaryColor || decoded.secondaryColor) {
+          applyPaletteVariables(decoded.primaryColor || '#0d9488', decoded.secondaryColor || '#0284c7');
+        }
+        const familyTag = document.getElementById('family-brand-tag');
+        if (familyTag && decoded.clinicName) {
+          familyTag.textContent = `Questionário da Família • ${decoded.clinicName}`;
+        }
+
+        document.body.classList.add('is-family-mode');
+        document.getElementById('fam-input-child').value = state.patient.childName || '';
+        document.getElementById('fam-input-respondent').value = state.patient.respondent || '';
+        document.getElementById('family-header-subtitle').textContent = decoded.clinicInfo
+          ? `Solicitado por: ${decoded.clinicInfo} • Preenchimento confidencial sem pontuações.`
+          : 'Responda considerando o comportamento habitual da criança no dia a dia.';
+
+        renderFamilyView();
+        if (window.lucide) lucide.createIcons();
+        return true;
+      } catch (err) {
+        return false;
+      }
+    }
+
+    function returnToClinicianMode() {
+      window.location.hash = '';
+      state.familyMode.active = false;
+      document.body.classList.remove('is-family-mode');
+      applyBrandingToUI(brandingConfig);
+      populatePatientInputs();
+      updateNavigationBadges();
+      renderClinicianWorkspace();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function switchFamilyFormTab(tab) {
+      state.familyMode.currentFamilyTab = tab;
+      renderFamilyView();
+    }
+
+    function setFamilyAnswer(instrument, itemId, val) {
+      state.responses[instrument][itemId] = val;
+      saveFamilyDraftToStorage();
+      renderFamilyView();
+    }
+
+    function scrollToFamilySection(sectionId) {
+      const target = document.getElementById(sectionId);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function renderFamilyView() {
+      const scope = state.familyMode.scope;
+      const tabButtonsEl = document.getElementById('family-tab-buttons');
+
+      if (scope === 'BOTH') {
+        tabButtonsEl.innerHTML = `
+          <button onclick="switchFamilyFormTab('SP2')" class="px-3.5 py-2 rounded-xl text-xs font-bold transition ${
+            state.familyMode.currentFamilyTab === 'SP2'
+              ? 'bg-brand-600 text-white shadow-2xs'
+              : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+          }">1. Perfil Sensorial 2 (86 itens)</button>
+          <button onclick="switchFamilyFormTab('AVD')" class="px-3.5 py-2 rounded-xl text-xs font-bold transition ${
+            state.familyMode.currentFamilyTab === 'AVD'
+              ? 'bg-brand-600 text-white shadow-2xs'
+              : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+          }">2. Checklist de AVDs (25 itens)</button>
+        `;
+      } else {
+        const singleLabel = scope === 'SP2' ? 'Perfil Sensorial 2 (86 itens)' : 'Checklist de AVDs (25 itens)';
+        tabButtonsEl.innerHTML = `<span class="px-3 py-1.5 rounded-lg bg-brand-50 text-brand-800 border border-brand-200 text-xs font-bold">${singleLabel}</span>`;
+      }
+
+      let totalItems = 0;
+      let answeredItems = 0;
+      if (scope === 'SP2' || scope === 'BOTH') {
+        totalItems += 86;
+        answeredItems += Object.keys(state.responses.SP2).length;
+      }
+      if (scope === 'AVD' || scope === 'BOTH') {
+        totalItems += 25;
+        answeredItems += Object.keys(state.responses.AVD).length;
+      }
+      const pct = totalItems > 0 ? Math.round((answeredItems / totalItems) * 100) : 0;
+      document.getElementById('family-progress-label').textContent = `${answeredItems} de ${totalItems} itens respondidos (${pct}%)`;
+      document.getElementById('family-progress-fill').style.width = `${pct}%`;
+
+      const mobProg = document.getElementById('family-mobile-progress');
+      if (mobProg) mobProg.textContent = `${answeredItems}/${totalItems} (${pct}%)`;
+
+      const quickNav = document.getElementById('family-quick-nav');
+      const container = document.getElementById('family-items-container');
+      const activeForm = state.familyMode.currentFamilyTab;
+
+      if (activeForm === 'SP2') {
+        if (quickNav) {
+          quickNav.innerHTML = SP2_DATA.sections.map((sec, idx) => {
+            const doneCount = sec.items.filter(i => state.responses.SP2[i.id] !== undefined).length;
+            const complete = doneCount === sec.items.length;
+            return `<button type="button" onclick="scrollToFamilySection('fam-sec-${sec.id}')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold whitespace-nowrap border transition ${
+              complete ? 'bg-emerald-50 text-emerald-800 border-emerald-200' : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100'
+            }">${idx + 1}. ${sec.name.replace('Processamento ', '').replace(' Associadas ao Processamento Sensorial', '').replace(' Associada ao Processamento Sensorial', '')} (${doneCount}/${sec.items.length})</button>`;
+          }).join('');
+        }
+
+        container.innerHTML = SP2_DATA.sections.map((sec, sIdx) => `
+          <div id="fam-sec-${sec.id}" class="bg-white rounded-2xl border border-slate-200 shadow-2xs overflow-hidden scroll-mt-4">
+            <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+              <h3 class="font-display font-bold text-sm text-slate-900">${sIdx + 1}. ${sec.name}</h3>
+              <span class="text-xs font-semibold text-slate-500">${sec.items.filter(i => state.responses.SP2[i.id] !== undefined).length}/${sec.items.length}</span>
+            </div>
+            <div class="divide-y divide-slate-100">
+              ${sec.items.map(item => {
+                const chosen = state.responses.SP2[item.id];
+                return `
+                  <div class="p-4 sm:p-5 space-y-2.5">
+                    <p class="text-sm font-medium text-slate-800 leading-snug">
+                      <span class="inline-block px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 font-bold text-xs mr-2">${item.num}</span>${item.text}
+                    </p>
+                    <div class="grid grid-cols-2 sm:grid-cols-6 gap-2">
+                      ${SP2_DATA.scale.map(opt => {
+                        const active = chosen === opt.value;
+                        return `
+                          <button type="button" onclick="setFamilyAnswer('SP2', '${item.id}', ${opt.value})" class="px-2 py-2.5 rounded-xl border text-center transition ${
+                            active
+                              ? 'bg-brand-600 text-white border-brand-600 font-semibold shadow-2xs'
+                              : 'bg-white text-slate-700 border-slate-200 hover:border-brand-300 hover:bg-brand-50/40'
+                          }">
+                            <span class="block text-xs font-bold">${opt.label}</span>
+                            <span class="block text-[10px] ${active ? 'text-brand-100' : 'text-slate-500'}">${opt.desc}</span>
+                          </button>
+                        `;
+                      }).join('')}
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `).join('');
+      } else {
+        if (quickNav) {
+          quickNav.innerHTML = AVD_DATA.areas.map((area, idx) => {
+            const doneCount = area.items.filter(i => state.responses.AVD[i.id] !== undefined).length;
+            const complete = doneCount === area.items.length;
+            return `<button type="button" onclick="scrollToFamilySection('fam-sec-${area.id}')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold whitespace-nowrap border transition ${
+              complete ? 'bg-emerald-50 text-emerald-800 border-emerald-200' : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100'
+            }">${idx + 1}. ${area.name.split(' ')[0]} (${doneCount}/${area.items.length})</button>`;
+          }).join('');
+        }
+
+        container.innerHTML = AVD_DATA.areas.map((area, aIdx) => `
+          <div id="fam-sec-${area.id}" class="bg-white rounded-2xl border border-slate-200 shadow-2xs overflow-hidden scroll-mt-4">
+            <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+              <h3 class="font-display font-bold text-sm text-slate-900">${aIdx + 1}. ${area.name}</h3>
+              <span class="text-xs font-semibold text-slate-500">${area.items.filter(i => state.responses.AVD[i.id] !== undefined).length}/${area.items.length}</span>
+            </div>
+            <div class="divide-y divide-slate-100">
+              ${area.items.map(item => {
+                const chosen = state.responses.AVD[item.id];
+                return `
+                  <div class="p-4 sm:p-5 space-y-2.5">
+                    <p class="text-sm font-medium text-slate-800 leading-snug">
+                      <span class="inline-block px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 font-bold text-xs mr-2">${item.num}</span>${item.text}
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-5 gap-2">
+                      ${AVD_DATA.scale.map(opt => {
+                        const active = chosen === opt.value;
+                        const labelWithoutNum = opt.short.replace(/^\d+\s*•\s*/, '');
+                        return `
+                          <button type="button" onclick="setFamilyAnswer('AVD', '${item.id}', ${opt.value})" class="p-2.5 rounded-xl border text-left transition ${
+                            active
+                              ? 'bg-brand-600 text-white border-brand-600 shadow-2xs'
+                              : 'bg-white text-slate-700 border-slate-200 hover:border-brand-300 hover:bg-brand-50/40'
+                          }">
+                            <span class="block text-xs font-bold">${labelWithoutNum}</span>
+                            <span class="block text-[10px] ${active ? 'text-brand-100' : 'text-slate-500'}">${opt.desc}</span>
+                          </button>
+                        `;
+                      }).join('')}
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    function buildFamilyReturnBundle() {
+      const scope = state.familyMode.scope;
+      const bundle = {
+        type: 'TO_INTEGRA_KIDS_FAMILY_RETURN',
+        submittedAt: new Date().toISOString(),
+        scope,
+        childName: (document.getElementById('fam-input-child')?.value || state.patient.childName || '').trim(),
+        respondent: (document.getElementById('fam-input-respondent')?.value || state.patient.respondent || '').trim(),
+        sp2: (scope === 'SP2' || scope === 'BOTH') ? state.responses.SP2 : null,
+        avd: (scope === 'AVD' || scope === 'BOTH') ? state.responses.AVD : null
+      };
+      const code = 'TO-RESP:' + utf8ToBase64Url(JSON.stringify(bundle));
+      return { bundle, code };
+    }
+
+    function generateFamilyReturnCode() {
+      const { code } = buildFamilyReturnBundle();
+      const card = document.getElementById('family-done-card');
+      const box = document.getElementById('family-return-code-box');
+      box.value = code;
+      card.classList.remove('hidden');
+      card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      showToast('Código gerado com sucesso! Envie ao seu terapeuta.');
+    }
+
+    function sendFamilyReturnViaWhatsApp() {
+      const { bundle, code } = buildFamilyReturnBundle();
+      const child = bundle.childName || 'Criança';
+      const resp = bundle.respondent ? ` (${bundle.respondent})` : '';
+      const text = `Olá! Seguem as respostas do questionário de Terapia Ocupacional de *${child}*${resp}.\n\n` +
+        `Copie a mensagem inteira abaixo e cole no sistema:\n\n${code}`;
+      const waUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`;
+      window.open(waUrl, '_blank');
+    }
+
+    function copyFamilyReturnCode() {
+      const box = document.getElementById('family-return-code-box');
+      if (!box.value) generateFamilyReturnCode();
+      copyTextSafe(box.value);
+      showToast('Código de respostas copiado!');
+    }
+
+    function downloadFamilyReturnJson() {
+      const { bundle } = buildFamilyReturnBundle();
+      const slug = (bundle.childName || 'crianca').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+      const blob = new Blob([JSON.stringify(bundle, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `respostas-familia-${slug}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Arquivo .json baixado!');
+    }
+
+    function readFamilyResponseFile(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        document.getElementById('import-family-textarea').value = e.target.result;
+      };
+      reader.readAsText(file);
+    }
+
+    function processImportedFamilyPayload() {
+      const raw = (document.getElementById('import-family-textarea').value || '').trim();
+      if (!raw) {
+        showToast('Cole o código TO-RESP:... ou carregue o arquivo .json primeiro.', 'error');
+        return;
+      }
+
+      try {
+        // Permite colar mesmo que venha com texto introdutório do WhatsApp antes de TO-RESP:
+        const markerIdx = raw.indexOf('TO-RESP:');
+        const cleanPayload = markerIdx !== -1 ? raw.slice(markerIdx).trim().split(/\s+/)[0] : raw;
+
+        const parsed = cleanPayload.startsWith('TO-RESP:')
+          ? JSON.parse(base64UrlToUtf8(cleanPayload.slice('TO-RESP:'.length)))
+          : JSON.parse(cleanPayload);
+
+        if (!parsed || parsed.type !== 'TO_INTEGRA_KIDS_FAMILY_RETURN') {
+          showToast('Código não reconhecido. Verifique se copiou por completo.', 'error');
+          return;
+        }
+
+        if (parsed.childName) state.patient.childName = parsed.childName;
+        if (parsed.respondent) state.patient.respondent = parsed.respondent;
+
+        let count = 0;
+        if (parsed.sp2 && typeof parsed.sp2 === 'object') {
+          Object.entries(parsed.sp2).forEach(([k, v]) => {
+            state.responses.SP2[k] = Number(v);
+            count++;
+          });
+        }
+        if (parsed.avd && typeof parsed.avd === 'object') {
+          Object.entries(parsed.avd).forEach(([k, v]) => {
+            state.responses.AVD[k] = Number(v);
+            count++;
+          });
+        }
+
+        state.synthesisManuallyEdited = false;
+        populatePatientInputs();
+        closeModal('modal-import-family');
+        switchClinicianTab('REPORT');
+        showToast(`${count} respostas importadas e integradas ao relatório!`);
+      } catch (err) {
+        showToast('Falha ao ler o código da família. Verifique o texto colado.', 'error');
+      }
+    }
+
+    // =========================================================================
+    // 6.5 INTEGRAÇÃO COM GOOGLE FORMS / PLANILHAS GOOGLE SHEETS
+    // =========================================================================
+
+    function switchImportSourceTab(tab) {
+      const tabCode = document.getElementById('imp-tab-code');
+      const tabForms = document.getElementById('imp-tab-forms');
+      const panelCode = document.getElementById('imp-panel-code');
+      const panelForms = document.getElementById('imp-panel-forms');
+      if (!tabCode || !tabForms) return;
+
+      if (tab === 'FORMS') {
+        tabForms.className = 'px-3.5 py-2 rounded-t-xl text-xs font-bold border-b-2 border-brand-600 text-brand-700 bg-brand-50/50 transition flex items-center gap-1.5';
+        tabCode.className = 'px-3.5 py-2 rounded-t-xl text-xs font-bold border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition';
+        panelForms.classList.remove('hidden');
+        panelCode.classList.add('hidden');
+      } else {
+        tabCode.className = 'px-3.5 py-2 rounded-t-xl text-xs font-bold border-b-2 border-brand-600 text-brand-700 bg-brand-50/50 transition';
+        tabForms.className = 'px-3.5 py-2 rounded-t-xl text-xs font-bold border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition flex items-center gap-1.5';
+        panelCode.classList.remove('hidden');
+        panelForms.classList.add('hidden');
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function normalizeTextToken(str) {
+      return (str || '')
+        .toString()
+        .trim()
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '');
+    }
+
+    function parseSP2CellValue(cell) {
+      const norm = normalizeTextToken(cell);
+      if (!norm) return null;
+      if (/^[0-5]$/.test(norm)) return Number(norm);
+      const leadingNum = norm.match(/^([0-5])\s*[-•.)]/);
+      if (leadingNum) return Number(leadingNum[1]);
+      if (norm.includes('quase sempre') || norm.includes('90%')) return 5;
+      if (norm.includes('frequentemente') || norm.includes('75%')) return 4;
+      if (norm.includes('metade') || norm.includes('50%')) return 3;
+      if (norm.includes('ocasionalmente') || norm.includes('25%')) return 2;
+      if (norm.includes('quase nunca') || norm.includes('10%')) return 1;
+      if (norm.includes('nao se aplica') || norm.includes('sem oportunidade')) return 0;
+      return null;
+    }
+
+    function parseAVDCellValue(cell) {
+      const norm = normalizeTextToken(cell);
+      if (!norm) return null;
+      if (/^[0-4]$/.test(norm)) return Number(norm);
+      const leadingNum = norm.match(/^([0-4])\s*[-•.)]/);
+      if (leadingNum) return Number(leadingNum[1]);
+      if (norm.includes('independente') || norm.includes('autonomia')) return 4;
+      if (norm.includes('supervisao') || norm.includes('pistas')) return 3;
+      if (norm.includes('ajuda moderada') || norm.includes('parcialmente')) return 2;
+      if (norm.includes('ajuda maxima') || norm.includes('total')) return 1;
+      if (norm.includes('nao realiza') || norm.includes('recusa')) return 0;
+      return null;
+    }
+
+    function processGoogleFormsRowImport() {
+      const raw = (document.getElementById('forms-row-textarea')?.value || '').trim();
+      const target = document.getElementById('forms-import-target')?.value || 'SP2';
+
+      if (!raw) {
+        showToast('Cole a linha copiada da planilha do Google Forms primeiro.', 'error');
+        return;
+      }
+
+      const cells = raw.includes('\t')
+        ? raw.split('\t').map(c => c.trim())
+        : raw.split(';').map(c => c.trim());
+
+      const textMetaCells = [];
+      const answerCells = [];
+
+      cells.forEach(c => {
+        const isAnswer = parseSP2CellValue(c) !== null || parseAVDCellValue(c) !== null;
+        if (!isAnswer && answerCells.length === 0) {
+          if (c) textMetaCells.push(c);
+        } else {
+          answerCells.push(c);
+        }
+      });
+
+      const nonDateMeta = textMetaCells.filter(m => !/^\d{1,2}\/\d{1,2}\/\d{2,4}/.test(m) && !/^\d{4}-\d{2}-\d{2}/.test(m));
+      if (nonDateMeta[0] && !state.patient.childName) {
+        state.patient.childName = nonDateMeta[0];
+      }
+      if (nonDateMeta[1] && !state.patient.respondent) {
+        state.patient.respondent = nonDateMeta[1];
+      }
+
+      let importedCount = 0;
+
+      if (target === 'SP2') {
+        for (let i = 0; i < Math.min(86, answerCells.length); i++) {
+          const val = parseSP2CellValue(answerCells[i]);
+          if (val !== null) {
+            state.responses.SP2[`sp2_${i + 1}`] = val;
+            importedCount++;
+          }
+        }
+      } else if (target === 'AVD') {
+        for (let i = 0; i < Math.min(25, answerCells.length); i++) {
+          const val = parseAVDCellValue(answerCells[i]);
+          if (val !== null) {
+            state.responses.AVD[`avd_${i + 1}`] = val;
+            importedCount++;
+          }
+        }
+      } else if (target === 'BOTH') {
+        for (let i = 0; i < Math.min(86, answerCells.length); i++) {
+          const val = parseSP2CellValue(answerCells[i]);
+          if (val !== null) {
+            state.responses.SP2[`sp2_${i + 1}`] = val;
+            importedCount++;
+          }
+        }
+        for (let j = 0; j < Math.min(25, Math.max(0, answerCells.length - 86)); j++) {
+          const val = parseAVDCellValue(answerCells[86 + j]);
+          if (val !== null) {
+            state.responses.AVD[`avd_${j + 1}`] = val;
+            importedCount++;
+          }
+        }
+      }
+
+      if (importedCount === 0) {
+        showToast('Nenhuma resposta válida reconhecida na linha colada. Verifique se copiou a linha completa da planilha.', 'error');
+        return;
+      }
+
+      state.synthesisManuallyEdited = false;
+      populatePatientInputs();
+      closeModal('modal-import-family');
+      switchClinicianTab('REPORT');
+      showToast(`${importedCount} respostas do Google Forms calculadas e integradas ao relatório!`);
+    }
+
+    function copyGoogleFormsTemplateGuide() {
+      const lines = [];
+      lines.push('=== GUIA DE MONTAGEM NO GOOGLE FORMS ===');
+      lines.push('Pergunta inicial 1 (Resposta curta): Nome da Criança');
+      lines.push('Pergunta inicial 2 (Resposta curta): Quem está respondendo (Mãe, Pai, Responsável)');
+      lines.push('');
+      lines.push('--- PARTE 1: PERFIL SENSORIAL 2 (86 ITENS) ---');
+      lines.push('Opções de múltipla escolha / grade: Quase Sempre | Frequentemente | Metade do Tempo | Ocasionalmente | Quase Nunca | Não se Aplica');
+      lines.push('');
+      SP2_DATA.sections.forEach(sec => {
+        lines.push(`[${sec.name}]`);
+        sec.items.forEach(it => lines.push(`${it.num}. ${it.text}`));
+        lines.push('');
+      });
+      lines.push('--- PARTE 2: CHECKLIST DE AVDs (25 ITENS) ---');
+      lines.push('Opções de múltipla escolha / grade: Independente | Supervisão / Pistas | Ajuda Moderada | Ajuda Máxima | Não Realiza');
+      lines.push('');
+      AVD_DATA.areas.forEach(area => {
+        lines.push(`[${area.name}]`);
+        area.items.forEach(it => lines.push(`${it.num}. ${it.text}`));
+        lines.push('');
+      });
+
+      copyTextSafe(lines.join('\n'));
+      showToast('Lista completa dos 86 itens (PS2) + 25 itens (AVDs) copiada para montar seu Google Forms!');
+    }
+
+    // =========================================================================
+    // 7. PERSISTÊNCIA LOCAL DE PRONTUÁRIOS E BACKUP
+    // =========================================================================
+
+    function getSavedEvaluationsList() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function updateSavedCounterBadge() {
+      const badge = document.getElementById('saved-count-badge');
+      if (badge) badge.textContent = String(getSavedEvaluationsList().length);
+    }
+
+    function saveCurrentPatientToStorage() {
+      const list = getSavedEvaluationsList();
+      const record = {
+        id: 'eval_' + Date.now(),
+        savedAt: new Date().toLocaleString('pt-BR'),
+        patient: { ...state.patient },
+        responses: {
+          ARSM: { ...state.responses.ARSM },
+          SP2: { ...state.responses.SP2 },
+          AVD: { ...state.responses.AVD }
+        },
+        arsmNotes: { ...state.arsmNotes },
+        integratedSynthesis: state.integratedSynthesis
+      };
+      list.unshift(record);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list.slice(0, 50)));
+      updateSavedCounterBadge();
+      showToast('Avaliação salva no prontuário local!');
+    }
+
+    function openSavedPatientsModal() {
+      const list = getSavedEvaluationsList();
+      const container = document.getElementById('saved-patients-list');
+      if (list.length === 0) {
+        container.innerHTML = `<p class="text-xs text-slate-500 text-center py-8">Nenhuma avaliação salva ainda. Clique em <strong>Salvar</strong> no topo após preencher um paciente.</p>`;
+      } else {
+        container.innerHTML = list.map(item => `
+          <div class="p-3.5 rounded-xl border border-slate-200 flex items-center justify-between gap-3 hover:bg-slate-50">
+            <div>
+              <p class="font-display font-bold text-sm text-slate-900">${item.patient.childName || 'Paciente sem nome'} ${item.patient.age ? `(${item.patient.age})` : ''}</p>
+              <p class="text-[11px] text-slate-500">Salvo em ${item.savedAt} • ${item.patient.therapist || 'TO'}</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="loadSavedEvaluation('${item.id}')" class="px-3 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold transition">Abrir</button>
+              <button onclick="deleteSavedEvaluation('${item.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition" title="Excluir">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+        `).join('');
+      }
+      openModal('modal-saved-patients');
+    }
+
+    function loadSavedEvaluation(id) {
+      const item = getSavedEvaluationsList().find(x => x.id === id);
+      if (!item) return;
+      state.patient = { ...item.patient };
+      state.responses = {
+        ARSM: { ...(item.responses.ARSM || {}) },
+        SP2: { ...(item.responses.SP2 || {}) },
+        AVD: { ...(item.responses.AVD || {}) }
+      };
+      state.arsmNotes = { ...(item.arsmNotes || {}) };
+      state.integratedSynthesis = item.integratedSynthesis || '';
+      state.synthesisManuallyEdited = Boolean(item.integratedSynthesis);
+
+      populatePatientInputs();
+      closeModal('modal-saved-patients');
+      switchClinicianTab('REPORT');
+      showToast('Avaliação carregada!');
+    }
+
+    function deleteSavedEvaluation(id) {
+      const updated = getSavedEvaluationsList().filter(x => x.id !== id);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
+      updateSavedCounterBadge();
+      openSavedPatientsModal();
+    }
+
+    function exportAllRecordsBackup() {
+      const list = getSavedEvaluationsList();
+      if (list.length === 0) {
+        showToast('Não há prontuários salvos para exportar.', 'info');
+        return;
+      }
+      const blob = new Blob([JSON.stringify({ app: 'TO_INTEGRA_KIDS_BACKUP', exportedAt: new Date().toISOString(), records: list }, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `backup-prontuarios-to-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Backup completo exportado!');
+    }
+
+    function importAllRecordsBackup(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          const records = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.records) ? parsed.records : null);
+          if (!records) {
+            showToast('Arquivo de backup inválido.', 'error');
+            return;
+          }
+          const current = getSavedEvaluationsList();
+          const merged = [...records, ...current].slice(0, 50);
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
+          updateSavedCounterBadge();
+          openSavedPatientsModal();
+          showToast(`${records.length} prontuários restaurados com sucesso!`);
+        } catch (err) {
+          showToast('Erro ao ler o arquivo de backup.', 'error');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function resetAllClinicalData() {
+      state.patient = {
+        childName: '',
+        birthDate: '',
+        age: '',
+        therapist: state.patient.therapist,
+        clinic: state.patient.clinic,
+        evalDate: new Date().toISOString().slice(0, 10),
+        respondent: ''
+      };
+      state.responses = { ARSM: {}, SP2: {}, AVD: {} };
+      state.arsmNotes = { arsm_d1: '', arsm_d2: '', arsm_d3: '', arsm_d4: '', arsm_d5: '' };
+      state.integratedSynthesis = '';
+      state.synthesisManuallyEdited = false;
+      populatePatientInputs();
+      updateNavigationBadges();
+      renderClinicianWorkspace();
+      showToast('Formulários limpos para novo atendimento.', 'info');
+    }
+
+    function loadDemoPatientCase() {
+      state.patient = {
+        childName: 'Lucas M. (Caso Ilustrativo)',
+        birthDate: '2020-05-14',
+        age: '6a 6m',
+        therapist: 'Dra. Camila Andrade • CREFITO-3/18420-TO',
+        clinic: 'Clínica Integrar Kids',
+        evalDate: new Date().toISOString().slice(0, 10),
+        respondent: 'Mãe'
+      };
+
+      ARSM_DATA.domains.forEach((d, dIdx) => {
+        d.items.forEach((it, iIdx) => {
+          state.responses.ARSM[it.id] = (dIdx === 0 || dIdx === 2) ? (iIdx % 2 === 0 ? 2 : 3) : 3;
+        });
+      });
+      state.arsmNotes.arsm_d1 = 'Apresentou defensividade tátil leve a texturas pastosas e busca proprioceptiva intensa no balanço.';
+      state.arsmNotes.arsm_d3 = 'Necessitou de modelo visual e pistas verbais para sequenciar circuito motor de 3 etapas.';
+
+      SP2_DATA.sections.forEach(sec => {
+        sec.items.forEach(it => {
+          if (it.q === 'SK' || it.q === 'SN') {
+            state.responses.SP2[it.id] = 4;
+          } else {
+            state.responses.SP2[it.id] = 2;
+          }
+        });
+      });
+
+      AVD_DATA.areas.forEach((area, aIdx) => {
+        area.items.forEach(it => {
+          state.responses.AVD[it.id] = (aIdx === 1 || aIdx === 2) ? 2 : 3;
+        });
+      });
+
+      state.synthesisManuallyEdited = false;
+      populatePatientInputs();
+      switchClinicianTab('REPORT');
+      showToast('Caso clínico completo carregado (ARSM + PS2 + AVDs)!');
+    }
+
+    // =========================================================================
+    // 8. INICIALIZAÇÃO SEGURA DO SISTEMA
+    // =========================================================================
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadBrandingFromStorage();
+      populatePatientInputs();
+      updateSavedCounterBadge();
+      updateNavigationBadges();
+      renderClinicianWorkspace();
+      activateFamilyModeFromHash();
+      if (window.lucide) lucide.createIcons();
+    });
+
+    window.addEventListener('hashchange', () => {
+      activateFamilyModeFromHash();
+    });
+  </script>
+</body>
+</html>
