@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TO Integra Kids — Avaliação Sensorial, Motora e Funcional (ARSM, Perfil Sensorial 2 & AVDs)</title>
+  <title>Avaliação Direta e Indireta de Terapia Ocupacional — ARSM, Perfil Sensorial 2 &amp; AVDs</title>
 
   <!-- Fontes Inter e Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -158,7 +158,7 @@
             <i data-lucide="image" class="w-6 h-6 text-slate-300"></i>
           </div>
           <div class="flex-1 space-y-1.5">
-            <p class="text-xs font-bold text-slate-800">Logotipo da Clínica / Consultório</p>
+            <p class="text-xs font-bold text-slate-800">Logotipo da Clínica / Consultório (Opcional)</p>
             <p class="text-[11px] text-slate-500">Aparece no topo do sistema, no formulário dos pais e no laudo em PDF (PNG/JPG até 1,5 MB).</p>
             <div class="flex flex-wrap items-center gap-2 pt-1">
               <label class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 text-xs font-semibold text-slate-700 cursor-pointer inline-flex items-center gap-1.5 transition">
@@ -175,8 +175,12 @@
         <!-- Dados da Clínica e Terapeuta -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
           <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Nome da Clínica ou Marca</label>
-            <input type="text" id="brand-input-name" oninput="previewBrandingLive()" placeholder="Ex: Clínica Integrar Kids" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs text-slate-900 focus:outline-none focus:border-brand-600" />
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Título do Sistema ou Nome do Consultório</label>
+            <input type="text" id="brand-input-name" oninput="previewBrandingLive()" placeholder="Avaliação Direta e Indireta de Terapia Ocupacional" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs text-slate-900 focus:outline-none focus:border-brand-600" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Subtítulo / Protocolos</label>
+            <input type="text" id="brand-input-subtitle" oninput="previewBrandingLive()" placeholder="ARSM (Sessão) • Perfil Sensorial 2 &amp; AVDs (Família)" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs text-slate-900 focus:outline-none focus:border-brand-600" />
           </div>
           <div>
             <label class="block text-xs font-semibold text-slate-700 mb-1">Subtítulo / Especialidade</label>
@@ -664,12 +668,12 @@
         </div>
         <div class="min-w-0">
           <div class="flex items-center gap-2">
-            <span id="header-brand-name" class="font-display font-bold text-slate-900 text-base sm:text-lg leading-tight truncate">TO Integra Kids</span>
-            <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-brand-50 text-brand-700 border border-brand-200 shrink-0">
+            <span id="header-brand-name" class="font-display font-bold text-slate-900 text-sm sm:text-base lg:text-lg leading-tight truncate">Avaliação Direta e Indireta de Terapia Ocupacional</span>
+            <span class="hidden xl:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-brand-50 text-brand-700 border border-brand-200 shrink-0">
               ARSM + Perfil Sensorial 2 + AVDs
             </span>
           </div>
-          <p id="header-brand-subtitle" class="text-[11px] text-slate-500 hidden sm:block truncate">Avaliação Direta em Sessão e Avaliação Indireta Familiar</p>
+          <p id="header-brand-subtitle" class="text-[11px] text-slate-500 hidden sm:block truncate">Protocolo Clínico em Sessão (ARSM) e Questionário Familiar (PS2 &amp; AVDs)</p>
         </div>
       </div>
 
@@ -843,77 +847,77 @@
 
     const ARSM_DATA = {
       title: 'ARSM — Avaliação de Regulação Sensório-Motora',
-      subtitle: 'Instrumento estruturado de observação direta em sessão terapêutica ocupacional (exclusivo clínico).',
+      subtitle: 'Observação prática em sessão com linguagem simples e direta (exclusivo clínico).',
       scale: [
-        { value: 1, short: '1 • Disfunção Severa', desc: 'Desorganização intensa; requer suporte total' },
-        { value: 2, short: '2 • Dificuldade Moderada', desc: 'Necessita mediação frequente do terapeuta' },
-        { value: 3, short: '3 • Dificuldade Leve', desc: 'Adapta-se com pequenas pistas ou ajustes' },
-        { value: 4, short: '4 • Desempenho Típico', desc: 'Regulação espontânea, funcional e adequada' }
+        { value: 1, short: '1 • Muita Dificuldade', desc: 'Desorganiza-se fácil; precisa de ajuda total' },
+        { value: 2, short: '2 • Dificuldade Moderada', desc: 'Precisa de ajuda frequente do terapeuta' },
+        { value: 3, short: '3 • Dificuldade Leve', desc: 'Consegue com pequenas dicas ou ajustes' },
+        { value: 4, short: '4 • Adequado / Esperado', desc: 'Faz sozinho, de forma calma e organizada' }
       ],
       domains: [
         {
           id: 'arsm_d1',
           code: 'MOD',
-          name: 'Modulação e Reatividade Sensorial',
-          description: 'Respostas de alerta, defensividade ou hiporresponsividade diante de estímulos táteis, vestibulares, proprioceptivos, auditivos e visuais.',
+          name: 'Como reage aos estímulos sensoriais',
+          description: 'Observa se a criança fica agitada demais, incomodada ou desligada diante de toques, movimentos, sons e luzes.',
           items: [
-            { id: 'arsm_1', num: 1, text: 'Mantém nível de alerta adequado à demanda da atividade lúdica ou motora em sessão.' },
-            { id: 'arsm_2', num: 2, text: 'Tolera diferentes texturas (massinha, espuma, tecidos, grãos) sem defensividade ou esquiva.' },
-            { id: 'arsm_3', num: 3, text: 'Responde de forma organizada a movimentos lineares e rotatórios (balanço, rede, bola).' },
-            { id: 'arsm_4', num: 4, text: 'Regula respostas diante de estímulos auditivos e visuais do ambiente terapêutico.' },
-            { id: 'arsm_5', num: 5, text: 'Utiliza estímulos proprioceptivos (pressão profunda, tração, empurrar) para se autorregular.' }
+            { id: 'arsm_1', num: 1, text: 'Fica no nível certo de atenção e energia para participar das brincadeiras (nem desligado, nem agitado demais).' },
+            { id: 'arsm_2', num: 2, text: 'Aceita tocar em diferentes texturas (massinha, espuma, tecidos, grãos) sem nojo, medo ou irritação.' },
+            { id: 'arsm_3', num: 3, text: 'Gosta e se mantém calmo ao se balançar ou girar (balanço, rede, bola).' },
+            { id: 'arsm_4', num: 4, text: 'Lida bem com os sons e luzes da sala, sem se distrair fácil ou se incomodar.' },
+            { id: 'arsm_5', num: 5, text: 'Acalma-se ao receber abraço apertado, puxar ou empurrar objetos mais pesados.' }
           ]
         },
         {
           id: 'arsm_d2',
           code: 'POS',
-          name: 'Controle Postural, Tônus e Equilíbrio',
-          description: 'Estabilidade proximal, reações de endireitamento, equilíbrio estático/dinâmico e integração bilateral.',
+          name: 'Postura, força e equilíbrio',
+          description: 'Como o corpo se sustenta, se equilibra e usa os dois lados juntos durante as atividades.',
           items: [
-            { id: 'arsm_6', num: 6, text: 'Sustenta tônus postural funcional contra a gravidade sem fadiga precoce ou apoio excessivo.' },
-            { id: 'arsm_7', num: 7, text: 'Apresenta reações eficientes de equilíbrio e proteção em superfícies instáveis.' },
-            { id: 'arsm_8', num: 8, text: 'Mantém estabilidade de cintura escapular e pélvica durante atividades de alcance.' },
-            { id: 'arsm_9', num: 9, text: 'Realiza dissociação de cinturas e rotação de tronco de forma fluida.' },
-            { id: 'arsm_10', num: 10, text: 'Cruza a linha média corporal espontaneamente e coordena ambos os lados do corpo.' }
+            { id: 'arsm_6', num: 6, text: 'Mantém uma boa postura sentado ou em pé sem cansar rápido ou se escorar em tudo.' },
+            { id: 'arsm_7', num: 7, text: 'Consegue manter o equilíbrio e se proteger quando pisa em lugares instáveis (almofadas, colchonetes).' },
+            { id: 'arsm_8', num: 8, text: 'Mantém o tronco e os ombros firmes quando estica o braço para pegar objetos.' },
+            { id: 'arsm_9', num: 9, text: 'Gira o tronco com facilidade para olhar para os lados ou pegar algo atrás.' },
+            { id: 'arsm_10', num: 10, text: 'Usa os dois lados do corpo juntos e cruza o braço para o lado oposto sem dificuldade.' }
           ]
         },
         {
           id: 'arsm_d3',
           code: 'PRX',
-          name: 'Práxis e Planejamento Motor',
-          description: 'Ideação, sequenciamento de ações motoras novas, ajuste antecipatório e somatodispraxia.',
+          name: 'Planejamento dos movimentos e criatividade',
+          description: 'Capacidade de ter ideias de brincadeiras, entender como usar o corpo e seguir etapas motoras.',
           items: [
-            { id: 'arsm_11', num: 11, text: 'Demonstra iniciativa e ideação criativa diante de materiais e equipamentos novos.' },
-            { id: 'arsm_12', num: 12, text: 'Planeja e executa sequências motoras de múltiplos passos (circuitos/obstáculos).' },
-            { id: 'arsm_13', num: 13, text: 'Realiza ajustes motores antecipatórios (timing e força) ao lançar, receber ou saltar.' },
-            { id: 'arsm_14', num: 14, text: 'Imita posturas corporais e gestos motores sem necessidade de guia físico contínuo.' },
-            { id: 'arsm_15', num: 15, text: 'Corrige erros motores durante a execução da tarefa com base no feedback sensorial.' }
+            { id: 'arsm_11', num: 11, text: 'Tem iniciativa e cria ideias de como brincar quando vê brinquedos ou materiais novos.' },
+            { id: 'arsm_12', num: 12, text: 'Consegue planejar e fazer brincadeiras com várias etapas seguidas (como um circuito de obstáculos).' },
+            { id: 'arsm_13', num: 13, text: 'Calcula bem o tempo e a força na hora de jogar, pegar uma bola ou pular.' },
+            { id: 'arsm_14', num: 14, text: 'Imita gestos e posições do corpo apenas olhando, sem precisar que segurem em suas mãos.' },
+            { id: 'arsm_15', num: 15, text: 'Percebe quando errou um movimento e tenta ajustar sozinho na tentativa seguinte.' }
           ]
         },
         {
           id: 'arsm_d4',
           code: 'REG',
-          name: 'Autorregulação e Organização Comportamental',
-          description: 'Transições entre atividades, tolerância à frustração, atenção compartilhada e corregulação.',
+          name: 'Controle das emoções e comportamento',
+          description: 'Facilidade para mudar de brincadeira, lidar com frustrações, manter o foco e voltar à calma.',
           items: [
-            { id: 'arsm_16', num: 16, text: 'Aceita transições entre atividades de alta e baixa demanda sensorial sem desorganização.' },
-            { id: 'arsm_17', num: 17, text: 'Tolera frustração diante de desafios motores graduados, aceitando ajuda do terapeuta.' },
-            { id: 'arsm_18', num: 18, text: 'Mantém atenção sustentada e engajamento recíproco durante a proposta.' },
-            { id: 'arsm_19', num: 19, text: 'Controla impulsividade motora e respeita limites espaciais e combinados da sessão.' },
-            { id: 'arsm_20', num: 20, text: 'Retorna ao estado de calma após experiências sensoriais intensas.' }
+            { id: 'arsm_16', num: 16, text: 'Aceita trocar de brincadeira (por exemplo, sair do balanço para a mesa) sem choro ou irritação.' },
+            { id: 'arsm_17', num: 17, text: 'Lida bem quando algo é difícil ou não dá certo, aceitando ajuda do adulto.' },
+            { id: 'arsm_18', num: 18, text: 'Mantém o foco e brinca junto com o terapeuta durante a atividade proposta.' },
+            { id: 'arsm_19', num: 19, text: 'Consegue esperar a sua vez, controlar a impulsividade e respeitar os combinados da sala.' },
+            { id: 'arsm_20', num: 20, text: 'Volta a ficar calmo rapidamente depois de brincadeiras mais agitadas.' }
           ]
         },
         {
           id: 'arsm_d5',
           code: 'MOT',
-          name: 'Motricidade Fina e Coordenação Visuomotora',
-          description: 'Preensão, destreza manual, manipulação intra-mão e coordenação olho-mão.',
+          name: 'Coordenação das mãos e dedos',
+          description: 'Habilidade para segurar lápis, peças pequenas, usar as duas mãos e acertar encaixes.',
           items: [
-            { id: 'arsm_21', num: 21, text: 'Apresenta preensão funcional e dissociação de dedos em pinças e instrumentos gráficos.' },
-            { id: 'arsm_22', num: 22, text: 'Gradua adequadamente a força manual ao manipular objetos frágeis ou resistentes.' },
-            { id: 'arsm_23', num: 23, text: 'Realiza manipulação intra-mão (rotação, translação e ajuste de pequenos objetos).' },
-            { id: 'arsm_24', num: 24, text: 'Coordena função bimanual assimétrica (uma mão estabiliza enquanto a outra manipula).' },
-            { id: 'arsm_25', num: 25, text: 'Demonstra precisão visuomotora em encaixes, recortes, traçados ou construções.' }
+            { id: 'arsm_21', num: 21, text: 'Segura o lápis e pega objetos pequenos com a ponta dos dedos de forma firme e confortável.' },
+            { id: 'arsm_22', num: 22, text: 'Usa a força certa nas mãos (não aperta forte demais objetos frágeis nem fraco demais).' },
+            { id: 'arsm_23', num: 23, text: 'Consegue girar ou ajeitar objetos pequenos usando apenas os dedos de uma mão.' },
+            { id: 'arsm_24', num: 24, text: 'Usa as duas mãos juntas (uma segura firme o papel ou pote enquanto a outra recorta ou abre).' },
+            { id: 'arsm_25', num: 25, text: 'Tem boa precisão ao encaixar peças, recortar, desenhar ou montar blocos.' }
           ]
         }
       ]
@@ -1195,6 +1199,8 @@
       },
       integratedSynthesis: '',
       synthesisManuallyEdited: false,
+      therapeuticPlan: '',
+      planManuallyEdited: false,
       familyMode: {
         active: false,
         scope: 'BOTH',
@@ -1206,10 +1212,10 @@
     // 2.5 PERSONALIZAÇÃO & IDENTIDADE VISUAL (SEM EDITAR CÓDIGO)
     // =========================================================================
 
-    const BRANDING_STORAGE_KEY = 'to_integra_kids_branding_v1';
+    const BRANDING_STORAGE_KEY = 'to_avaliacao_direta_indireta_branding_v1';
     const DEFAULT_BRANDING = {
-      clinicName: 'TO Integra Kids',
-      subtitle: 'Avaliação Direta em Sessão e Avaliação Indireta Familiar',
+      clinicName: 'Avaliação Direta e Indireta de Terapia Ocupacional',
+      subtitle: 'Protocolo Clínico em Sessão (ARSM) e Questionário Familiar (PS2 & AVDs)',
       logoBase64: '',
       therapistName: '',
       crefito: '',
@@ -1278,7 +1284,7 @@
       const clinicTitle = cfg.clinicName || DEFAULT_BRANDING.clinicName;
       const clinicSub = cfg.subtitle || DEFAULT_BRANDING.subtitle;
 
-      document.title = `${clinicTitle} — Avaliação Terapia Ocupacional`;
+      document.title = `${clinicTitle} — ARSM, Perfil Sensorial 2 & AVDs`;
       const nameEl = document.getElementById('header-brand-name');
       const subEl = document.getElementById('header-brand-subtitle');
       const logoWrap = document.getElementById('header-brand-logo-wrap');
@@ -2299,6 +2305,10 @@
         state.integratedSynthesis = buildAutoClinicalSynthesis(arsm, sp2, avd);
       }
 
+      if (!state.planManuallyEdited) {
+        state.therapeuticPlan = buildAutoTherapeuticPlan(arsm, sp2, avd);
+      }
+
       ws.innerHTML = `
         <div class="space-y-6">
           <!-- KPIs Consolidados -->
@@ -2421,11 +2431,27 @@
             </div>
             <textarea id="clinical-synthesis-textarea" rows="8" oninput="state.integratedSynthesis = this.value; state.synthesisManuallyEdited = true" class="w-full p-3.5 rounded-xl border border-slate-300 text-xs text-slate-800 leading-relaxed focus:outline-none focus:border-brand-600">${state.integratedSynthesis}</textarea>
 
+            <!-- Plano Terapêutico Ocupacional Sugerido -->
+            <div class="pt-4 mt-4 border-t border-slate-200 space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h4 class="font-display font-bold text-sm text-slate-900 flex items-center gap-1.5">
+                    <i data-lucide="target" class="w-4 h-4 text-brand-600"></i> Plano Terapêutico Ocupacional (Metas e Estratégias)
+                  </h4>
+                  <p class="text-[11px] text-slate-500">Elaborado automaticamente com base nos domínios alterados. Você pode editar livremente antes de imprimir.</p>
+                </div>
+                <button type="button" onclick="regenerateTherapeuticPlan()" class="no-print px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 flex items-center gap-1.5 transition">
+                  <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Regerar Plano Automático
+                </button>
+              </div>
+              <textarea id="therapeutic-plan-textarea" rows="10" oninput="state.therapeuticPlan = this.value; state.planManuallyEdited = true" class="w-full p-3.5 rounded-xl border border-slate-300 bg-slate-50/50 text-xs text-slate-800 leading-relaxed focus:outline-none focus:border-brand-600">${state.therapeuticPlan}</textarea>
+            </div>
+
             <!-- Assinatura Profissional -->
             <div class="pt-6 mt-4 border-t border-slate-200 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
               <div class="text-[11px] text-slate-500">
                 ${brandingConfig.contactInfo ? `<p>${brandingConfig.contactInfo}</p>` : ''}
-                <p>Documento técnico emitido via ${brandingConfig.clinicName || 'TO Integra Kids'}.</p>
+                <p>Documento técnico emitido via ${brandingConfig.clinicName || 'Avaliação Direta e Indireta de Terapia Ocupacional'}.</p>
               </div>
               <div class="text-center sm:text-right">
                 <div class="w-64 border-b border-slate-400 mb-1 ml-auto"></div>
@@ -2491,6 +2517,102 @@
       showToast('Parecer clínico atualizado com os escores atuais!');
     }
 
+    function buildAutoTherapeuticPlan(arsm, sp2, avd) {
+      const child = state.patient.childName || 'o(a) paciente';
+      const goals = [];
+      const strategies = [];
+      const familyTips = [];
+
+      // 1. Análise do ARSM (Avaliação Direta)
+      const weakMod = arsm.domains.find(d => d.code === 'MOD' && d.answered > 0 && d.pct < 75);
+      const weakPos = arsm.domains.find(d => d.code === 'POS' && d.answered > 0 && d.pct < 75);
+      const weakPrx = arsm.domains.find(d => d.code === 'PRX' && d.answered > 0 && d.pct < 75);
+      const weakReg = arsm.domains.find(d => d.code === 'REG' && d.answered > 0 && d.pct < 75);
+      const weakMot = arsm.domains.find(d => d.code === 'MOT' && d.answered > 0 && d.pct < 75);
+
+      if (weakMod) {
+        goals.push(`• Modulação Sensorial (ARSM ${weakMod.pct}%): Favorecer nível de alerta adequado e respostas adaptativas a estímulos táteis, vestibulares, auditivos e visuais.`);
+        strategies.push('• Atividades de pressão profunda (propriocepção pesada), circuito com texturas graduadas e desafios vestibulares lineares previsíveis.');
+        familyTips.push('• Oferecer pausas sensoriais organizadoras (abraço firme, empurrar/carregar objetos adequados ao peso) antes de tarefas que exigem atenção.');
+      }
+      if (weakPos) {
+        goals.push(`• Estabilidade Postural e Equilíbrio (ARSM ${weakPos.pct}%): Fortalecer musculatura de tronco/ombros e reações de equilíbrio em superfícies instáveis.`);
+        strategies.push('• Brincadeiras na bola terapêutica, prancha de equilíbrio, escalada e jogos que exijam alcance cruzando a linha média.');
+      }
+      if (weakPrx) {
+        goals.push(`• Práxis e Planejamento Motor (ARSM ${weakPrx.pct}%): Ampliar a ideação, sequenciamento e ajuste motor em brincadeiras com múltiplas etapas.`);
+        strategies.push('• Circuitos motores com pistas visuais, imitação de gestos lúdicos e resolução de desafios novos com mediação graduada.');
+      }
+      if (weakReg) {
+        goals.push(`• Autorregulação Emocional e Comportamental (ARSM ${weakReg.pct}%): Facilitar transições entre atividades e tolerância à frustração.`);
+        strategies.push('• Uso de rotina visual/antecipação verbal, combinados claros e alternância entre atividades de alto gasto energético e de calma.');
+        familyTips.push('• Antecipar mudanças de rotina com avisos prévios (ex: "em 5 minutos vamos guardar os brinquedos") e apoio visual.');
+      }
+      if (weakMot) {
+        goals.push(`• Coordenação Motora Fina (ARSM ${weakMot.pct}%): Aprimorar preensão funcional, graduação de força manual e uso bilateral das mãos.`);
+        strategies.push('• Manipulação de massinha, pinças, encaixes de precisão, recorte guiado e atividades de desenho/escrita em plano inclinado.');
+      }
+
+      // 2. Análise do Perfil Sensorial 2 (Quadrantes)
+      const highSK = sp2.quadrants.find(q => q.code === 'SK' && q.status.level >= 3);
+      const highAV = sp2.quadrants.find(q => q.code === 'AV' && q.status.level >= 3);
+      const highSN = sp2.quadrants.find(q => q.code === 'SN' && q.status.level >= 3);
+      const highRG = sp2.quadrants.find(q => q.code === 'RG' && q.status.level >= 3);
+
+      if (highSK) {
+        strategies.push('• Canalizar busca sensorial (Exploração) em atividades funcionais e estruturadas com input proprioceptivo e vestibular seguro.');
+      }
+      if (highAV) {
+        familyTips.push('• Respeitar limites sensoriais em ambientes ruidosos ou com muitas texturas, oferecendo refúgio calmo e introdução gradual (Esquiva).');
+      }
+      if (highSN) {
+        familyTips.push('• Reduzir estímulos concorrentes (ex: desligar TV durante refeições ou lição de casa) para diminuir sobrecarga (Sensibilidade).');
+      }
+      if (highRG) {
+        familyTips.push('• Usar estímulos mais claros, contato visual próximo e pistas verbais/táteis ao chamar a criança (Observação).');
+      }
+
+      // 3. Análise das AVDs
+      const lowAvds = avd.areas.filter(a => a.answered > 0 && a.pct < 75);
+      lowAvds.forEach(a => {
+        goals.push(`• Autonomia em ${a.name} (${a.pct}%): Aumentar a participação independente com redução gradual de auxílio físico/verbal.`);
+        strategies.push(`• Treino funcional segmentado de ${a.name.toLowerCase()} em etapas pequenas, utilizando modelagem e reforço positivo.`);
+      });
+
+      // Fallback caso ainda não haja dados ou esteja tudo típico
+      if (goals.length === 0) {
+        goals.push('• Manter e potencializar o desempenho ocupacional, a regulação sensorial e a autonomia nas AVDs de acordo com a faixa etária.');
+      }
+      if (strategies.length === 0) {
+        strategies.push('• Intervenção lúdica em Terapia Ocupacional com abordagem de Integração Sensorial de Ayres®, desafios motores graduados e atividades de vida diária.');
+      }
+      if (familyTips.length === 0) {
+        familyTips.push('• Manter rotina estruturada em casa, incentivar a participação ativa no autocuidado e alinhar estratégias com a escola.');
+      }
+
+      const lines = [
+        `PLANO TERAPÊUTICO OCUPACIONAL — ${child.toUpperCase()}`,
+        'Frequência sugerida: 1 a 2 sessões semanais (ajustável conforme evolução clínica).',
+        '',
+        '1. OBJETIVOS TERAPÊUTICOS PRIORITÁRIOS:',
+        ...goals,
+        '',
+        '2. ESTRATÉGIAS E INTERVENÇÕES EM SESSÃO:',
+        ...strategies,
+        '',
+        '3. ORIENTAÇÕES PRÁTICAS PARA A FAMÍLIA E ESCOLA:',
+        ...familyTips
+      ];
+
+      return lines.join('\n');
+    }
+
+    function regenerateTherapeuticPlan() {
+      state.planManuallyEdited = false;
+      renderClinicianWorkspace();
+      showToast('Plano terapêutico atualizado com base nas pontuações!');
+    }
+
     function printClinicalReport() {
       if (state.activeTab !== 'REPORT') {
         switchClinicianTab('REPORT');
@@ -2499,7 +2621,7 @@
       const therEl = document.getElementById('print-therapist-info');
       const dateEl = document.getElementById('print-eval-date');
 
-      if (titleEl) titleEl.textContent = `${brandingConfig.clinicName || 'TO Integra Kids'} — Relatório Clínico de Terapia Ocupacional`;
+      if (titleEl) titleEl.textContent = brandingConfig.clinicName || 'Avaliação Direta e Indireta de Terapia Ocupacional';
       if (therEl) therEl.textContent = state.patient.therapist || brandingConfig.therapistName || '';
       if (dateEl) dateEl.textContent = `Data: ${state.patient.evalDate || new Date().toLocaleDateString('pt-BR')}`;
 
@@ -2568,6 +2690,7 @@
       qrContainer.innerHTML = '';
       try {
         if (typeof qrcode === 'function') {
+          // Usa nível de correção 'L' e tipo 0 (automático) para suportar links maiores
           const qr = qrcode(0, 'L');
           qr.addData(url);
           qr.make();
@@ -2577,9 +2700,17 @@
             svg.style.width = '100%';
             svg.style.height = '100%';
           }
+        } else {
+          // Fallback visual se a biblioteca externa não carregar
+          qrContainer.innerHTML = `<img src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(url)}" alt="QR Code" class="w-full h-full object-contain" onerror="this.parentElement.innerHTML='<span class=\\'text-[11px] text-slate-500 text-center p-2\\'>Use o botão Copiar Link ao lado</span>'" />`;
         }
       } catch (e) {
-        qrContainer.innerHTML = '<span class="text-[11px] text-slate-400 text-center">Use o botão Copiar Link ao lado</span>';
+        // Se o link for muito longo (muitas perguntas editadas), tenta o gerador alternativo
+        if (url.length > 1800) {
+          qrContainer.innerHTML = '<span class="text-[11px] text-amber-800 text-center p-2 font-medium">Link muito longo para QR Code (muitas perguntas editadas). Use o botão <b>Copiar Convite WhatsApp</b> ao lado!</span>';
+        } else {
+          qrContainer.innerHTML = `<img src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(url)}" alt="QR Code" class="w-full h-full object-contain" onerror="this.parentElement.innerHTML='<span class=\\'text-[11px] text-slate-500 text-center p-2\\'>Use o botão Copiar Link ao lado</span>'" />`;
+        }
       }
     }
 
@@ -2592,8 +2723,8 @@
     function copyWhatsAppInvite() {
       const url = document.getElementById('share-url-output')?.value || buildFamilyShareUrl();
       const child = (document.getElementById('share-child')?.value || state.patient.childName || 'a criança').trim();
-      const clinic = brandingConfig.clinicName || 'Terapia Ocupacional';
-      const msg = `Olá! Segue o link seguro de *${clinic}* para preenchimento do questionário da família referente a *${child}*:\n\n${url}\n\nVocê pode responder pelo celular ou computador. Ao finalizar, clique em *"Concluir e Gerar Código para TO"* e nos envie o código gerado.`;
+      const clinic = brandingConfig.clinicName || 'Avaliação Direta e Indireta de Terapia Ocupacional';
+      const msg = `Olá! Segue o link seguro (${clinic}) para preenchimento do questionário da família referente a *${child}*:\n\n${url}\n\nVocê pode responder pelo celular ou computador. Ao finalizar, clique em *"Concluir e Gerar Código para TO"* e nos envie o código gerado.`;
       copyTextSafe(msg);
       showToast('Convite formatado para WhatsApp copiado!');
     }
@@ -3099,7 +3230,7 @@
 
     function copyGoogleFormsTemplateGuide() {
       const lines = [];
-      lines.push('=== PERGUNTAS PARA GOOGLE FORMS (TO INTEGRA KIDS) ===');
+      lines.push('=== PERGUNTAS PARA GOOGLE FORMS (AVALIAÇÃO DIRETA E INDIRETA DE TERAPIA OCUPACIONAL) ===');
       lines.push('1. Nome da Criança (Resposta curta)');
       lines.push('2. Quem está respondendo (Resposta curta)');
       lines.push('');
@@ -3147,7 +3278,8 @@
           AVD: { ...state.responses.AVD }
         },
         arsmNotes: { ...state.arsmNotes },
-        integratedSynthesis: state.integratedSynthesis
+        integratedSynthesis: state.integratedSynthesis,
+        therapeuticPlan: state.therapeuticPlan
       };
       list.unshift(record);
       localStorage.setItem(STORAGE_KEY, JSON.stringify(list.slice(0, 40)));
@@ -3193,6 +3325,8 @@
       state.arsmNotes = { ...(item.arsmNotes || {}) };
       state.integratedSynthesis = item.integratedSynthesis || '';
       state.synthesisManuallyEdited = Boolean(item.integratedSynthesis);
+      state.therapeuticPlan = item.therapeuticPlan || '';
+      state.planManuallyEdited = Boolean(item.therapeuticPlan);
 
       populatePatientInputs();
       closeModal('modal-saved-patients');
@@ -3254,6 +3388,8 @@
       state.arsmNotes = { arsm_d1: '', arsm_d2: '', arsm_d3: '', arsm_d4: '', arsm_d5: '' };
       state.integratedSynthesis = '';
       state.synthesisManuallyEdited = false;
+      state.therapeuticPlan = '';
+      state.planManuallyEdited = false;
       populatePatientInputs();
       updateNavigationBadges();
       renderClinicianWorkspace();
@@ -3297,6 +3433,7 @@
       });
 
       state.synthesisManuallyEdited = false;
+      state.planManuallyEdited = false;
       populatePatientInputs();
       switchClinicianTab('REPORT');
       showToast('Caso clínico completo carregado (ARSM + PS2 + AVDs)!');
